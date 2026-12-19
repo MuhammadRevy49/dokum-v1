@@ -39,9 +39,9 @@ export function BulkActionBar({
 
   return (
     <div className="fixed inset-x-0 bottom-16 z-40 mx-auto w-[calc(100%-1.5rem)] max-w-3xl md:bottom-4">
-      <div className="flex flex-col gap-2.5 rounded-xl border border-slate-200 bg-white/95 p-3 shadow-xl backdrop-blur sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-2 text-sm font-medium text-slate-900">
-          <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-[#4F46E5] px-2 text-xs font-bold text-white">
+      <div className="flex flex-col gap-2.5 rounded-2xl border border-border bg-card/95 p-3 shadow-xl backdrop-blur sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-2 text-sm font-medium text-foreground">
+          <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-primary px-2 text-xs font-bold text-primary-foreground">
             {selectedCount}
           </span>
           <span>file terpilih</span>
@@ -52,7 +52,7 @@ export function BulkActionBar({
             value={targetValue}
             onValueChange={(val) => setTargetValue(val ?? "")}
           >
-            <SelectTrigger className="w-[210px] sm:w-[240px]" size="sm">
+            <SelectTrigger className="w-[210px] rounded-xl sm:w-[240px]" size="sm">
               <SelectValue placeholder="Pindahkan ke Kategori..." />
             </SelectTrigger>
             <SelectContent>
@@ -65,7 +65,12 @@ export function BulkActionBar({
             </SelectContent>
           </Select>
 
-          <Button size="sm" onClick={handleApplyMove} disabled={!targetValue}>
+          <Button
+            size="sm"
+            onClick={handleApplyMove}
+            disabled={!targetValue}
+            className="rounded-xl"
+          >
             <FolderInput className="mr-1.5 h-3.5 w-3.5" />
             Pindahkan
           </Button>
@@ -75,6 +80,7 @@ export function BulkActionBar({
             variant="destructive"
             onClick={onDeleteSelected}
             title="Hapus file terpilih"
+            className="rounded-xl"
           >
             <Trash2 className="h-3.5 w-3.5" />
           </Button>
@@ -84,6 +90,7 @@ export function BulkActionBar({
             variant="ghost"
             onClick={onClearSelection}
             title="Batal pilih"
+            className="rounded-xl"
           >
             <X className="h-4 w-4" />
           </Button>

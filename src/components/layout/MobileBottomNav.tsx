@@ -9,8 +9,8 @@ export function MobileBottomNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 backdrop-blur md:hidden">
-      <div className="grid grid-cols-4">
+    <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 backdrop-blur md:hidden">
+      <div className="grid grid-cols-4 px-2 py-1.5">
         {MAIN_NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           const isActive = item.matchExact
@@ -22,11 +22,13 @@ export function MobileBottomNav() {
               key={item.href}
               href={item.href}
               className={cn(
-                "flex flex-col items-center justify-center gap-1 py-2.5 text-[11px] font-medium transition-colors",
-                isActive ? "text-[#4F46E5] font-semibold" : "text-slate-500"
+                "flex flex-col items-center justify-center gap-1 rounded-xl py-1.5 text-[11px] font-medium transition-colors",
+                isActive
+                  ? "bg-primary/10 text-primary font-semibold dark:bg-primary/20 dark:text-[#22D3EE]"
+                  : "text-muted-foreground hover:text-foreground"
               )}
             >
-              <Icon className="h-5 w-5" />
+              <Icon className="h-[18px] w-[18px]" />
               <span>{item.label}</span>
             </Link>
           );

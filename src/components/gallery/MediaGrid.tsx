@@ -94,7 +94,7 @@ export function MediaGrid({
 
   if (media.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-slate-300 bg-white py-14 text-center text-sm text-slate-500">
+      <div className="rounded-2xl border border-dashed border-border bg-card py-14 text-center text-sm text-muted-foreground">
         Belum ada media di kategori ini. Upload foto lewat dropzone atau gunakan tombol
         kamera HP.
       </div>
@@ -103,7 +103,7 @@ export function MediaGrid({
 
   return (
     <>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
         {media.map((item, index) => {
           const isSelected = selectedSet.has(item.id);
           const categoryName = item.categoryId
@@ -115,13 +115,13 @@ export function MediaGrid({
               key={item.id}
               onClick={(e) => handleCardClick(e, index, item)}
               className={cn(
-                "group relative cursor-pointer select-none overflow-hidden rounded-xl border bg-white transition-all",
+                "group relative cursor-pointer select-none overflow-hidden rounded-2xl border bg-card transition-all",
                 isSelected
-                  ? "border-[#4F46E5] ring-2 ring-[#4F46E5] shadow-md"
-                  : "border-slate-200 hover:border-[#4F46E5]/50"
+                  ? "border-primary ring-2 ring-primary shadow-md"
+                  : "border-border hover:border-primary/50"
               )}
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100">
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={item.thumbnailUrl}
@@ -134,7 +134,7 @@ export function MediaGrid({
                   className={cn(
                     "absolute left-2 top-2 flex h-6 w-6 items-center justify-center rounded-full border text-xs transition-colors",
                     isSelected
-                      ? "border-[#4F46E5] bg-[#4F46E5] text-white"
+                      ? "border-primary bg-primary text-primary-foreground"
                       : "border-white/70 bg-black/45 text-white opacity-80 group-hover:opacity-100"
                   )}
                 >
@@ -155,11 +155,11 @@ export function MediaGrid({
                   <Maximize2 className="h-3.5 w-3.5" />
                 </Button>
 
-                <div className="absolute bottom-2 left-2 flex items-center gap-1 rounded bg-black/70 px-1.5 py-0.5 font-mono text-[10px] font-medium text-white">
+                <div className="absolute bottom-2 left-2 flex items-center gap-1 rounded-md bg-black/70 px-1.5 py-0.5 font-mono text-[10px] font-medium text-white backdrop-blur-xs">
                   {item.sourceDevice === "MOBILE_CAMERA" ? (
-                    <Smartphone className="h-2.5 w-2.5 text-[#10B981]" />
+                    <Smartphone className="h-2.5 w-2.5 text-emerald-400" />
                   ) : (
-                    <Laptop className="h-2.5 w-2.5 text-indigo-300" />
+                    <Laptop className="h-2.5 w-2.5 text-cyan-300" />
                   )}
                   {formatShortTime(item.takenAt)}
                 </div>
@@ -174,8 +174,8 @@ export function MediaGrid({
                 </div>
               </div>
 
-              <div className="space-y-1 p-2.5">
-                <p className="truncate text-xs font-medium text-slate-900">
+              <div className="space-y-1.5 p-2.5">
+                <p className="truncate text-xs font-medium text-foreground">
                   {item.fileName}
                 </p>
                 <div className="flex items-center justify-between gap-1">
@@ -183,12 +183,13 @@ export function MediaGrid({
                     variant={categoryName ? "secondary" : "outline"}
                     className={cn(
                       "max-w-[130px] truncate text-[10px]",
-                      !categoryName && "border-amber-400 text-amber-700"
+                      !categoryName &&
+                        "border-amber-500/50 text-amber-600 dark:text-amber-400"
                     )}
                   >
                     {categoryName ?? "Uncategorized"}
                   </Badge>
-                  <span className="truncate text-[10px] text-slate-400">
+                  <span className="truncate text-[10px] text-muted-foreground">
                     {item.uploaderName}
                   </span>
                 </div>
@@ -204,16 +205,18 @@ export function MediaGrid({
           if (!open) setPreviewItem(null);
         }}
       >
-        <DialogContent className="max-w-3xl">
+        <DialogContent className="max-w-3xl rounded-2xl p-6">
           {previewItem && (
             <>
               <DialogHeader>
-                <DialogTitle className="truncate">{previewItem.fileName}</DialogTitle>
+                <DialogTitle className="truncate font-heading font-bold">
+                  {previewItem.fileName}
+                </DialogTitle>
                 <DialogDescription>
                   Detail metadata EXIF, sumber perangkat, dan kategori rundown
                 </DialogDescription>
               </DialogHeader>
-              <div className="overflow-hidden rounded-lg border bg-slate-950">
+              <div className="overflow-hidden rounded-xl border border-border bg-zinc-950">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={previewFullUrl ?? previewItem.fileUrl}
@@ -222,16 +225,16 @@ export function MediaGrid({
                 />
               </div>
               <div className="grid gap-2 text-xs sm:grid-cols-3">
-                <div className="flex items-center gap-1.5 rounded-md border p-2">
-                  <Clock className="h-3.5 w-3.5 text-slate-400" />
+                <div className="flex items-center gap-1.5 rounded-xl border border-border bg-muted/40 p-2.5">
+                  <Clock className="h-3.5 w-3.5 text-muted-foreground" />
                   <span>{formatFullDateTime(previewItem.takenAt)}</span>
                 </div>
-                <div className="flex items-center gap-1.5 rounded-md border p-2">
-                  <User className="h-3.5 w-3.5 text-slate-400" />
+                <div className="flex items-center gap-1.5 rounded-xl border border-border bg-muted/40 p-2.5">
+                  <User className="h-3.5 w-3.5 text-muted-foreground" />
                   <span>{previewItem.uploaderName}</span>
                 </div>
-                <div className="flex items-center justify-between rounded-md border p-2">
-                  <span className="text-slate-500">Kategori:</span>
+                <div className="flex items-center justify-between rounded-xl border border-border bg-muted/40 p-2.5">
+                  <span className="text-muted-foreground">Kategori:</span>
                   <Badge variant="secondary">
                     {previewItem.categoryId
                       ? categoryMap.get(previewItem.categoryId) ?? "Kategori"

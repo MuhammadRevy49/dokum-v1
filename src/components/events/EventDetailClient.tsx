@@ -102,18 +102,20 @@ export function EventDetailClient({ eventId }: EventDetailClientProps) {
 
   if (!ready) {
     return (
-      <div className="py-16 text-center text-sm text-slate-500">
-        Memuat detail event...
+      <div className="rounded-2xl border border-border bg-card py-16 text-center text-sm text-muted-foreground">
+        Memuat detail acara...
       </div>
     );
   }
 
   if (!event) {
     return (
-      <div className="mx-auto max-w-md py-16 text-center space-y-4">
-        <p className="text-sm text-slate-500">Event tidak ditemukan di penyimpanan lokal.</p>
+      <div className="mx-auto max-w-md rounded-2xl border border-border bg-card p-8 text-center space-y-4">
+        <p className="text-sm text-muted-foreground">
+          Acara tidak ditemukan di penyimpanan lokal.
+        </p>
         <Link href="/events">
-          <Button>Kembali ke Daftar Event</Button>
+          <Button className="rounded-xl">Kembali ke Daftar Acara</Button>
         </Link>
       </div>
     );
@@ -176,26 +178,27 @@ export function EventDetailClient({ eventId }: EventDetailClientProps) {
   return (
     <div className="space-y-6 pb-20">
       {/* Event Header Card */}
-      <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
-        <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="space-y-1.5">
+      <section className="overflow-hidden rounded-2xl border border-border bg-card p-5 sm:p-6">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="space-y-2 min-w-0">
             <Link
               href="/events"
-              className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-slate-800"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              Semua Event
+              Semua Acara
             </Link>
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="font-heading text-xl font-extrabold text-slate-900 sm:text-2xl">
+              <h1 className="font-heading text-xl font-bold tracking-tight text-foreground sm:text-2xl">
                 {event.title}
               </h1>
               <Badge
-                className={
+                className={cn(
+                  "border-0 text-xs font-semibold",
                   event.rundownMode === "LIVE_TOGGLE"
-                    ? "bg-[#10B981] text-white"
-                    : "bg-[#4F46E5] text-white"
-                }
+                    ? "bg-emerald-500 text-white"
+                    : "bg-primary text-primary-foreground"
+                )}
               >
                 {event.rundownMode === "LIVE_TOGGLE" ? (
                   <>
@@ -210,29 +213,34 @@ export function EventDetailClient({ eventId }: EventDetailClientProps) {
                 )}
               </Badge>
               {activeCategory && (
-                <Badge className="bg-emerald-50 text-emerald-700 border border-emerald-200">
+                <Badge className="border border-emerald-500/30 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300">
                   ON: {activeCategory.name}
                 </Badge>
               )}
             </div>
             {event.description && (
-              <p className="text-xs text-slate-500">{event.description}</p>
+              <p className="text-sm text-muted-foreground">{event.description}</p>
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
             <Link href={`/events/${event.id}/rundown`}>
-              <Button size="sm" variant="default" className="gap-1.5">
+              <Button size="sm" className="h-9 gap-1.5 rounded-xl px-4 font-semibold">
                 <SlidersHorizontal className="h-3.5 w-3.5" />
                 {event.rundownMode === "LIVE_TOGGLE"
                   ? "Kontrol Live On/Off"
                   : "Jadwal & Retroactive Edit"}
               </Button>
             </Link>
-            <Button size="sm" variant="outline" onClick={handleCopyInvite}>
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={handleCopyInvite}
+              className="h-9 rounded-xl px-3.5"
+            >
               {copiedInvite ? (
                 <>
-                  <Check className="mr-1.5 h-3.5 w-3.5 text-[#10B981]" />
+                  <Check className="mr-1.5 h-3.5 w-3.5 text-emerald-500" />
                   Link Disalin
                 </>
               ) : (
@@ -243,7 +251,12 @@ export function EventDetailClient({ eventId }: EventDetailClientProps) {
               )}
             </Button>
             <Link href={`/join/${event.inviteCode}`} target="_blank">
-              <Button size="icon-sm" variant="outline" title="Buka Portal Fotografer">
+              <Button
+                size="icon-sm"
+                variant="outline"
+                title="Buka Portal Fotografer"
+                className="h-9 w-9 rounded-xl"
+              >
                 <ExternalLink className="h-4 w-4" />
               </Button>
             </Link>
@@ -252,6 +265,7 @@ export function EventDetailClient({ eventId }: EventDetailClientProps) {
               variant="outline"
               onClick={handleExportManifest}
               title="Export Manifest JSON"
+              className="h-9 w-9 rounded-xl"
             >
               <Download className="h-4 w-4" />
             </Button>
@@ -260,9 +274,9 @@ export function EventDetailClient({ eventId }: EventDetailClientProps) {
       </section>
 
       {feedback && (
-        <div className="flex items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm text-emerald-800">
+        <div className="flex items-center justify-between gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-sm text-emerald-700 dark:text-emerald-300">
           <span className="flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 shrink-0 text-[#10B981]" />
+            <CheckCircle2 className="h-4 w-4 shrink-0" />
             {feedback}
           </span>
           <Button variant="ghost" size="xs" onClick={() => setFeedback(null)}>
@@ -276,9 +290,13 @@ export function EventDetailClient({ eventId }: EventDetailClientProps) {
         defaultValue={event.rundownMode === "LIVE_TOGGLE" ? "mobile" : "bulk"}
         className="space-y-3"
       >
-        <TabsList>
-          <TabsTrigger value="bulk">Web Bulk Upload (DSLR / EXIF)</TabsTrigger>
-          <TabsTrigger value="mobile">Kamera HP (Live On/Off)</TabsTrigger>
+        <TabsList className="h-10 rounded-xl bg-muted/70 p-1">
+          <TabsTrigger value="bulk" className="rounded-lg px-4 text-xs sm:text-sm">
+            Web Bulk Upload (DSLR / EXIF)
+          </TabsTrigger>
+          <TabsTrigger value="mobile" className="rounded-lg px-4 text-xs sm:text-sm">
+            Kamera HP (Live On/Off)
+          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="bulk">
@@ -318,6 +336,7 @@ export function EventDetailClient({ eventId }: EventDetailClientProps) {
                 setCategoryFilter("all");
                 setSelectedIds([]);
               }}
+              className="h-8 rounded-xl"
             >
               Semua
               <Badge variant="secondary" className="ml-1.5">
@@ -334,9 +353,10 @@ export function EventDetailClient({ eventId }: EventDetailClientProps) {
                   setCategoryFilter(cat.id);
                   setSelectedIds([]);
                 }}
+                className="h-8 rounded-xl"
               >
                 {cat.isActive && (
-                  <span className="mr-1.5 h-2 w-2 rounded-full bg-[#10B981]" />
+                  <span className="mr-1.5 h-2 w-2 rounded-full bg-emerald-400" />
                 )}
                 {cat.name}
                 <Badge variant="secondary" className="ml-1.5">
@@ -353,9 +373,10 @@ export function EventDetailClient({ eventId }: EventDetailClientProps) {
                 setSelectedIds([]);
               }}
               className={cn(
+                "h-8 rounded-xl",
                 uncategorizedCount > 0 &&
                   categoryFilter !== "uncategorized" &&
-                  "border-amber-400 text-amber-700"
+                  "border-amber-500/50 text-amber-600 dark:text-amber-400"
               )}
             >
               Uncategorized
@@ -367,12 +388,12 @@ export function EventDetailClient({ eventId }: EventDetailClientProps) {
 
           <div className="flex items-center gap-2">
             <div className="relative w-full sm:w-64">
-              <Search className="absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Cari nama file / fotografer..."
-                className="bg-white pl-8"
+                className="h-9 rounded-xl bg-card pl-9"
               />
             </div>
             {filteredMedia.length > 0 && (
@@ -386,6 +407,7 @@ export function EventDetailClient({ eventId }: EventDetailClientProps) {
                       : filteredMedia.map((m) => m.id)
                   )
                 }
+                className="h-9 rounded-xl shrink-0"
               >
                 {selectedIds.length === filteredMedia.length
                   ? "Batal Pilih"
@@ -400,9 +422,9 @@ export function EventDetailClient({ eventId }: EventDetailClientProps) {
           onSelectRange={(ids) => setSelectedIds(ids)}
         />
 
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-muted-foreground">
           Tips: Klik foto lalu tahan{" "}
-          <kbd className="rounded border bg-white px-1 py-0.5 font-mono text-[10px]">
+          <kbd className="rounded border border-border bg-card px-1.5 py-0.5 font-mono text-[10px]">
             Shift + Klik
           </kbd>{" "}
           pada foto lain untuk memilih rentang berurutan dan memindahkannya secara massal.

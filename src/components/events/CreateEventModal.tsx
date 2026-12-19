@@ -130,19 +130,21 @@ export function CreateEventModal({ open, onOpenChange }: CreateEventModalProps) 
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto">
+      <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto rounded-2xl p-6">
         <DialogHeader>
-          <DialogTitle>Buat Event Baru</DialogTitle>
+          <DialogTitle className="font-heading text-lg font-bold">
+            Tambah Acara Baru
+          </DialogTitle>
           <DialogDescription>
             Pilih tipe rundown secara eksklusif (Live Toggle atau Terjadwal) agar logika
-            pengelompokan foto tidak konflik.
+            pengelompokan foto tetap presisi.
           </DialogDescription>
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-5">
           {/* Thumbnail 16:9 Drag & Drop */}
           <div className="space-y-2">
-            <Label>Thumbnail Event (Rasio 16:9 — Opsional)</Label>
+            <Label>Thumbnail Acara (Rasio 16:9 — Opsional)</Label>
             <div
               onDragOver={(e) => {
                 e.preventDefault();
@@ -159,7 +161,7 @@ export function CreateEventModal({ open, onOpenChange }: CreateEventModalProps) 
                 "relative flex aspect-video max-h-44 w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-xl border-2 border-dashed transition-colors",
                 isDraggingThumb
                   ? "border-primary bg-primary/5"
-                  : "border-slate-200 bg-slate-50 hover:border-primary/50"
+                  : "border-border bg-muted/40 hover:border-primary/50"
               )}
             >
               <input
@@ -180,17 +182,17 @@ export function CreateEventModal({ open, onOpenChange }: CreateEventModalProps) 
                     alt="Preview thumbnail"
                     className="h-full w-full object-cover"
                   />
-                  <span className="absolute bottom-2 right-2 rounded-md bg-black/65 px-2 py-1 text-[11px] font-medium text-white">
+                  <span className="absolute bottom-2 right-2 rounded-lg bg-black/70 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-xs">
                     Klik untuk ganti gambar
                   </span>
                 </>
               ) : (
                 <div className="flex flex-col items-center gap-1.5 text-center px-4">
-                  <ImagePlus className="h-6 w-6 text-slate-400" />
-                  <p className="text-xs font-medium text-slate-600">
+                  <ImagePlus className="h-6 w-6 text-muted-foreground" />
+                  <p className="text-xs font-medium text-foreground">
                     Tarik gambar cover 16:9 ke sini atau klik untuk pilih
                   </p>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-[11px] text-muted-foreground">
                     Dikompresi otomatis di browser
                   </p>
                 </div>
@@ -201,22 +203,24 @@ export function CreateEventModal({ open, onOpenChange }: CreateEventModalProps) 
           {/* Info Dasar */}
           <div className="grid gap-3 sm:grid-cols-3">
             <div className="space-y-1.5 sm:col-span-2">
-              <Label htmlFor="create-title">Nama Event</Label>
+              <Label htmlFor="create-title">Nama Acara</Label>
               <Input
                 id="create-title"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="Contoh: Dies Natalis Kampus 2026"
+                placeholder="Contoh: Open House SMK Negeri 1 2026"
+                className="h-9 rounded-xl"
                 required
               />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="create-date">Tanggal Event</Label>
+              <Label htmlFor="create-date">Tanggal Acara</Label>
               <Input
                 id="create-date"
                 type="date"
                 value={eventDate}
                 onChange={(e) => setEventDate(e.target.value)}
+                className="h-9 rounded-xl"
                 required
               />
             </div>
@@ -229,6 +233,7 @@ export function CreateEventModal({ open, onOpenChange }: CreateEventModalProps) 
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Catatan singkat lokasi atau tim dokumentasi..."
+              className="h-9 rounded-xl"
             />
           </div>
 
@@ -240,22 +245,22 @@ export function CreateEventModal({ open, onOpenChange }: CreateEventModalProps) 
                 type="button"
                 onClick={() => setRundownMode("LIVE_TOGGLE")}
                 className={cn(
-                  "flex flex-col items-start gap-1.5 rounded-xl border p-3.5 text-left transition-all",
+                  "flex cursor-pointer flex-col items-start gap-1.5 rounded-xl border p-3.5 text-left transition-all",
                   rundownMode === "LIVE_TOGGLE"
-                    ? "border-emerald-500 bg-emerald-50/70 ring-1 ring-emerald-500"
-                    : "border-slate-200 hover:border-slate-300"
+                    ? "border-emerald-500 bg-emerald-500/10 ring-1 ring-emerald-500"
+                    : "border-border hover:border-foreground/30"
                 )}
               >
                 <div className="flex w-full items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900">
-                    <Radio className="h-4 w-4 text-emerald-600" />
+                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground">
+                    <Radio className="h-4 w-4 text-emerald-500" />
                     Opsi A: Live Toggle (On/Off)
                   </span>
                   {rundownMode === "LIVE_TOGGLE" && (
                     <Badge className="bg-emerald-600 text-white">Dipilih</Badge>
                   )}
                 </div>
-                <p className="text-xs text-slate-600">
+                <p className="text-xs text-muted-foreground">
                   Cukup isi nama kategori tanpa jam di awal. Cocok untuk acara dinamis &
                   sinkronisasi langsung kamera HP.
                 </p>
@@ -265,24 +270,24 @@ export function CreateEventModal({ open, onOpenChange }: CreateEventModalProps) 
                 type="button"
                 onClick={() => setRundownMode("SCHEDULED_TIME")}
                 className={cn(
-                  "flex flex-col items-start gap-1.5 rounded-xl border p-3.5 text-left transition-all",
+                  "flex cursor-pointer flex-col items-start gap-1.5 rounded-xl border p-3.5 text-left transition-all",
                   rundownMode === "SCHEDULED_TIME"
-                    ? "border-primary bg-indigo-50/70 ring-1 ring-primary"
-                    : "border-slate-200 hover:border-slate-300"
+                    ? "border-primary bg-primary/10 ring-1 ring-primary"
+                    : "border-border hover:border-foreground/30"
                 )}
               >
                 <div className="flex w-full items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900">
+                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground">
                     <Clock className="h-4 w-4 text-primary" />
                     Opsi B: Input Waktu Awal
                   </span>
                   {rundownMode === "SCHEDULED_TIME" && (
-                    <Badge className="bg-primary text-white">Dipilih</Badge>
+                    <Badge className="bg-primary text-primary-foreground">Dipilih</Badge>
                   )}
                 </div>
-                <p className="text-xs text-slate-600">
-                  Isi jam mulai & selesai dari awal. Sistem 100% mencocokkan EXIF foto
-                  DSLR ke jadwal (+ Retroactive Edit).
+                <p className="text-xs text-muted-foreground">
+                  Isi jam mulai & selesai dari awal. Sistem mencocokkan EXIF foto DSLR ke
+                  jadwal (+ Retroactive Edit).
                 </p>
               </button>
             </div>
@@ -291,14 +296,13 @@ export function CreateEventModal({ open, onOpenChange }: CreateEventModalProps) 
           {/* Daftar Kategori */}
           <div className="space-y-2.5">
             <div className="flex items-center justify-between">
-              <Label>
-                Daftar Kategori / Sesi ({categories.length})
-              </Label>
+              <Label>Daftar Kategori / Sesi ({categories.length})</Label>
               <Button
                 type="button"
                 variant="outline"
                 size="xs"
                 onClick={handleAddCategory}
+                className="rounded-lg"
               >
                 <Plus className="mr-1 h-3.5 w-3.5" />
                 Tambah Kategori
@@ -309,9 +313,9 @@ export function CreateEventModal({ open, onOpenChange }: CreateEventModalProps) 
               {categories.map((cat, idx) => (
                 <div
                   key={cat.id}
-                  className="flex flex-wrap items-center gap-2 rounded-lg border bg-slate-50/70 p-2"
+                  className="flex flex-wrap items-center gap-2 rounded-xl border border-border bg-muted/40 p-2"
                 >
-                  <span className="w-5 text-center font-mono text-xs text-slate-400">
+                  <span className="w-5 text-center font-mono text-xs text-muted-foreground">
                     {idx + 1}
                   </span>
                   <Input
@@ -324,7 +328,7 @@ export function CreateEventModal({ open, onOpenChange }: CreateEventModalProps) 
                       )
                     }
                     placeholder="Nama kategori..."
-                    className="flex-1 min-w-[160px] bg-white"
+                    className="flex-1 min-w-[150px] bg-background"
                     required
                   />
                   {rundownMode === "SCHEDULED_TIME" && (
@@ -341,10 +345,10 @@ export function CreateEventModal({ open, onOpenChange }: CreateEventModalProps) 
                             )
                           )
                         }
-                        className="w-[110px] bg-white font-mono text-xs"
+                        className="w-[105px] bg-background font-mono text-xs"
                         required
                       />
-                      <span className="text-xs text-slate-400">s/d</span>
+                      <span className="text-xs text-muted-foreground">s/d</span>
                       <Input
                         type="time"
                         value={cat.endHHMM}
@@ -357,7 +361,7 @@ export function CreateEventModal({ open, onOpenChange }: CreateEventModalProps) 
                             )
                           )
                         }
-                        className="w-[110px] bg-white font-mono text-xs"
+                        className="w-[105px] bg-background font-mono text-xs"
                         required
                       />
                     </div>
@@ -368,7 +372,7 @@ export function CreateEventModal({ open, onOpenChange }: CreateEventModalProps) 
                     size="icon-xs"
                     onClick={() => handleRemoveCategory(cat.id)}
                     disabled={categories.length <= 1}
-                    className="text-slate-400 hover:text-destructive"
+                    className="text-muted-foreground hover:text-destructive"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </Button>
@@ -377,11 +381,18 @@ export function CreateEventModal({ open, onOpenChange }: CreateEventModalProps) 
             </div>
           </div>
 
-          <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+          <DialogFooter className="-mx-6 -mb-6 px-6 py-4">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => onOpenChange(false)}
+              className="rounded-xl"
+            >
               Batal
             </Button>
-            <Button type="submit">Buat Event</Button>
+            <Button type="submit" className="rounded-xl px-5 font-semibold">
+              Simpan Acara
+            </Button>
           </DialogFooter>
         </form>
       </DialogContent>

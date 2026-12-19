@@ -40,10 +40,10 @@ export function TimeRangeSlider({ media, onSelectRange }: TimeRangeSliderProps) 
     .map((m) => m.id);
 
   return (
-    <div className="rounded-lg border bg-muted/30 p-3 space-y-2.5">
+    <div className="space-y-2.5 rounded-2xl border border-border bg-card p-3.5">
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div className="flex items-center gap-1.5 font-medium">
-          <Clock className="h-3.5 w-3.5 text-primary" />
+        <div className="flex items-center gap-1.5 font-semibold text-foreground">
+          <Clock className="h-3.5 w-3.5 text-primary dark:text-[#22D3EE]" />
           <span>Time-Range Slider (Seleksi Cepat Berdasarkan Jam)</span>
         </div>
         <div className="font-mono text-muted-foreground">
@@ -71,7 +71,7 @@ export function TimeRangeSlider({ media, onSelectRange }: TimeRangeSliderProps) 
           variant="secondary"
           onClick={() => onSelectRange(matchingIds)}
           disabled={matchingIds.length === 0}
-          className="shrink-0"
+          className="h-8 shrink-0 rounded-xl px-3"
         >
           <CheckSquare className="mr-1.5 h-3.5 w-3.5" />
           Pilih {matchingIds.length} Foto di Rentang Ini

@@ -12,7 +12,6 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { localRepository } from "@/lib/data/local-repository";
 import {
   extractTakenAt,
@@ -200,11 +199,11 @@ export function ExifBulkUploader({
           }
         }}
         className={cn(
-          "flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed bg-white text-center transition-colors",
+          "flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed bg-card text-center transition-colors",
           compact ? "px-4 py-6" : "px-6 py-9",
           isDragging
-            ? "border-[#4F46E5] bg-indigo-50/60"
-            : "border-slate-300 hover:border-[#4F46E5]/60 hover:bg-slate-50"
+            ? "border-primary bg-primary/8"
+            : "border-border hover:border-primary/60 hover:bg-muted/30"
         )}
       >
         <input
@@ -218,19 +217,19 @@ export function ExifBulkUploader({
             e.target.value = "";
           }}
         />
-        <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 text-[#4F46E5]">
+        <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/12 text-primary dark:bg-primary/20 dark:text-[#22D3EE]">
           {isUploading ? (
             <Loader2 className="h-6 w-6 animate-spin" />
           ) : (
             <UploadCloud className="h-6 w-6" />
           )}
         </div>
-        <p className="font-heading text-sm font-bold text-slate-900 sm:text-base">
+        <p className="font-heading text-sm font-bold text-foreground sm:text-base">
           {isUploading
             ? "Membaca EXIF & mencocokkan ke kategori..."
             : "Bulk Upload DSLR / Mirrorless (Drag & Drop)"}
         </p>
-        <p className="mt-1 max-w-lg text-xs text-slate-500">
+        <p className="mt-1 max-w-lg text-xs text-muted-foreground">
           {rundownMode === "LIVE_TOGGLE"
             ? "Foto dicocokkan dengan rekaman waktu ON/OFF kategori via exifr (fallback nama file & waktu file)."
             : "Metadata DateTimeOriginal dibaca langsung di browser via exifr lalu dicocokkan dengan jadwal kategori."}
@@ -238,90 +237,92 @@ export function ExifBulkUploader({
       </div>
 
       {queue.length > 0 && (
-        <Card className="border-slate-200 bg-white">
-          <CardContent className="space-y-3 py-3">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <div className="flex items-center gap-2">
-                <span className="font-semibold">Antrean Upload ({queue.length})</span>
-                <Badge variant="secondary">{doneCount} selesai</Badge>
-                {errorCount > 0 && (
-                  <Badge variant="destructive">{errorCount} gagal</Badge>
-                )}
-              </div>
-              <div className="flex items-center gap-2">
-                {errorCount > 0 && (
-                  <Button
-                    size="xs"
-                    variant="outline"
-                    onClick={handleRetryFailed}
-                    disabled={isUploading}
-                  >
-                    <RefreshCw className="mr-1 h-3 w-3" />
-                    Coba Ulang
-                  </Button>
-                )}
+        <div className="space-y-3 rounded-2xl border border-border bg-card p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="flex items-center gap-2">
+              <span className="font-semibold text-foreground">
+                Antrean Upload ({queue.length})
+              </span>
+              <Badge variant="secondary">{doneCount} selesai</Badge>
+              {errorCount > 0 && (
+                <Badge variant="destructive">{errorCount} gagal</Badge>
+              )}
+            </div>
+            <div className="flex items-center gap-2">
+              {errorCount > 0 && (
                 <Button
                   size="xs"
-                  variant="ghost"
-                  onClick={() => setQueue([])}
+                  variant="outline"
+                  onClick={handleRetryFailed}
                   disabled={isUploading}
+                  className="rounded-lg"
                 >
-                  Bersihkan Log
+                  <RefreshCw className="mr-1 h-3 w-3" />
+                  Coba Ulang
                 </Button>
-              </div>
+              )}
+              <Button
+                size="xs"
+                variant="ghost"
+                onClick={() => setQueue([])}
+                disabled={isUploading}
+                className="rounded-lg"
+              >
+                Bersihkan Log
+              </Button>
             </div>
+          </div>
 
-            <div className="max-h-52 space-y-1.5 overflow-y-auto pr-1">
-              {queue.map((item) => (
-                <div
-                  key={item.id}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-100 bg-slate-50 px-2.5 py-1.5 text-xs"
-                >
-                  <div className="flex min-w-0 items-center gap-2">
-                    <FileImage className="h-3.5 w-3.5 shrink-0 text-slate-400" />
-                    <span className="max-w-[180px] truncate font-medium sm:max-w-xs">
-                      {item.file.name}
-                    </span>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    {item.takenAtIso && (
-                      <span className="inline-flex items-center gap-1 font-mono text-[11px] text-slate-500">
-                        <Clock className="h-3 w-3" />
-                        {formatShortTime(item.takenAtIso)}
-                      </span>
-                    )}
-                    {item.exifSource && (
-                      <Badge variant="outline" className="text-[10px]">
-                        {formatExifSourceLabel(item.exifSource)}
-                      </Badge>
-                    )}
-                    {item.status === "done" && (
-                      <Badge
-                        variant={item.matchedCategoryName ? "default" : "secondary"}
-                        className="text-[10px]"
-                      >
-                        {item.matchedCategoryName ?? "Uncategorized"}
-                      </Badge>
-                    )}
-                    {item.status === "processing" && (
-                      <Loader2 className="h-3.5 w-3.5 animate-spin text-[#4F46E5]" />
-                    )}
-                    {item.status === "done" && (
-                      <CheckCircle2 className="h-3.5 w-3.5 text-[#10B981]" />
-                    )}
-                    {item.status === "error" && (
-                      <span className="inline-flex items-center gap-1 text-destructive">
-                        <AlertTriangle className="h-3.5 w-3.5" />
-                        {item.errorMessage ?? "Gagal"}
-                      </span>
-                    )}
-                  </div>
+          <div className="max-h-52 space-y-1.5 overflow-y-auto pr-1">
+            {queue.map((item) => (
+              <div
+                key={item.id}
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border/70 bg-muted/40 px-3 py-2 text-xs"
+              >
+                <div className="flex min-w-0 items-center gap-2">
+                  <FileImage className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+                  <span className="max-w-[180px] truncate font-medium text-foreground sm:max-w-xs">
+                    {item.file.name}
+                  </span>
                 </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
+
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {item.takenAtIso && (
+                    <span className="inline-flex items-center gap-1 font-mono text-[11px] text-muted-foreground">
+                      <Clock className="h-3 w-3" />
+                      {formatShortTime(item.takenAtIso)}
+                    </span>
+                  )}
+                  {item.exifSource && (
+                    <Badge variant="outline" className="text-[10px]">
+                      {formatExifSourceLabel(item.exifSource)}
+                    </Badge>
+                  )}
+                  {item.status === "done" && (
+                    <Badge
+                      variant={item.matchedCategoryName ? "default" : "secondary"}
+                      className="text-[10px]"
+                    >
+                      {item.matchedCategoryName ?? "Uncategorized"}
+                    </Badge>
+                  )}
+                  {item.status === "processing" && (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin text-primary" />
+                  )}
+                  {item.status === "done" && (
+                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
+                  )}
+                  {item.status === "error" && (
+                    <span className="inline-flex items-center gap-1 text-destructive">
+                      <AlertTriangle className="h-3.5 w-3.5" />
+                      {item.errorMessage ?? "Gagal"}
+                    </span>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       )}
     </div>
   );

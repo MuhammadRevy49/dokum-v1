@@ -2,18 +2,13 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { Camera, CheckCircle2, Radio, UserCheck } from "lucide-react";
+import { CheckCircle2, Radio, UserCheck } from "lucide-react";
+import { DokumLogo } from "@/components/brand/DokumLogo";
 import { ExifBulkUploader } from "@/components/media/ExifBulkUploader";
 import { MobileCameraWatcher } from "@/components/media/MobileCameraWatcher";
+import { ThemeIconButton } from "@/components/theme/ThemeSwitch";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { localRepository } from "@/lib/data/local-repository";
@@ -86,7 +81,7 @@ export function JoinPortalClient({ inviteCode }: JoinPortalClientProps) {
 
   if (!ready) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F8FAFC] text-sm text-slate-500">
+      <div className="flex min-h-screen items-center justify-center bg-background text-sm text-muted-foreground">
         Memuat portal fotografer...
       </div>
     );
@@ -94,124 +89,128 @@ export function JoinPortalClient({ inviteCode }: JoinPortalClientProps) {
 
   if (!event) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#F8FAFC] px-4 text-center">
-        <Card className="w-full max-w-md border-slate-200 bg-white">
-          <CardHeader>
-            <CardTitle>Kode Event Tidak Ditemukan</CardTitle>
-            <CardDescription>
-              Kode undangan <code className="font-mono font-bold">{inviteCode}</code>{" "}
-              tidak cocok dengan event mana pun di perangkat ini.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Link href="/dashboard">
-              <Button className="w-full">Buka Dashboard Dokum</Button>
-            </Link>
-          </CardContent>
-        </Card>
+      <div className="flex min-h-screen flex-col items-center justify-center bg-background px-4 text-center">
+        <div className="w-full max-w-md space-y-4 rounded-2xl border border-border bg-card p-6">
+          <h1 className="font-heading text-lg font-bold text-foreground">
+            Kode Acara Tidak Ditemukan
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            Kode undangan <code className="font-mono font-bold">{inviteCode}</code>{" "}
+            tidak cocok dengan acara mana pun di perangkat ini.
+          </p>
+          <Link href="/dashboard">
+            <Button className="w-full rounded-xl">Buka Dashboard DOKUM</Button>
+          </Link>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC]">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex h-14 max-w-3xl items-center justify-between px-4">
-          <div className="flex items-center gap-2 font-heading font-bold">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#4F46E5] text-white">
-              <Camera className="h-4 w-4" />
+    <div className="min-h-screen bg-background">
+      <header className="sticky top-0 z-30 border-b border-border bg-card/95 backdrop-blur">
+        <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-4">
+          <div className="flex items-center gap-2.5">
+            <DokumLogo />
+            <span className="hidden rounded-lg bg-muted px-2 py-0.5 text-[11px] font-semibold text-muted-foreground sm:inline-block">
+              Portal Fotografer
             </span>
-            <span>Dokum Portal</span>
           </div>
-          <Badge variant="outline" className="font-mono text-xs">
-            {event.inviteCode}
-          </Badge>
+          <div className="flex items-center gap-2">
+            <ThemeIconButton />
+            <Badge variant="outline" className="rounded-xl px-3 py-1 font-mono text-xs">
+              {event.inviteCode}
+            </Badge>
+          </div>
         </div>
       </header>
 
       <main className="mx-auto w-full max-w-3xl space-y-5 px-4 py-6">
-        <Card className="border-slate-200 bg-white">
-          <CardHeader className="pb-3">
-            <CardDescription>{event.eventDate}</CardDescription>
-            <CardTitle className="font-heading text-xl">{event.title}</CardTitle>
-          </CardHeader>
-          <CardContent>
-            {activeCategory ? (
-              <div className="flex items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3">
-                <div className="flex items-center gap-2.5">
-                  <Radio className="h-5 w-5 animate-pulse text-[#10B981]" />
-                  <div>
-                    <p className="text-xs font-medium text-emerald-700">
-                      Kategori Aktif Sekarang (Live ON)
-                    </p>
-                    <p className="font-heading font-bold text-slate-900">
-                      {activeCategory.name}
-                    </p>
-                  </div>
+        <div className="space-y-3 rounded-2xl border border-border bg-card p-5">
+          <div>
+            <p className="text-xs font-medium text-muted-foreground">{event.eventDate}</p>
+            <h1 className="mt-0.5 font-heading text-xl font-bold text-foreground">
+              {event.title}
+            </h1>
+          </div>
+
+          {activeCategory ? (
+            <div className="flex items-center justify-between gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3.5">
+              <div className="flex items-center gap-2.5">
+                <Radio className="h-5 w-5 animate-pulse text-emerald-500" />
+                <div>
+                  <p className="text-xs font-medium text-emerald-700 dark:text-emerald-300">
+                    Kategori Aktif Sekarang (Live ON)
+                  </p>
+                  <p className="font-heading font-bold text-foreground">
+                    {activeCategory.name}
+                  </p>
                 </div>
-                {activeCategory.startTime && (
-                  <span className="font-mono text-xs text-slate-500">
-                    Mulai {formatShortTime(activeCategory.startTime)}
-                  </span>
-                )}
               </div>
-            ) : (
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-500">
-                {event.rundownMode === "LIVE_TOGGLE"
-                  ? "Menunggu panitia menyalakan kategori ON. Upload DSLR tetap dicocokkan dengan EXIF."
-                  : "Event menggunakan mode Terjadwal. Upload langsung dicocokkan dengan jam EXIF rundown."}
-              </div>
-            )}
-          </CardContent>
-        </Card>
+              {activeCategory.startTime && (
+                <span className="font-mono text-xs text-muted-foreground">
+                  Mulai {formatShortTime(activeCategory.startTime)}
+                </span>
+              )}
+            </div>
+          ) : (
+            <div className="rounded-xl border border-border bg-muted/40 p-3.5 text-xs text-muted-foreground">
+              {event.rundownMode === "LIVE_TOGGLE"
+                ? "Menunggu panitia menyalakan kategori ON. Upload DSLR tetap dicocokkan dengan EXIF."
+                : "Acara menggunakan mode Terjadwal. Upload langsung dicocokkan dengan jam EXIF rundown."}
+            </div>
+          )}
+        </div>
 
         {!photographerName ? (
-          <Card className="border-slate-200 bg-white">
-            <CardHeader>
-              <CardTitle className="font-heading text-base">
+          <div className="space-y-4 rounded-2xl border border-border bg-card p-5">
+            <div>
+              <h2 className="font-heading text-base font-bold text-foreground">
                 Identitas Fotografer / Tim
-              </CardTitle>
-              <CardDescription>
+              </h2>
+              <p className="text-xs text-muted-foreground">
                 Masukkan nama atau kode kamera untuk dicatat di riwayat upload.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <form onSubmit={handleSaveName} className="flex flex-col gap-3 sm:flex-row">
-                <div className="flex-1 space-y-1.5">
-                  <Label htmlFor="photographer-name" className="sr-only">
-                    Nama Fotografer
-                  </Label>
-                  <Input
-                    id="photographer-name"
-                    value={nameInput}
-                    onChange={(e) => setNameInput(e.target.value)}
-                    placeholder="Contoh: Raka - Cam A (Sony A7III)"
-                    required
-                  />
-                </div>
-                <Button type="submit">Mulai Upload</Button>
-              </form>
-            </CardContent>
-          </Card>
+              </p>
+            </div>
+            <form onSubmit={handleSaveName} className="flex flex-col gap-3 sm:flex-row">
+              <div className="flex-1 space-y-1.5">
+                <Label htmlFor="photographer-name" className="sr-only">
+                  Nama Fotografer
+                </Label>
+                <Input
+                  id="photographer-name"
+                  value={nameInput}
+                  onChange={(e) => setNameInput(e.target.value)}
+                  placeholder="Contoh: Raka - Cam A (Sony A7III)"
+                  className="h-10 rounded-xl"
+                  required
+                />
+              </div>
+              <Button type="submit" className="h-10 rounded-xl px-5 font-semibold">
+                Mulai Upload
+              </Button>
+            </form>
+          </div>
         ) : (
           <>
-            <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm">
-              <span className="flex items-center gap-2">
-                <UserCheck className="h-4 w-4 text-[#4F46E5]" />
+            <div className="flex items-center justify-between rounded-2xl border border-border bg-card px-4 py-3 text-sm">
+              <span className="flex items-center gap-2 text-foreground">
+                <UserCheck className="h-4 w-4 text-primary dark:text-[#22D3EE]" />
                 Masuk sebagai <strong>{photographerName}</strong>
               </span>
               <Button
                 variant="ghost"
                 size="xs"
                 onClick={() => setPhotographerName("")}
+                className="rounded-lg"
               >
                 Ganti Nama
               </Button>
             </div>
 
             {feedback && (
-              <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm text-emerald-800">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#10B981]" />
+              <div className="flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-sm text-emerald-700 dark:text-emerald-300">
+                <CheckCircle2 className="h-4 w-4 shrink-0" />
                 {feedback}
               </div>
             )}
@@ -235,42 +234,38 @@ export function JoinPortalClient({ inviteCode }: JoinPortalClientProps) {
               uploaderId={`guest-${photographerName.toLowerCase().replace(/\s+/g, "-")}`}
               uploaderName={photographerName}
               onUploadComplete={(count) =>
-                setFeedback(`${count} file berhasil diunggah ke galeri event!`)
+                setFeedback(`${count} file berhasil diunggah ke galeri acara!`)
               }
             />
 
             {myUploads.length > 0 && (
-              <Card className="border-slate-200 bg-white">
-                <CardHeader className="pb-3">
-                  <CardTitle className="font-heading text-sm">
-                    Upload Terbaru Anda ({myUploads.length})
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
-                    {myUploads.map((item) => {
-                      const catName =
-                        categories.find((c) => c.id === item.categoryId)?.name ??
-                        "Uncategorized";
-                      return (
-                        <div key={item.id} className="space-y-1">
-                          <div className="aspect-square overflow-hidden rounded-md border bg-slate-100">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
-                              src={item.thumbnailUrl}
-                              alt={item.fileName}
-                              className="h-full w-full object-cover"
-                            />
-                          </div>
-                          <p className="truncate text-[10px] font-medium text-slate-700">
-                            {catName}
-                          </p>
+              <div className="space-y-3 rounded-2xl border border-border bg-card p-5">
+                <h2 className="font-heading text-sm font-bold text-foreground">
+                  Upload Terbaru Anda ({myUploads.length})
+                </h2>
+                <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4">
+                  {myUploads.map((item) => {
+                    const catName =
+                      categories.find((c) => c.id === item.categoryId)?.name ??
+                      "Uncategorized";
+                    return (
+                      <div key={item.id} className="space-y-1">
+                        <div className="aspect-square overflow-hidden rounded-xl border border-border bg-muted">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={item.thumbnailUrl}
+                            alt={item.fileName}
+                            className="h-full w-full object-cover"
+                          />
                         </div>
-                      );
-                    })}
-                  </div>
-                </CardContent>
-              </Card>
+                        <p className="truncate text-[10px] font-medium text-muted-foreground">
+                          {catName}
+                        </p>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
             )}
           </>
         )}

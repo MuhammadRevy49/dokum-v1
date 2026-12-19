@@ -4,7 +4,6 @@ import { useRef, useState } from "react";
 import { Camera, CheckCircle2, Loader2, Radio, Smartphone } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { localRepository } from "@/lib/data/local-repository";
 import { extractTakenAt } from "@/lib/exif-parser";
 import {
@@ -13,6 +12,7 @@ import {
 } from "@/lib/storage/local-blob-store";
 import { requestPresignedUpload } from "@/lib/storage/r2-presigned";
 import type { EventCategory } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
 interface MobileCameraWatcherProps {
   eventId: string;
@@ -22,11 +22,6 @@ interface MobileCameraWatcherProps {
   onCaptureComplete?: (count: number, targetCategoryName: string) => void;
 }
 
-/**
- * Simulates & handles mobile camera quick-import:
- * When a category has `isActive === true` (ON), any photo/video captured or selected
- * from the phone camera is routed straight into that active category.
- */
 export function MobileCameraWatcher({
   eventId,
   activeCategory,
@@ -101,72 +96,71 @@ export function MobileCameraWatcher({
   };
 
   return (
-    <Card
-      className={
+    <div
+      className={cn(
+        "flex flex-col gap-3 rounded-2xl border p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5",
         activeCategory
-          ? "border-[#10B981]/50 bg-emerald-50/50"
-          : "border-slate-200 bg-slate-50/70"
-      }
+          ? "border-emerald-500/40 bg-emerald-500/10"
+          : "border-border bg-card"
+      )}
     >
-      <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="space-y-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#10B981]/15 text-[#10B981]">
-              <Smartphone className="h-4 w-4" />
-            </span>
-            <h3 className="font-heading text-sm font-bold text-slate-900">
-              Mode Kamera HP (Auto-Sync Kategori ON)
-            </h3>
-            {activeCategory ? (
-              <Badge className="gap-1 bg-[#10B981] text-white hover:bg-[#10B981]">
-                <Radio className="h-3 w-3 animate-pulse" />
-                ON: {activeCategory.name}
-              </Badge>
-            ) : (
-              <Badge variant="outline">Belum ada kategori ON</Badge>
-            )}
-          </div>
-          <p className="text-xs text-slate-600">
-            {activeCategory
-              ? `Foto/video yang diambil dari HP langsung diarahkan ke folder "${activeCategory.name}".`
-              : "Nyalakan salah satu kategori di menu Kontrol Live agar kamera HP otomatis masuk ke folder aktif."}
-          </p>
-          {lastMessage && (
-            <p className="flex items-center gap-1.5 text-xs font-medium text-emerald-700">
-              <CheckCircle2 className="h-3.5 w-3.5" />
-              {lastMessage}
-            </p>
+      <div className="space-y-1.5">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+            <Smartphone className="h-4 w-4" />
+          </span>
+          <h3 className="font-heading text-sm font-bold text-foreground">
+            Mode Kamera HP (Auto-Sync Kategori ON)
+          </h3>
+          {activeCategory ? (
+            <Badge className="gap-1 bg-emerald-500 text-white hover:bg-emerald-500">
+              <Radio className="h-3 w-3 animate-pulse" />
+              ON: {activeCategory.name}
+            </Badge>
+          ) : (
+            <Badge variant="outline">Belum ada kategori ON</Badge>
           )}
         </div>
+        <p className="text-xs text-muted-foreground">
+          {activeCategory
+            ? `Foto/video yang diambil dari HP langsung diarahkan ke folder "${activeCategory.name}".`
+            : "Nyalakan salah satu kategori di menu Kontrol Live agar kamera HP otomatis masuk ke folder aktif."}
+        </p>
+        {lastMessage && (
+          <p className="flex items-center gap-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+            <CheckCircle2 className="h-3.5 w-3.5" />
+            {lastMessage}
+          </p>
+        )}
+      </div>
 
-        <div className="shrink-0">
-          <input
-            ref={inputRef}
-            type="file"
-            accept="image/*,video/*"
-            capture="environment"
-            multiple
-            className="hidden"
-            onChange={(e) => {
-              void handleCameraFiles(e.target.files);
-              e.target.value = "";
-            }}
-          />
-          <Button
-            type="button"
-            disabled={!activeCategory || isProcessing}
-            onClick={() => inputRef.current?.click()}
-            className="w-full gap-2 bg-[#10B981] text-white hover:bg-emerald-600 sm:w-auto"
-          >
-            {isProcessing ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              <Camera className="h-4 w-4" />
-            )}
-            Ambil Foto / Quick-Import HP
-          </Button>
-        </div>
-      </CardContent>
-    </Card>
+      <div className="shrink-0">
+        <input
+          ref={inputRef}
+          type="file"
+          accept="image/*,video/*"
+          capture="environment"
+          multiple
+          className="hidden"
+          onChange={(e) => {
+            void handleCameraFiles(e.target.files);
+            e.target.value = "";
+          }}
+        />
+        <Button
+          type="button"
+          disabled={!activeCategory || isProcessing}
+          onClick={() => inputRef.current?.click()}
+          className="h-10 w-full gap-2 rounded-xl bg-emerald-600 px-4 font-semibold text-white hover:bg-emerald-700 sm:w-auto"
+        >
+          {isProcessing ? (
+            <Loader2 className="h-4 w-4 animate-spin" />
+          ) : (
+            <Camera className="h-4 w-4" />
+          )}
+          Ambil Foto / Quick-Import HP
+        </Button>
+      </div>
+    </div>
   );
 }

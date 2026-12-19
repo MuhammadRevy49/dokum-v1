@@ -1,25 +1,25 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
-  CalendarDays,
-  Camera,
-  ChevronLeft,
-  ChevronRight,
-  Database,
+  ChevronsLeft,
+  ChevronsRight,
+  FileText,
   History,
   Home,
+  LogOut,
   User,
 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { DokumLogo } from "@/components/brand/DokumLogo";
+import { localRepository } from "@/lib/data/local-repository";
+import { useDokumQuery } from "@/lib/data/use-dokum-sync";
 import { cn } from "@/lib/utils";
 
 export const MAIN_NAV_ITEMS = [
   { href: "/dashboard", label: "Beranda", icon: Home, matchExact: true },
-  { href: "/events", label: "Event", icon: CalendarDays, matchExact: false },
-  { href: "/history", label: "Riwayat", icon: History, matchExact: false },
+  { href: "/events", label: "Acara", icon: FileText, matchExact: false },
+  { href: "/history", label: "Aktifitas", icon: History, matchExact: false },
   { href: "/profile", label: "Profil", icon: User, matchExact: false },
 ];
 
@@ -30,45 +30,56 @@ interface SidebarProps {
 
 export function Sidebar({ collapsed, onToggleCollapse }: SidebarProps) {
   const pathname = usePathname();
+  const router = useRouter();
+  const user = useDokumQuery(() => localRepository.getCurrentUser(), null);
+
+  const initial = (user?.fullName ?? "A")
+    .trim()
+    .charAt(0)
+    .toUpperCase();
+
+  const handleLogout = () => {
+    localRepository.logout();
+    router.push("/login");
+  };
 
   return (
     <aside
       className={cn(
-        "hidden md:flex shrink-0 flex-col justify-between border-r border-slate-200 bg-white transition-all duration-200",
-        collapsed ? "w-[76px]" : "w-[260px]"
+        "relative hidden md:flex shrink-0 flex-col justify-between border-r border-sidebar-border bg-sidebar transition-all duration-200",
+        collapsed ? "w-[80px]" : "w-[244px]"
       )}
     >
-      <div className="space-y-6 p-4">
-        {/* Brand Logo + Collapse Toggle (useful on Tablet md:) */}
-        <div className="flex items-center justify-between gap-2 px-1">
-          <Link href="/dashboard" className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#4F46E5] text-white shadow-sm">
-              <Camera className="h-5 w-5" />
-            </span>
-            {!collapsed && (
-              <span className="font-heading text-lg font-extrabold tracking-tight text-slate-900">
-                Dokum
-              </span>
-            )}
+      {/* Floating Collapse Toggle on Seam */}
+      <button
+        type="button"
+        onClick={onToggleCollapse}
+        title={collapsed ? "Perluas Sidebar" : "Ciutkan Sidebar"}
+        aria-label={collapsed ? "Perluas Sidebar" : "Ciutkan Sidebar"}
+        className="absolute -right-3.5 top-[18px] z-40 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-border bg-card text-primary shadow-xs transition-colors hover:bg-accent dark:text-[#22D3EE]"
+      >
+        {collapsed ? (
+          <ChevronsRight className="h-3.5 w-3.5" />
+        ) : (
+          <ChevronsLeft className="h-3.5 w-3.5" />
+        )}
+      </button>
+
+      <div>
+        {/* Brand Header */}
+        <div
+          className={cn(
+            "flex h-16 items-center border-b border-transparent px-5",
+            collapsed && "justify-center px-2"
+          )}
+        >
+          <Link href="/dashboard" aria-label="DOKUM Beranda">
+            <DokumLogo collapsed={collapsed} />
           </Link>
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon-xs"
-            onClick={onToggleCollapse}
-            title={collapsed ? "Perluas Sidebar" : "Ciutkan Sidebar"}
-            className="text-slate-400 hover:text-slate-700"
-          >
-            {collapsed ? (
-              <ChevronRight className="h-4 w-4" />
-            ) : (
-              <ChevronLeft className="h-4 w-4" />
-            )}
-          </Button>
         </div>
 
         {/* 4 Menu Utama */}
-        <nav className="space-y-1">
+        <nav className="space-y-1.5 px-4 pt-3">
           {MAIN_NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const isActive = item.matchExact
@@ -81,11 +92,11 @@ export function Sidebar({ collapsed, onToggleCollapse }: SidebarProps) {
                 href={item.href}
                 title={collapsed ? item.label : undefined}
                 className={cn(
-                  "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors",
-                  collapsed && "justify-center px-2",
+                  "flex items-center gap-3 rounded-full px-4 py-2.5 text-sm font-medium transition-all",
+                  collapsed && "justify-center rounded-xl px-2.5",
                   isActive
-                    ? "bg-[#EEF2FF] text-[#4F46E5] font-semibold"
-                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                    ? "bg-primary text-primary-foreground shadow-sm shadow-primary/25 font-semibold"
+                    : "text-muted-foreground hover:bg-muted/80 hover:text-foreground"
                 )}
               >
                 <Icon className="h-4 w-4 shrink-0" />
@@ -96,24 +107,54 @@ export function Sidebar({ collapsed, onToggleCollapse }: SidebarProps) {
         </nav>
       </div>
 
-      {/* Mode Lokal Indicator */}
-      <div className="border-t border-slate-100 p-4">
+      {/* Bottom User Profile Card */}
+      <div className="border-t border-sidebar-border/80 p-3.5">
         {collapsed ? (
-          <div
-            className="flex justify-center"
-            title="Mode Lokal (Siap Firebase + Cloudflare R2)"
-          >
-            <Database className="h-4 w-4 text-slate-400" />
+          <div className="flex flex-col items-center gap-2">
+            <Link
+              href="/profile"
+              title={user ? `${user.fullName} (${user.email})` : "Profil"}
+              className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/12 text-sm font-bold text-primary dark:bg-primary/20 dark:text-[#22D3EE]"
+            >
+              {initial || "D"}
+            </Link>
+            <button
+              type="button"
+              onClick={handleLogout}
+              title="Keluar"
+              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            >
+              <LogOut className="h-4 w-4" />
+            </button>
           </div>
         ) : (
-          <div className="rounded-xl bg-slate-50 p-3 space-y-1.5 border border-slate-200/70">
-            <Badge variant="secondary" className="gap-1 text-[11px] font-medium">
-              <Database className="h-3 w-3 text-[#4F46E5]" />
-              Penyimpanan Lokal
-            </Badge>
-            <p className="text-[11px] leading-relaxed text-slate-500">
-              Siap dialihkan ke Firebase & Cloudflare R2 saat database produksi siap.
-            </p>
+          <div className="flex items-center justify-between gap-2 rounded-xl px-1.5 py-1">
+            <Link
+              href="/profile"
+              className="flex min-w-0 flex-1 items-center gap-2.5 rounded-lg p-1 transition-colors hover:bg-muted/60"
+            >
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/12 text-sm font-bold text-primary dark:bg-primary/20 dark:text-[#22D3EE]">
+                {initial || "D"}
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-sm font-semibold text-foreground leading-tight">
+                  {user?.fullName ?? "Tamu Dokum"}
+                </p>
+                <p className="truncate text-[11px] text-muted-foreground mt-0.5">
+                  {user?.email ?? "Klik untuk masuk"}
+                </p>
+              </div>
+            </Link>
+
+            <button
+              type="button"
+              onClick={handleLogout}
+              title={user ? "Keluar" : "Masuk"}
+              aria-label={user ? "Keluar" : "Masuk"}
+              className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            >
+              <LogOut className="h-4 w-4" />
+            </button>
           </div>
         )}
       </div>

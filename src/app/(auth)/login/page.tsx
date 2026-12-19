@@ -3,16 +3,11 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Camera, LogIn, ShieldCheck } from "lucide-react";
+import { LogIn, ShieldCheck } from "lucide-react";
+import { DokumLogo } from "@/components/brand/DokumLogo";
+import { ThemeIconButton } from "@/components/theme/ThemeSwitch";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { localRepository } from "@/lib/data/local-repository";
@@ -29,33 +24,42 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#F8FAFC] px-4 py-12">
-      <Card className="w-full max-w-md border-slate-200 shadow-sm">
-        <CardHeader className="space-y-3 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#4F46E5] text-white shadow-sm">
-            <Camera className="h-6 w-6" />
+    <div className="relative flex min-h-screen flex-col items-center justify-center bg-background px-4 py-12">
+      <div className="absolute right-4 top-4 sm:right-6 sm:top-6">
+        <ThemeIconButton />
+      </div>
+
+      <div className="w-full max-w-md space-y-6 rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8">
+        <div className="space-y-3 text-center">
+          <div className="flex justify-center">
+            <DokumLogo />
           </div>
           <div className="flex justify-center">
-            <Badge variant="secondary" className="gap-1 text-xs">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#4F46E5]" />
+            <Badge
+              variant="secondary"
+              className="gap-1.5 rounded-full px-3 py-1 text-xs font-medium"
+            >
+              <ShieldCheck className="h-3.5 w-3.5 text-primary dark:text-[#22D3EE]" />
               Mode Lokal (Siap Firebase Auth)
             </Badge>
           </div>
-          <CardTitle className="font-heading text-2xl font-bold">
-            Masuk ke Dokum
-          </CardTitle>
-          <CardDescription>
-            Satu klik dengan akun Google untuk mengelola event, rundown live, dan galeri
-            dokumentasi tim.
-          </CardDescription>
-        </CardHeader>
+          <div className="space-y-1 pt-1">
+            <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground">
+              Masuk ke DOKUM
+            </h1>
+            <p className="text-sm text-muted-foreground">
+              Satu klik dengan akun Google untuk mengelola acara, rundown live, dan galeri
+              dokumentasi tim.
+            </p>
+          </div>
+        </div>
 
-        <CardContent className="space-y-4">
+        <div className="space-y-4">
           <Button
             type="button"
             size="lg"
             onClick={handleGoogleDemoLogin}
-            className="w-full gap-2"
+            className="h-11 w-full gap-2 rounded-xl text-sm font-semibold shadow-xs"
           >
             <LogIn className="h-4 w-4" />
             Masuk dengan Google (Demo SSO)
@@ -65,14 +69,14 @@ export default function LoginPage() {
             <button
               type="button"
               onClick={() => setShowCustom((v) => !v)}
-              className="text-xs font-medium text-slate-500 underline-offset-4 hover:text-slate-800 hover:underline"
+              className="cursor-pointer text-xs font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
             >
               {showCustom ? "Sembunyikan akun demo" : "Ubah nama/email akun demo"}
             </button>
           </div>
 
           {showCustom && (
-            <div className="space-y-3 rounded-xl border bg-slate-50 p-3">
+            <div className="space-y-3 rounded-xl border border-border bg-muted/40 p-4">
               <div className="space-y-1.5">
                 <Label htmlFor="login-name" className="text-xs">
                   Nama Lengkap
@@ -81,7 +85,7 @@ export default function LoginPage() {
                   id="login-name"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  className="bg-white"
+                  className="h-9 rounded-xl bg-background"
                 />
               </div>
               <div className="space-y-1.5">
@@ -93,21 +97,24 @@ export default function LoginPage() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="bg-white"
+                  className="h-9 rounded-xl bg-background"
                 />
               </div>
             </div>
           )}
 
-          <div className="border-t pt-4 text-center text-xs text-slate-500">
+          <div className="border-t border-border pt-4 text-center text-xs text-muted-foreground">
             Fotografer lapangan tanpa akun? Buka portal{" "}
-            <Link href="/join/TECHFEST26" className="font-semibold text-[#4F46E5] underline">
+            <Link
+              href="/join/TECHFEST26"
+              className="font-semibold text-primary underline underline-offset-2 dark:text-[#22D3EE]"
+            >
               /join/TECHFEST26
             </Link>
             .
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     </div>
   );
 }
