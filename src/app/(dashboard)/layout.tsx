@@ -15,10 +15,10 @@ export default function DashboardShellLayout({
   const [createOpen, setCreateOpen] = useState(false);
 
   return (
-    <div className="flex min-h-screen bg-background text-foreground">
+    <div className="flex min-h-screen flex-col bg-background text-foreground md:h-screen md:flex-row md:overflow-hidden">
       <Suspense
         fallback={
-          <div className="hidden md:block w-[244px] shrink-0 border-r border-sidebar-border bg-sidebar" />
+          <div className="hidden md:block w-[244px] h-full shrink-0 rounded-r-2xl border-r border-sidebar-border bg-sidebar" />
         }
       >
         <Sidebar
@@ -27,7 +27,7 @@ export default function DashboardShellLayout({
         />
       </Suspense>
 
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex min-w-0 flex-1 flex-col md:h-full md:overflow-hidden">
         <Suspense
           fallback={
             <div className="h-16 shrink-0 border-b border-border bg-card" />
@@ -36,9 +36,11 @@ export default function DashboardShellLayout({
           <Navbar onOpenCreateEvent={() => setCreateOpen(true)} />
         </Suspense>
 
-        <main className="mx-auto w-full max-w-[1240px] flex-1 px-4 py-6 pb-24 sm:px-6 lg:px-8 md:pb-10">
-          {children}
-        </main>
+        <div className="flex-1 md:overflow-y-auto">
+          <main className="mx-auto w-full max-w-[1240px] px-4 py-6 pb-24 sm:px-6 lg:px-8 md:py-7 md:pb-10">
+            {children}
+          </main>
+        </div>
       </div>
 
       <Suspense fallback={null}>

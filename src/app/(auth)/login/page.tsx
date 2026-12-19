@@ -37,7 +37,7 @@ export default function LoginPage() {
           <div className="flex justify-center">
             <Badge
               variant="secondary"
-              className="gap-1.5 rounded-full px-3 py-1 text-xs font-medium"
+              className="gap-1.5 rounded-xl px-3 py-1 text-xs font-medium"
             >
               <ShieldCheck className="h-3.5 w-3.5 text-primary dark:text-[#22D3EE]" />
               Mode Lokal (Siap Firebase Auth)

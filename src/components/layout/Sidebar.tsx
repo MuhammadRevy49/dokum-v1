@@ -46,17 +46,17 @@ export function Sidebar({ collapsed, onToggleCollapse }: SidebarProps) {
   return (
     <aside
       className={cn(
-        "relative hidden md:flex shrink-0 flex-col justify-between border-r border-sidebar-border bg-sidebar transition-all duration-200",
+        "relative z-30 hidden md:flex md:h-full shrink-0 flex-col justify-between rounded-r-2xl border-r border-sidebar-border bg-sidebar shadow-[2px_0_12px_-4px_rgba(15,23,42,0.06)] transition-all duration-200 dark:shadow-[2px_0_16px_-4px_rgba(0,0,0,0.35)]",
         collapsed ? "w-[80px]" : "w-[244px]"
       )}
     >
-      {/* Floating Collapse Toggle on Seam */}
+      {/* Collapse Toggle on Seam */}
       <button
         type="button"
         onClick={onToggleCollapse}
         title={collapsed ? "Perluas Sidebar" : "Ciutkan Sidebar"}
         aria-label={collapsed ? "Perluas Sidebar" : "Ciutkan Sidebar"}
-        className="absolute -right-3.5 top-[18px] z-40 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-border bg-card text-primary shadow-xs transition-colors hover:bg-accent dark:text-[#22D3EE]"
+        className="absolute -right-3.5 top-[18px] z-40 flex h-7 w-7 cursor-pointer items-center justify-center rounded-xl border border-border bg-card text-primary shadow-xs transition-colors hover:bg-accent dark:text-[#22D3EE]"
       >
         {collapsed ? (
           <ChevronsRight className="h-3.5 w-3.5" />
@@ -92,8 +92,8 @@ export function Sidebar({ collapsed, onToggleCollapse }: SidebarProps) {
                 href={item.href}
                 title={collapsed ? item.label : undefined}
                 className={cn(
-                  "flex items-center gap-3 rounded-full px-4 py-2.5 text-sm font-medium transition-all",
-                  collapsed && "justify-center rounded-xl px-2.5",
+                  "flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-medium transition-all",
+                  collapsed && "justify-center px-2.5",
                   isActive
                     ? "bg-primary text-primary-foreground shadow-sm shadow-primary/25 font-semibold"
                     : "text-muted-foreground hover:bg-muted/80 hover:text-foreground"

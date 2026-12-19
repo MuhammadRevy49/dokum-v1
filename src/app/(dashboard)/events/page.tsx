@@ -311,7 +311,7 @@ export default function EventsPage() {
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <span className="text-muted-foreground">Filter aktif:</span>
           {effectiveQuery && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 font-medium text-foreground">
+            <span className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-1 font-medium text-foreground">
               Kata kunci: &ldquo;{effectiveQuery}&rdquo;
               <button
                 type="button"
@@ -326,7 +326,7 @@ export default function EventsPage() {
             </span>
           )}
           {startDate && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 font-medium text-foreground">
+            <span className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-1 font-medium text-foreground">
               Dari: {startDate}
               <button
                 type="button"
@@ -338,7 +338,7 @@ export default function EventsPage() {
             </span>
           )}
           {endDate && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 font-medium text-foreground">
+            <span className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-1 font-medium text-foreground">
               Sampai: {endDate}
               <button
                 type="button"
@@ -350,7 +350,7 @@ export default function EventsPage() {
             </span>
           )}
           {statusFilter !== "ALL" && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 font-medium text-foreground">
+            <span className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-1 font-medium text-foreground">
               Status: {statusFilter === "ACTIVE" ? "Aktif" : "Selesai"}
               <button
                 type="button"

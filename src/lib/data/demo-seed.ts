@@ -109,7 +109,7 @@ export function createDemoSeedBundle(): DemoSeedBundle {
       thumbnailUrl: makeEventCoverSvg({
         title: "TechFest Kampus 2026",
         subtitle: "Scheduled Rundown • EXIF Auto-Grouping",
-        accentFrom: "#0891B2",
+        accentFrom: "#0284C7",
         accentTo: "#0F172A",
       }),
       eventDate: dateStr,
@@ -126,8 +126,8 @@ export function createDemoSeedBundle(): DemoSeedBundle {
       thumbnailUrl: makeEventCoverSvg({
         title: "Workshop Kreator Muda",
         subtitle: "Live Toggle Mode • Kamera HP & DSLR",
-        accentFrom: "#059669",
-        accentTo: "#064E3B",
+        accentFrom: "#0284C7",
+        accentTo: "#0F172A",
       }),
       eventDate: dateStr,
       rundownMode: "LIVE_TOGGLE",
@@ -160,7 +160,7 @@ export function createDemoSeedBundle(): DemoSeedBundle {
       thumbnailUrl: makeEventCoverSvg({
         title: "Expo Desain Produk",
         subtitle: "Selesai • Live Toggle Archive",
-        accentFrom: "#475569",
+        accentFrom: "#0284C7",
         accentTo: "#0F172A",
       }),
       eventDate: dateStr,

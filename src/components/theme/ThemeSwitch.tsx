@@ -35,7 +35,7 @@ export function ThemeSegmentedToggle({ className }: { className?: string }) {
         className={cn(
           "rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer",
           theme === "dark"
-            ? "bg-secondary text-[#22D3EE] shadow-xs ring-1 ring-white/10"
+            ? "bg-muted text-[#22D3EE] shadow-xs ring-1 ring-white/10"
             : "text-muted-foreground hover:text-foreground"
         )}
       >

@@ -205,7 +205,7 @@ export const localRepository: DokumRepository = {
           input.rundownMode === "LIVE_TOGGLE"
             ? "Live Manual Toggle (On/Off)"
             : "Pre-Scheduled Rundown (EXIF)",
-        accentFrom: input.rundownMode === "LIVE_TOGGLE" ? "#059669" : "#0891B2",
+        accentFrom: "#0284C7",
         accentTo: "#0F172A",
       });
 
