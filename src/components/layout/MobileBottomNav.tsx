@@ -9,7 +9,7 @@ export function MobileBottomNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 backdrop-blur md:hidden">
+    <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 backdrop-blur rounded-t-3xl md:hidden">
       <div className="grid grid-cols-4 px-2 py-1.5">
         {MAIN_NAV_ITEMS.map((item) => {
           const Icon = item.icon;

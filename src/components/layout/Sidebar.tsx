@@ -46,7 +46,7 @@ export function Sidebar({ collapsed, onToggleCollapse }: SidebarProps) {
   return (
     <aside
       className={cn(
-        "relative z-30 hidden md:flex md:h-full shrink-0 flex-col justify-between rounded-r-2xl border-r border-sidebar-border bg-sidebar shadow-[2px_0_12px_-4px_rgba(15,23,42,0.06)] transition-all duration-200 dark:shadow-[2px_0_16px_-4px_rgba(0,0,0,0.35)]",
+        "relative z-30 hidden md:flex md:h-full shrink-0 flex-col justify-between rounded-br-3xl border-r border-sidebar-border bg-sidebar shadow-[2px_0_12px_-4px_rgba(15,23,42,0.06)] transition-all duration-200 dark:shadow-[2px_0_16px_-4px_rgba(0,0,0,0.35)]",
         collapsed ? "w-[80px]" : "w-[244px]"
       )}
     >
@@ -92,7 +92,7 @@ export function Sidebar({ collapsed, onToggleCollapse }: SidebarProps) {
                 href={item.href}
                 title={collapsed ? item.label : undefined}
                 className={cn(
-                  "flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-medium transition-all",
+                  "flex items-center gap-3 rounded-md px-4 py-2.5 text-sm font-medium transition-all",
                   collapsed && "justify-center px-2.5",
                   isActive
                     ? "bg-primary text-primary-foreground shadow-sm shadow-primary/25 font-semibold"

@@ -118,7 +118,7 @@ export default function BerandaPage() {
           <ThemeSegmentedToggle />
           <Button
             onClick={() => setCreateOpen(true)}
-            className="h-10 gap-1.5 rounded-xl px-5 text-sm font-semibold shadow-xs"
+            className="h-10 gap-1.5 rounded-md px-5 text-sm font-semibold shadow-xs"
           >
             <Plus className="h-4 w-4" />
             Tambah Acara
@@ -204,7 +204,7 @@ export default function BerandaPage() {
             <p className="text-sm text-muted-foreground">
               Belum ada acara. Klik tombol Tambah Acara untuk memulai dokumentasi.
             </p>
-            <Button onClick={() => setCreateOpen(true)} className="rounded-xl">
+            <Button onClick={() => setCreateOpen(true)} className="rounded-md">
               <Plus className="mr-1.5 h-4 w-4" />
               Tambah Acara
             </Button>
