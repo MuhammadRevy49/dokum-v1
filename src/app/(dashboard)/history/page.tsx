@@ -125,47 +125,37 @@ export default function HistoryPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-[26px]">
-            Aktifitas Tim
-          </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Catatan kronologis tombol Live On/Off, upload DSLR, kamera HP, dan pemindahan
-            kategori.
-          </p>
+      {/* Filter Pills & Total Count */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-wrap gap-2">
+          {[
+            { key: "ALL" as const, label: "Semua Aktifitas" },
+            { key: "LIVE" as const, label: "Live On/Off" },
+            { key: "UPLOAD" as const, label: "Upload & Kamera HP" },
+            { key: "EDIT" as const, label: "Koreksi Waktu & Pindah" },
+          ].map((tab) => {
+            const active = filterGroup === tab.key;
+            return (
+              <button
+                key={tab.key}
+                type="button"
+                onClick={() => setFilterGroup(tab.key)}
+                className={cn(
+                  "h-9 cursor-pointer rounded-full px-4 text-xs font-semibold transition-all",
+                  active
+                    ? "bg-dokum-gradient text-white shadow-xs"
+                    : "border border-border bg-card text-muted-foreground hover:text-foreground"
+                )}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
         </div>
 
-        <span className="text-xs font-medium text-muted-foreground">
+        <span className="shrink-0 text-xs font-medium text-muted-foreground">
           {ready ? `${filtered.length} catatan aktifitas` : ""}
         </span>
-      </div>
-
-      {/* Filter Pills */}
-      <div className="flex flex-wrap gap-2">
-        {[
-          { key: "ALL" as const, label: "Semua Aktifitas" },
-          { key: "LIVE" as const, label: "Live On/Off" },
-          { key: "UPLOAD" as const, label: "Upload & Kamera HP" },
-          { key: "EDIT" as const, label: "Koreksi Waktu & Pindah" },
-        ].map((tab) => {
-          const active = filterGroup === tab.key;
-          return (
-            <button
-              key={tab.key}
-              type="button"
-              onClick={() => setFilterGroup(tab.key)}
-              className={cn(
-                "h-9 cursor-pointer rounded-full px-4 text-xs font-semibold transition-all",
-                active
-                  ? "bg-dokum-gradient text-white shadow-xs"
-                  : "border border-border bg-card text-muted-foreground hover:text-foreground"
-              )}
-            >
-              {tab.label}
-            </button>
-          );
-        })}
       </div>
 
       {!ready ? (

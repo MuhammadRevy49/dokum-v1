@@ -55,31 +55,11 @@ export default function ProfilePage() {
   const initial = stats.user?.fullName?.trim().charAt(0).toUpperCase() ?? null;
 
   if (!ready) {
-    return (
-      <div className="mx-auto max-w-4xl space-y-6">
-        <div>
-          <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-[26px]">
-            Profil & Pengaturan
-          </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Kelola akun panitia, tampilan mode terang/gelap, dan kesiapan cloud storage.
-          </p>
-        </div>
-        <DokumLoading label="Memuat profil..." />
-      </div>
-    );
+    return <DokumLoading label="Memuat profil..." />;
   }
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6">
-      <div>
-        <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-[26px]">
-          Profil & Pengaturan
-        </h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Kelola akun panitia, tampilan mode terang/gelap, dan kesiapan cloud storage.
-        </p>
-      </div>
+    <div className="space-y-6">
 
       {/* Info Akun */}
       <div className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-5 sm:flex-row sm:items-center sm:justify-between">
