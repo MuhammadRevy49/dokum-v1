@@ -128,11 +128,44 @@ export default function ProfilePage() {
 
       {/* Premium Account Hero Card */}
       <section className="overflow-hidden rounded-2xl border border-border bg-card shadow-2xs">
-        {/* Top Brand Gradient Banner */}
-        <div className="relative h-24 w-full bg-dokum-gradient sm:h-28">
-          <div className="pointer-events-none absolute -right-10 -top-12 h-44 w-44 rounded-full bg-white/15 blur-xl" />
-          <div className="pointer-events-none absolute left-1/3 -bottom-12 h-32 w-32 rounded-full bg-white/10 blur-lg" />
-          <div className="flex h-full items-start justify-end p-4 sm:p-5">
+        {/* Top Brand Gradient Banner with Documentation / Lens Abstract Elements */}
+        <div className="relative h-24 w-full overflow-hidden bg-dokum-gradient sm:h-28">
+          {/* Ambient bokeh & light beam */}
+          <div className="pointer-events-none absolute -right-10 -top-12 h-48 w-48 rounded-full bg-white/15 blur-xl" />
+          <div className="pointer-events-none absolute left-1/4 -bottom-14 h-36 w-36 rounded-full bg-white/10 blur-lg" />
+          <div className="pointer-events-none absolute inset-y-0 left-1/2 w-64 -skew-x-12 bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+
+          {/* Abstract camera lens rings, photo frames & viewfinder geometry */}
+          <svg
+            viewBox="0 0 1200 160"
+            preserveAspectRatio="xMidYMid slice"
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full"
+          >
+            {/* Concentric aperture / lens rings */}
+            <circle cx="980" cy="80" r="88" fill="none" stroke="white" strokeOpacity="0.12" strokeWidth="1.5" />
+            <circle cx="980" cy="80" r="56" fill="none" stroke="white" strokeOpacity="0.18" strokeWidth="1.5" strokeDasharray="6 6" />
+            <circle cx="980" cy="80" r="24" fill="white" fillOpacity="0.08" stroke="white" strokeOpacity="0.22" strokeWidth="1.5" />
+            <circle cx="1018" cy="46" r="6" fill="white" fillOpacity="0.22" />
+
+            {/* Overlapping photo card silhouettes */}
+            <rect x="640" y="26" width="96" height="68" rx="10" transform="rotate(-7 640 26)" fill="white" fillOpacity="0.07" stroke="white" strokeOpacity="0.16" strokeWidth="1.2" />
+            <rect x="708" y="38" width="104" height="72" rx="10" transform="rotate(5 708 38)" fill="white" fillOpacity="0.09" stroke="white" strokeOpacity="0.20" strokeWidth="1.2" />
+
+            {/* Viewfinder framing brackets */}
+            <path d="M 38 24 L 24 24 L 24 38" fill="none" stroke="white" strokeOpacity="0.28" strokeWidth="2" strokeLinecap="round" />
+            <path d="M 24 122 L 24 136 L 38 136" fill="none" stroke="white" strokeOpacity="0.28" strokeWidth="2" strokeLinecap="round" />
+            <path d="M 1162 24 L 1176 24 L 1176 38" fill="none" stroke="white" strokeOpacity="0.28" strokeWidth="2" strokeLinecap="round" />
+            <path d="M 1176 122 L 1176 136 L 1162 136" fill="none" stroke="white" strokeOpacity="0.28" strokeWidth="2" strokeLinecap="round" />
+
+            {/* EXIF timeline ticks & dots */}
+            <line x1="180" y1="120" x2="540" y2="120" stroke="white" strokeOpacity="0.16" strokeWidth="1.5" strokeDasharray="3 8" />
+            <circle cx="240" cy="120" r="3.5" fill="white" fillOpacity="0.26" />
+            <circle cx="360" cy="120" r="4.5" fill="white" fillOpacity="0.34" />
+            <circle cx="480" cy="120" r="3.5" fill="white" fillOpacity="0.26" />
+          </svg>
+
+          <div className="relative z-10 flex h-full items-start justify-end p-4 sm:p-5">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
               <Sparkles className="h-3 w-3" />
               Workspace Panitia
@@ -195,10 +228,16 @@ export default function ProfilePage() {
                   <Button
                     type="button"
                     onClick={() => setUpgradeOpen(true)}
-                    className="h-10 rounded-full px-5 text-sm font-semibold shadow-xs"
+                    className="relative h-10 overflow-hidden rounded-full px-5 text-sm font-semibold shadow-sm shadow-[#0475B1]/25"
                   >
-                    <Crown className="mr-1.5 h-4 w-4" />
-                    Upgrade Pro
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/40 to-transparent animate-dokum-shimmer"
+                    />
+                    <span className="relative z-10 inline-flex items-center">
+                      <Crown className="mr-1.5 h-4 w-4" />
+                      Upgrade Pro
+                    </span>
                   </Button>
                 </>
               ) : (

@@ -45,7 +45,9 @@ export function Navbar({ onOpenCreateEvent }: NavbarProps) {
           />
         )}
 
-        <ThemeIconButton className={pathname === "/dashboard" ? "md:hidden" : ""} />
+        {!pathname.startsWith("/profile") && (
+          <ThemeIconButton className={pathname === "/dashboard" ? "md:hidden" : ""} />
+        )}
       </div>
     </header>
   );
