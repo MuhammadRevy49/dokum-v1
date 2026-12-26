@@ -89,7 +89,7 @@ export function createDemoSeedBundle(): DemoSeedBundle {
   const user: UserProfile = {
     id: "usr-demo-1",
     fullName: "Andi Pratama",
-    email: "andi.pratama@dokum.id",
+    email: "andi.pratama@gmail.com",
     role: "organizer",
     cloudMode: "LOCAL",
     updatedAt: todayAt(7, 30),

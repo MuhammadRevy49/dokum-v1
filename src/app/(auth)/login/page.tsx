@@ -16,7 +16,7 @@ export default function LoginPage() {
   const router = useRouter();
   const [showCustom, setShowCustom] = useState(false);
   const [fullName, setFullName] = useState("Andi Pratama");
-  const [email, setEmail] = useState("andi.pratama@dokum.id");
+  const [email, setEmail] = useState("andi.pratama@gmail.com");
 
   const handleGoogleDemoLogin = () => {
     localRepository.loginGoogleDemo(fullName, email);

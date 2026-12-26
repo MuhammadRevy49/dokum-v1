@@ -153,11 +153,11 @@ export const localRepository: DokumRepository = {
     }
   },
 
-  loginGoogleDemo(fullName = "Andi Pratama", email = "andi.pratama@dokum.id"): UserProfile {
+  loginGoogleDemo(fullName = "Andi Pratama", email = "andi.pratama@gmail.com"): UserProfile {
     const user: UserProfile = {
       id: generateId("usr"),
       fullName: fullName.trim() || "Andi Pratama",
-      email: email.trim() || "andi.pratama@dokum.id",
+      email: email.trim() || "andi.pratama@gmail.com",
       role: "organizer",
       cloudMode: "LOCAL",
       updatedAt: new Date().toISOString(),
