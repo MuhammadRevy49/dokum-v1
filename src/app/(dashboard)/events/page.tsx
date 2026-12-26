@@ -4,12 +4,13 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
   AlignJustify,
   Calendar,
-  CheckCircle2,
   Filter,
   LayoutGrid,
-  Plus,
   X,
 } from "lucide-react";
+import { DokumLoading } from "@/components/common/DokumLoading";
+import { FeedbackBanner } from "@/components/common/FeedbackBanner";
+import { AddEventButton } from "@/components/events/AddEventButton";
 import { CreateEventModal } from "@/components/events/CreateEventModal";
 import { EventCard } from "@/components/events/EventCard";
 import { Button } from "@/components/ui/button";
@@ -29,7 +30,7 @@ const EMPTY_EVENTS: EventSummary[] = [];
 export default function EventsPage() {
   const ready = useDokumReady();
   const [createOpen, setCreateOpen] = useState(false);
-  const [viewMode, setViewMode] = useState<"grid" | "row">("grid");
+  const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [filterOpen, setFilterOpen] = useState(false);
 
   // Draft input & applied search/filter states
@@ -144,14 +145,14 @@ export default function EventsPage() {
                 className={cn(
                   "relative flex h-full shrink-0 cursor-pointer items-center gap-1.5 border-l border-border px-3.5 text-xs font-medium transition-colors",
                   filterOpen || hasActiveFilter
-                    ? "bg-accent/70 text-primary dark:bg-primary/20 dark:text-[#22D3EE]"
+                    ? "bg-accent/70 text-[#0475B1] dark:bg-primary/20 dark:text-[#2EBEF0]"
                     : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
                 )}
               >
                 <Filter className="h-3.5 w-3.5" />
                 <span>Filter</span>
                 {hasActiveFilter && (
-                  <span className="h-1.5 w-1.5 rounded-full bg-primary dark:bg-[#22D3EE]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#0475B1] dark:bg-[#2EBEF0]" />
                 )}
               </button>
             </div>
@@ -172,7 +173,7 @@ export default function EventsPage() {
                           setEndDate("");
                           setStatusFilter("ALL");
                         }}
-                        className="cursor-pointer text-[11px] font-medium text-primary hover:underline dark:text-[#22D3EE]"
+                        className="cursor-pointer text-[11px] font-medium text-[#0475B1] hover:underline dark:text-[#2EBEF0]"
                       >
                         Bersihkan
                       </button>
@@ -226,9 +227,9 @@ export default function EventsPage() {
                           type="button"
                           onClick={() => setStatusFilter(opt.key)}
                           className={cn(
-                            "h-8 cursor-pointer rounded-lg border text-xs font-medium transition-colors",
+                            "h-8 cursor-pointer rounded-full border text-xs font-medium transition-colors",
                             statusFilter === opt.key
-                              ? "border-primary bg-primary text-primary-foreground"
+                              ? "border-[#0475B1] bg-dokum-gradient text-white"
                               : "border-border bg-background text-muted-foreground hover:text-foreground"
                           )}
                         >
@@ -244,7 +245,7 @@ export default function EventsPage() {
 
           <Button
             type="submit"
-            className="h-10 rounded-xl px-5 text-sm font-semibold shadow-2xs"
+            className="h-10 rounded-full px-5 text-sm font-semibold shadow-2xs"
           >
             Cari
           </Button>
@@ -253,26 +254,26 @@ export default function EventsPage() {
             type="button"
             variant="outline"
             onClick={handleReset}
-            className="h-10 rounded-xl border-border bg-card px-4 text-sm font-semibold text-primary hover:bg-accent/50 dark:text-[#22D3EE]"
+            className="h-10 rounded-full border-border bg-card px-5 text-sm font-semibold text-[#0475B1] hover:bg-accent/50 dark:text-[#2EBEF0]"
           >
             Reset
           </Button>
         </div>
 
         <div className="flex items-center justify-between gap-3 sm:justify-end">
-          {/* Grid / Row Switcher */}
+          {/* Grid / List Switcher */}
           <div
             role="group"
             aria-label="Tampilan acara"
-            className="inline-flex h-10 items-center rounded-xl border border-border bg-muted/50 p-1 dark:bg-card/60"
+            className="inline-flex h-10 items-center rounded-full border border-border bg-muted/50 p-1 dark:bg-card/60"
           >
             <button
               type="button"
               onClick={() => setViewMode("grid")}
               className={cn(
-                "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition-all",
+                "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold transition-all",
                 viewMode === "grid"
-                  ? "bg-card text-primary shadow-xs ring-1 ring-border/70 dark:bg-secondary dark:text-[#22D3EE]"
+                  ? "bg-card text-[#0475B1] shadow-xs ring-1 ring-border/70 dark:bg-secondary dark:text-[#2EBEF0]"
                   : "text-muted-foreground hover:text-foreground"
               )}
             >
@@ -282,27 +283,20 @@ export default function EventsPage() {
 
             <button
               type="button"
-              onClick={() => setViewMode("row")}
+              onClick={() => setViewMode("list")}
               className={cn(
-                "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition-all",
-                viewMode === "row"
-                  ? "bg-card text-primary shadow-xs ring-1 ring-border/70 dark:bg-secondary dark:text-[#22D3EE]"
+                "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold transition-all",
+                viewMode === "list"
+                  ? "bg-card text-[#0475B1] shadow-xs ring-1 ring-border/70 dark:bg-secondary dark:text-[#2EBEF0]"
                   : "text-muted-foreground hover:text-foreground"
               )}
             >
               <AlignJustify className="h-3.5 w-3.5" />
-              <span>Row</span>
+              <span>List</span>
             </button>
           </div>
 
-          <Button
-            type="button"
-            onClick={() => setCreateOpen(true)}
-            className="h-10 gap-1.5 rounded-xl px-5 text-sm font-semibold shadow-xs"
-          >
-            <Plus className="h-4 w-4" />
-            Tambah Acara
-          </Button>
+          <AddEventButton onClick={() => setCreateOpen(true)} />
         </div>
       </form>
 
@@ -364,36 +358,25 @@ export default function EventsPage() {
         </div>
       )}
 
-      {feedback && (
-        <div className="flex items-center justify-between gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-sm text-emerald-700 dark:text-emerald-300">
-          <span className="flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 shrink-0" />
-            {feedback}
-          </span>
-          <Button variant="ghost" size="xs" onClick={() => setFeedback(null)}>
-            Tutup
-          </Button>
-        </div>
-      )}
+      <FeedbackBanner message={feedback} onDismiss={() => setFeedback(null)} />
 
-      {/* Events Content (Grid or Row) */}
+      {/* Events Content (Grid or List) */}
       {!ready ? (
-        <div className="rounded-2xl border border-border bg-card py-16 text-center text-sm text-muted-foreground">
-          Memuat daftar acara...
-        </div>
+        <DokumLoading label="Memuat daftar acara..." />
       ) : filtered.length === 0 ? (
         <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border bg-card py-16 text-center px-4">
           <p className="text-sm text-muted-foreground">
             Tidak ada acara yang cocok dengan pencarian atau filter saat ini.
           </p>
           <div className="flex flex-wrap gap-2">
-            <Button variant="outline" onClick={handleReset} className="rounded-xl">
+            <Button
+              variant="outline"
+              onClick={handleReset}
+              className="h-10 rounded-full px-5 text-sm font-semibold"
+            >
               Reset Filter
             </Button>
-            <Button onClick={() => setCreateOpen(true)} className="rounded-xl">
-              <Plus className="mr-1.5 h-4 w-4" />
-              Tambah Acara
-            </Button>
+            <AddEventButton onClick={() => setCreateOpen(true)} />
           </div>
         </div>
       ) : viewMode === "grid" ? (
@@ -419,7 +402,7 @@ export default function EventsPage() {
               event={event}
               categories={categories}
               media={media}
-              variant="row"
+              variant="list"
               onShare={handleShare}
               onToggleStatus={handleToggleStatus}
               onDelete={handleDelete}

@@ -39,7 +39,7 @@ export default function LoginPage() {
               variant="secondary"
               className="gap-1.5 rounded-xl px-3 py-1 text-xs font-medium"
             >
-              <ShieldCheck className="h-3.5 w-3.5 text-primary dark:text-[#22D3EE]" />
+              <ShieldCheck className="h-3.5 w-3.5 text-[#0475B1] dark:text-[#2EBEF0]" />
               Mode Lokal (Siap Firebase Auth)
             </Badge>
           </div>
@@ -59,7 +59,7 @@ export default function LoginPage() {
             type="button"
             size="lg"
             onClick={handleGoogleDemoLogin}
-            className="h-11 w-full gap-2 rounded-xl text-sm font-semibold shadow-xs"
+            className="h-11 w-full gap-2 rounded-full text-sm font-semibold shadow-xs"
           >
             <LogIn className="h-4 w-4" />
             Masuk dengan Google (Demo SSO)
@@ -107,7 +107,7 @@ export default function LoginPage() {
             Fotografer lapangan tanpa akun? Buka portal{" "}
             <Link
               href="/join/TECHFEST26"
-              className="font-semibold text-primary underline underline-offset-2 dark:text-[#22D3EE]"
+              className="font-semibold text-[#0475B1] underline underline-offset-2 dark:text-[#2EBEF0]"
             >
               /join/TECHFEST26
             </Link>

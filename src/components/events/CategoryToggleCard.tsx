@@ -35,7 +35,7 @@ export function CategoryToggleCard({
     >
       <div className="space-y-1.5 min-w-0">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="font-mono text-xs text-muted-foreground">#{index + 1}</span>
+          <span className="tabular-nums text-xs text-muted-foreground">#{index + 1}</span>
           <h3 className="font-heading text-base font-bold text-foreground">
             {category.name}
           </h3>
@@ -55,7 +55,7 @@ export function CategoryToggleCard({
           </Badge>
         </div>
 
-        <div className="flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
+        <div className="flex items-center gap-1.5 tabular-nums text-xs text-muted-foreground">
           <Clock className="h-3.5 w-3.5 shrink-0" />
           {category.startTime ? (
             <span>
@@ -77,7 +77,7 @@ export function CategoryToggleCard({
           variant={isOn ? "destructive" : "default"}
           onClick={() => onToggle(category, !isOn)}
           className={cn(
-            "h-9 min-w-[144px] gap-1.5 rounded-xl font-semibold",
+            "h-9 min-w-[144px] gap-1.5 rounded-full font-semibold",
             !isOn && "bg-emerald-600 text-white hover:bg-emerald-700"
           )}
         >

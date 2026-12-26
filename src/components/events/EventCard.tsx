@@ -31,7 +31,7 @@ interface EventCardProps {
   event: DokumEvent;
   categories: EventCategory[];
   media: MediaFile[];
-  variant?: "grid" | "row";
+  variant?: "grid" | "list";
   onShare?: (event: DokumEvent) => void;
   onToggleStatus?: (event: DokumEvent) => void;
   onDelete?: (event: DokumEvent) => void;
@@ -156,14 +156,52 @@ export function EventCard({
     </div>
   );
 
-  if (variant === "row") {
+  const renderViewButton = () => (
+    <Link href={`/events/${event.id}`} className="shrink-0">
+      <Button className="h-10 w-full rounded-full px-5 text-sm font-semibold sm:w-auto">
+        Lihat Acara
+      </Button>
+    </Link>
+  );
+
+  const renderStatusTags = (compactLabel = false) => (
+    <>
+      <Badge
+        className={cn(
+          "border-0 text-[10px] font-semibold shadow-xs backdrop-blur-sm",
+          event.rundownMode === "LIVE_TOGGLE"
+            ? "bg-emerald-500/90 text-white"
+            : "bg-black/55 text-white"
+        )}
+      >
+        {event.rundownMode === "LIVE_TOGGLE" ? (
+          <>
+            <Radio className="mr-1 h-2.5 w-2.5" />
+            {compactLabel ? "Live" : "Live Toggle"}
+          </>
+        ) : (
+          <>
+            <Clock className="mr-1 h-2.5 w-2.5" />
+            Terjadwal
+          </>
+        )}
+      </Badge>
+      {event.status === "COMPLETED" && (
+        <Badge className="border-0 bg-zinc-900/80 text-[10px] text-zinc-200">
+          Selesai
+        </Badge>
+      )}
+    </>
+  );
+
+  if (variant === "list") {
     return (
       <article className="group rounded-2xl border border-border bg-card p-4 sm:p-5 transition-all duration-200 hover:shadow-md dark:hover:border-white/15">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-stretch sm:gap-6">
-          {/* Left Cover Thumbnail */}
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-stretch sm:gap-5">
+          {/* Left Cover Thumbnail — adapts to available row height */}
           <Link
             href={`/events/${event.id}`}
-            className="relative block aspect-video w-full shrink-0 overflow-hidden rounded-xl bg-muted sm:w-64 md:w-72"
+            className="relative block aspect-video w-full shrink-0 overflow-hidden rounded-xl bg-muted sm:aspect-auto sm:w-44 sm:self-stretch md:w-52"
           >
             {event.thumbnailUrl && (
               // eslint-disable-next-line @next/next/no-img-element
@@ -174,71 +212,47 @@ export function EventCard({
               />
             )}
 
-            <div className="absolute left-2.5 top-2.5 flex flex-wrap items-center gap-1.5">
-              <Badge
-                className={cn(
-                  "border-0 text-[10px] font-semibold shadow-xs backdrop-blur-sm",
-                  event.rundownMode === "LIVE_TOGGLE"
-                    ? "bg-emerald-500/90 text-white"
-                    : "bg-black/55 text-white"
-                )}
-              >
-                {event.rundownMode === "LIVE_TOGGLE" ? (
-                  <>
-                    <Radio className="mr-1 h-2.5 w-2.5" />
-                    Live
-                  </>
-                ) : (
-                  <>
-                    <Clock className="mr-1 h-2.5 w-2.5" />
-                    Terjadwal
-                  </>
-                )}
-              </Badge>
-              {event.status === "COMPLETED" && (
-                <Badge className="border-0 bg-zinc-900/80 text-[10px] text-zinc-200">
-                  Selesai
-                </Badge>
-              )}
+            <div className="absolute left-2 top-2 flex flex-wrap items-center gap-1">
+              {renderStatusTags(true)}
             </div>
 
             {activeCategory && (
-              <div className="absolute bottom-2 left-2.5 right-2.5 flex items-center gap-1.5 rounded-lg bg-black/70 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-xs">
-                <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400 animate-pulse" />
+              <div className="absolute bottom-2 left-2 right-2 flex items-center gap-1.5 rounded-lg bg-black/70 px-2 py-0.5 text-[10px] font-medium text-white backdrop-blur-xs">
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400 animate-pulse" />
                 <span className="truncate">LIVE: {activeCategory.name}</span>
               </div>
             )}
           </Link>
 
-          {/* Right Content */}
-          <div className="flex min-w-0 flex-1 flex-col justify-between gap-4">
+          {/* Right Content — proportional, consistent spacing */}
+          <div className="flex min-w-0 flex-1 flex-col justify-center gap-3.5">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0 space-y-1">
                 <Link href={`/events/${event.id}`}>
-                  <h3 className="truncate font-heading text-lg font-bold text-foreground transition-colors hover:text-primary dark:hover:text-[#22D3EE]">
+                  <h3 className="truncate font-heading text-lg font-bold text-foreground transition-colors hover:text-[#0475B1] dark:hover:text-[#2EBEF0]">
                     {event.title}
                   </h3>
                 </Link>
-                {event.description && (
-                  <p className="line-clamp-2 text-sm text-muted-foreground">
+                {event.description ? (
+                  <p className="line-clamp-1 text-sm text-muted-foreground">
                     {event.description}
+                  </p>
+                ) : (
+                  <p className="text-sm text-muted-foreground">
+                    Kode Undangan: {event.inviteCode}
                   </p>
                 )}
               </div>
 
               {renderMenu(
-                "flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground outline-none"
+                "flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground outline-none"
               )}
             </div>
 
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               {renderMetadata(true)}
 
-              <Link href={`/events/${event.id}`} className="shrink-0">
-                <Button className="h-10 w-full rounded-xl px-6 text-sm font-semibold sm:w-auto">
-                  Lihat Acara
-                </Button>
-              </Link>
+              {renderViewButton()}
             </div>
           </div>
         </div>
@@ -263,31 +277,7 @@ export function EventCard({
 
         {/* Subtle Mode / Status Tag on Top Left */}
         <div className="pointer-events-none absolute left-3 top-3 flex flex-wrap items-center gap-1.5">
-          <Badge
-            className={cn(
-              "border-0 text-[10px] font-semibold shadow-xs backdrop-blur-sm",
-              event.rundownMode === "LIVE_TOGGLE"
-                ? "bg-emerald-500/90 text-white"
-                : "bg-black/55 text-white"
-            )}
-          >
-            {event.rundownMode === "LIVE_TOGGLE" ? (
-              <>
-                <Radio className="mr-1 h-2.5 w-2.5" />
-                Live Toggle
-              </>
-            ) : (
-              <>
-                <Clock className="mr-1 h-2.5 w-2.5" />
-                Terjadwal
-              </>
-            )}
-          </Badge>
-          {event.status === "COMPLETED" && (
-            <Badge className="border-0 bg-zinc-900/80 text-[10px] text-zinc-200">
-              Selesai
-            </Badge>
-          )}
+          {renderStatusTags(false)}
         </div>
 
         {/* Top-Right Three-Dots Menu */}
@@ -308,7 +298,7 @@ export function EventCard({
       <div className="flex flex-1 flex-col justify-between gap-4 p-5">
         <div className="space-y-1">
           <Link href={`/events/${event.id}`}>
-            <h3 className="line-clamp-1 font-heading text-lg font-bold text-foreground transition-colors hover:text-primary dark:hover:text-[#22D3EE]">
+            <h3 className="line-clamp-1 font-heading text-lg font-bold text-foreground transition-colors hover:text-[#0475B1] dark:hover:text-[#2EBEF0]">
               {event.title}
             </h3>
           </Link>
@@ -326,11 +316,7 @@ export function EventCard({
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           {renderMetadata(false)}
 
-          <Link href={`/events/${event.id}`} className="shrink-0">
-            <Button className="h-10 w-full rounded-xl px-5 text-sm font-semibold sm:w-auto">
-              Lihat Acara
-            </Button>
-          </Link>
+          {renderViewButton()}
         </div>
       </div>
     </article>

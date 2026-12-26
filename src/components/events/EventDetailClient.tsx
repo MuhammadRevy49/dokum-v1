@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   ArrowLeft,
   Check,
-  CheckCircle2,
   Clock,
   Copy,
   Download,
@@ -14,6 +13,8 @@ import {
   Search,
   SlidersHorizontal,
 } from "lucide-react";
+import { DokumLoading } from "@/components/common/DokumLoading";
+import { FeedbackBanner } from "@/components/common/FeedbackBanner";
 import { BulkActionBar } from "@/components/gallery/BulkActionBar";
 import { MediaGrid } from "@/components/gallery/MediaGrid";
 import { TimeRangeSlider } from "@/components/gallery/TimeRangeSlider";
@@ -101,11 +102,7 @@ export function EventDetailClient({ eventId }: EventDetailClientProps) {
   }, [categoryFilter, media, searchQuery]);
 
   if (!ready) {
-    return (
-      <div className="rounded-2xl border border-border bg-card py-16 text-center text-sm text-muted-foreground">
-        Memuat detail acara...
-      </div>
-    );
+    return <DokumLoading label="Memuat detail acara..." />;
   }
 
   if (!event) {
@@ -115,7 +112,7 @@ export function EventDetailClient({ eventId }: EventDetailClientProps) {
           Acara tidak ditemukan di penyimpanan lokal.
         </p>
         <Link href="/events">
-          <Button className="rounded-xl">Kembali ke Daftar Acara</Button>
+          <Button className="rounded-full">Kembali ke Daftar Acara</Button>
         </Link>
       </div>
     );
@@ -197,7 +194,7 @@ export function EventDetailClient({ eventId }: EventDetailClientProps) {
                   "border-0 text-xs font-semibold",
                   event.rundownMode === "LIVE_TOGGLE"
                     ? "bg-emerald-500 text-white"
-                    : "bg-primary text-primary-foreground"
+                    : "bg-dokum-gradient text-white"
                 )}
               >
                 {event.rundownMode === "LIVE_TOGGLE" ? (
@@ -225,7 +222,7 @@ export function EventDetailClient({ eventId }: EventDetailClientProps) {
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             <Link href={`/events/${event.id}/rundown`}>
-              <Button size="sm" className="h-9 gap-1.5 rounded-xl px-4 font-semibold">
+              <Button size="sm" className="h-9 gap-1.5 rounded-full px-4 font-semibold">
                 <SlidersHorizontal className="h-3.5 w-3.5" />
                 {event.rundownMode === "LIVE_TOGGLE"
                   ? "Kontrol Live On/Off"
@@ -236,7 +233,7 @@ export function EventDetailClient({ eventId }: EventDetailClientProps) {
               size="sm"
               variant="outline"
               onClick={handleCopyInvite}
-              className="h-9 rounded-xl px-3.5"
+              className="h-9 rounded-full px-4"
             >
               {copiedInvite ? (
                 <>
@@ -255,7 +252,7 @@ export function EventDetailClient({ eventId }: EventDetailClientProps) {
                 size="icon-sm"
                 variant="outline"
                 title="Buka Portal Fotografer"
-                className="h-9 w-9 rounded-xl"
+                className="h-9 w-9 rounded-full"
               >
                 <ExternalLink className="h-4 w-4" />
               </Button>
@@ -265,7 +262,7 @@ export function EventDetailClient({ eventId }: EventDetailClientProps) {
               variant="outline"
               onClick={handleExportManifest}
               title="Export Manifest JSON"
-              className="h-9 w-9 rounded-xl"
+              className="h-9 w-9 rounded-full"
             >
               <Download className="h-4 w-4" />
             </Button>
@@ -273,17 +270,7 @@ export function EventDetailClient({ eventId }: EventDetailClientProps) {
         </div>
       </section>
 
-      {feedback && (
-        <div className="flex items-center justify-between gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-sm text-emerald-700 dark:text-emerald-300">
-          <span className="flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 shrink-0" />
-            {feedback}
-          </span>
-          <Button variant="ghost" size="xs" onClick={() => setFeedback(null)}>
-            Tutup
-          </Button>
-        </div>
-      )}
+      <FeedbackBanner message={feedback} onDismiss={() => setFeedback(null)} />
 
       {/* Uploader Tabs: DSLR Bulk Upload & Kamera HP */}
       <Tabs
@@ -336,7 +323,7 @@ export function EventDetailClient({ eventId }: EventDetailClientProps) {
                 setCategoryFilter("all");
                 setSelectedIds([]);
               }}
-              className="h-8 rounded-xl"
+              className="h-8 rounded-full"
             >
               Semua
               <Badge variant="secondary" className="ml-1.5">
@@ -353,7 +340,7 @@ export function EventDetailClient({ eventId }: EventDetailClientProps) {
                   setCategoryFilter(cat.id);
                   setSelectedIds([]);
                 }}
-                className="h-8 rounded-xl"
+                className="h-8 rounded-full"
               >
                 {cat.isActive && (
                   <span className="mr-1.5 h-2 w-2 rounded-full bg-emerald-400" />
@@ -373,7 +360,7 @@ export function EventDetailClient({ eventId }: EventDetailClientProps) {
                 setSelectedIds([]);
               }}
               className={cn(
-                "h-8 rounded-xl",
+                "h-8 rounded-full",
                 uncategorizedCount > 0 &&
                   categoryFilter !== "uncategorized" &&
                   "border-amber-500/50 text-amber-600 dark:text-amber-400"
@@ -407,7 +394,7 @@ export function EventDetailClient({ eventId }: EventDetailClientProps) {
                       : filteredMedia.map((m) => m.id)
                   )
                 }
-                className="h-9 rounded-xl shrink-0"
+                className="h-9 rounded-full shrink-0"
               >
                 {selectedIds.length === filteredMedia.length
                   ? "Batal Pilih"
@@ -424,7 +411,7 @@ export function EventDetailClient({ eventId }: EventDetailClientProps) {
 
         <p className="text-xs text-muted-foreground">
           Tips: Klik foto lalu tahan{" "}
-          <kbd className="rounded border border-border bg-card px-1.5 py-0.5 font-mono text-[10px]">
+          <kbd className="rounded border border-border bg-card px-1.5 py-0.5 text-[10px]">
             Shift + Klik
           </kbd>{" "}
           pada foto lain untuk memilih rentang berurutan dan memindahkannya secara massal.

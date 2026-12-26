@@ -217,7 +217,7 @@ export function ExifBulkUploader({
             e.target.value = "";
           }}
         />
-        <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/12 text-primary dark:bg-primary/20 dark:text-[#22D3EE]">
+        <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0475B1]/15 to-[#2EBEF0]/20 text-[#0475B1] dark:text-[#2EBEF0]">
           {isUploading ? (
             <Loader2 className="h-6 w-6 animate-spin" />
           ) : (
@@ -255,7 +255,7 @@ export function ExifBulkUploader({
                   variant="outline"
                   onClick={handleRetryFailed}
                   disabled={isUploading}
-                  className="rounded-lg"
+                  className="rounded-full"
                 >
                   <RefreshCw className="mr-1 h-3 w-3" />
                   Coba Ulang
@@ -266,7 +266,7 @@ export function ExifBulkUploader({
                 variant="ghost"
                 onClick={() => setQueue([])}
                 disabled={isUploading}
-                className="rounded-lg"
+                className="rounded-full"
               >
                 Bersihkan Log
               </Button>
@@ -288,7 +288,7 @@ export function ExifBulkUploader({
 
                 <div className="flex flex-wrap items-center gap-1.5">
                   {item.takenAtIso && (
-                    <span className="inline-flex items-center gap-1 font-mono text-[11px] text-muted-foreground">
+                    <span className="inline-flex items-center gap-1 tabular-nums text-[11px] text-muted-foreground">
                       <Clock className="h-3 w-3" />
                       {formatShortTime(item.takenAtIso)}
                     </span>

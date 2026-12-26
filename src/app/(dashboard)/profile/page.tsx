@@ -12,6 +12,7 @@ import {
   ShieldCheck,
   User,
 } from "lucide-react";
+import { DokumLoading } from "@/components/common/DokumLoading";
 import { ThemeSegmentedToggle } from "@/components/theme/ThemeSwitch";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -53,6 +54,22 @@ export default function ProfilePage() {
   const totalMb = (stats.totalBytes / (1024 * 1024)).toFixed(1);
   const initial = stats.user?.fullName?.trim().charAt(0).toUpperCase() ?? null;
 
+  if (!ready) {
+    return (
+      <div className="mx-auto max-w-4xl space-y-6">
+        <div>
+          <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-[26px]">
+            Profil & Pengaturan
+          </h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Kelola akun panitia, tampilan mode terang/gelap, dan kesiapan cloud storage.
+          </p>
+        </div>
+        <DokumLoading label="Memuat profil..." />
+      </div>
+    );
+  }
+
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <div>
@@ -67,15 +84,15 @@ export default function ProfilePage() {
       {/* Info Akun */}
       <div className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-4 min-w-0">
-          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary/12 text-xl font-bold text-primary dark:bg-primary/20 dark:text-[#22D3EE]">
+          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0475B1]/15 to-[#2EBEF0]/20 text-xl font-bold text-[#0475B1] dark:text-[#2EBEF0]">
             {initial ?? <User className="h-6 w-6" />}
           </div>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="truncate font-heading text-lg font-bold text-foreground">
-                {ready ? stats.user?.fullName ?? "Belum Masuk" : "Memuat..."}
+                {stats.user?.fullName ?? "Belum Masuk"}
               </h2>
-              <Badge className="rounded-lg bg-primary/12 text-[11px] font-bold text-primary hover:bg-primary/15 dark:bg-primary/20 dark:text-[#22D3EE]">
+              <Badge className="rounded-lg bg-gradient-to-r from-[#0475B1]/15 to-[#2EBEF0]/20 text-[11px] font-bold text-[#0475B1] hover:opacity-90 dark:text-[#2EBEF0]">
                 <Crown className="mr-1 h-3 w-3" />
                 BASIC
               </Badge>
@@ -92,7 +109,7 @@ export default function ProfilePage() {
               variant="outline"
               size="sm"
               onClick={handleLogout}
-              className="h-9 rounded-xl px-4"
+              className="h-9 rounded-full px-4"
             >
               <LogOut className="mr-1.5 h-4 w-4" />
               Keluar
@@ -101,7 +118,7 @@ export default function ProfilePage() {
             <Button
               size="sm"
               onClick={() => router.push("/login")}
-              className="h-9 rounded-xl px-5"
+              className="h-9 rounded-full px-5"
             >
               Masuk
             </Button>
@@ -112,7 +129,7 @@ export default function ProfilePage() {
       {/* Preferensi Tampilan */}
       <div className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/12 text-primary dark:bg-primary/20 dark:text-[#22D3EE]">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0475B1]/15 to-[#2EBEF0]/20 text-[#0475B1] dark:text-[#2EBEF0]">
             <Palette className="h-5 w-5" />
           </span>
           <div>
@@ -131,13 +148,13 @@ export default function ProfilePage() {
       <div className="space-y-4 rounded-2xl border border-border bg-card p-5">
         <div className="space-y-1">
           <h3 className="flex items-center gap-2 font-heading text-base font-bold text-foreground">
-            <Cloud className="h-5 w-5 text-primary dark:text-[#22D3EE]" />
+            <Cloud className="h-5 w-5 text-[#0475B1] dark:text-[#2EBEF0]" />
             Penyimpanan Data & Integrasi Cloud
           </h3>
           <p className="text-xs text-muted-foreground leading-relaxed">
             Saat ini aplikasi berjalan penuh di penyimpanan lokal browser. Begitu
             kredensial Firebase & Cloudflare R2 diisi di{" "}
-            <code className="rounded bg-muted px-1 py-0.5 font-mono text-[11px] text-foreground">
+            <code className="rounded bg-muted px-1 py-0.5 text-[11px] text-foreground">
               .env.local
             </code>
             , adapter siap dialihkan ke cloud.
@@ -165,7 +182,7 @@ export default function ProfilePage() {
               <span className="text-xs font-medium text-muted-foreground">
                 Database & Auth
               </span>
-              <Database className="h-4 w-4 text-primary dark:text-[#22D3EE]" />
+              <Database className="h-4 w-4 text-[#0475B1] dark:text-[#2EBEF0]" />
             </div>
             <p className="mt-1.5 font-heading text-sm font-bold text-foreground">
               Firebase
@@ -180,7 +197,7 @@ export default function ProfilePage() {
               <span className="text-xs font-medium text-muted-foreground">
                 Object Storage
               </span>
-              <ShieldCheck className="h-4 w-4 text-primary dark:text-[#22D3EE]" />
+              <ShieldCheck className="h-4 w-4 text-[#0475B1] dark:text-[#2EBEF0]" />
             </div>
             <p className="mt-1.5 font-heading text-sm font-bold text-foreground">
               Cloudflare R2
@@ -199,7 +216,7 @@ export default function ProfilePage() {
             variant="outline"
             size="sm"
             onClick={handleResetDemo}
-            className="h-8 rounded-lg"
+            className="h-8 rounded-full"
           >
             <RotateCcw className="mr-1.5 h-3.5 w-3.5" />
             Reset Data Demo Lokal

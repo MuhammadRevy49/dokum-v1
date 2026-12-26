@@ -11,6 +11,7 @@ import {
   Smartphone,
   UploadCloud,
 } from "lucide-react";
+import { DokumLoading } from "@/components/common/DokumLoading";
 import { Badge } from "@/components/ui/badge";
 import { localRepository } from "@/lib/data/local-repository";
 import { useDokumQuery, useDokumReady } from "@/lib/data/use-dokum-sync";
@@ -47,8 +48,9 @@ function getActionMeta(type: ActivityActionType): {
         label: "Web Bulk Upload",
         icon: UploadCloud,
         badgeClass:
-          "border-primary/30 bg-primary/10 text-primary dark:text-[#22D3EE]",
-        iconBgClass: "bg-primary/12 text-primary dark:text-[#22D3EE]",
+          "border-[#0475B1]/30 bg-[#0475B1]/10 text-[#0475B1] dark:text-[#2EBEF0]",
+        iconBgClass:
+          "bg-gradient-to-br from-[#0475B1]/15 to-[#2EBEF0]/20 text-[#0475B1] dark:text-[#2EBEF0]",
       };
     case "MOBILE_CAPTURE":
       return {
@@ -79,8 +81,9 @@ function getActionMeta(type: ActivityActionType): {
         label: "Acara Baru",
         icon: CalendarPlus,
         badgeClass:
-          "border-primary/30 bg-primary/10 text-primary dark:text-[#22D3EE]",
-        iconBgClass: "bg-primary/12 text-primary dark:text-[#22D3EE]",
+          "border-[#0475B1]/30 bg-[#0475B1]/10 text-[#0475B1] dark:text-[#2EBEF0]",
+        iconBgClass:
+          "bg-gradient-to-br from-[#0475B1]/15 to-[#2EBEF0]/20 text-[#0475B1] dark:text-[#2EBEF0]",
       };
     default:
       return {
@@ -134,7 +137,7 @@ export default function HistoryPage() {
         </div>
 
         <span className="text-xs font-medium text-muted-foreground">
-          {ready ? `${filtered.length} catatan aktifitas` : "Memuat..."}
+          {ready ? `${filtered.length} catatan aktifitas` : ""}
         </span>
       </div>
 
@@ -153,9 +156,9 @@ export default function HistoryPage() {
               type="button"
               onClick={() => setFilterGroup(tab.key)}
               className={cn(
-                "h-9 cursor-pointer rounded-xl px-4 text-xs font-semibold transition-all",
+                "h-9 cursor-pointer rounded-full px-4 text-xs font-semibold transition-all",
                 active
-                  ? "bg-primary text-primary-foreground shadow-xs"
+                  ? "bg-dokum-gradient text-white shadow-xs"
                   : "border border-border bg-card text-muted-foreground hover:text-foreground"
               )}
             >
@@ -166,9 +169,7 @@ export default function HistoryPage() {
       </div>
 
       {!ready ? (
-        <div className="rounded-2xl border border-border bg-card py-14 text-center text-sm text-muted-foreground">
-          Memuat riwayat aktifitas...
-        </div>
+        <DokumLoading label="Memuat riwayat aktifitas..." />
       ) : filtered.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-border bg-card py-14 text-center text-sm text-muted-foreground">
           Belum ada catatan aktifitas pada filter ini.
@@ -200,7 +201,7 @@ export default function HistoryPage() {
                       </Badge>
                       <Link
                         href={`/events/${log.eventId}`}
-                        className="truncate text-xs font-semibold text-primary hover:underline dark:text-[#22D3EE]"
+                        className="truncate text-xs font-semibold text-[#0475B1] hover:underline dark:text-[#2EBEF0]"
                       >
                         {log.eventTitle}
                       </Link>
@@ -211,7 +212,7 @@ export default function HistoryPage() {
                     </p>
                   </div>
                 </div>
-                <span className="shrink-0 font-mono text-xs text-muted-foreground sm:text-right">
+                <span className="shrink-0 tabular-nums text-xs text-muted-foreground sm:text-right">
                   {formatFullDateTime(log.createdAt)}
                 </span>
               </div>

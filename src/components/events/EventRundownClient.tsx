@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   AlertCircle,
   ArrowLeft,
-  CheckCircle2,
   Clock,
   Edit3,
   Plus,
@@ -13,6 +12,8 @@ import {
   RefreshCw,
   Trash2,
 } from "lucide-react";
+import { DokumLoading } from "@/components/common/DokumLoading";
+import { FeedbackBanner } from "@/components/common/FeedbackBanner";
 import { CategoryToggleCard } from "@/components/events/CategoryToggleCard";
 import { MobileCameraWatcher } from "@/components/media/MobileCameraWatcher";
 import { Badge } from "@/components/ui/badge";
@@ -104,11 +105,7 @@ export function EventRundownClient({ eventId }: EventRundownClientProps) {
   }, [categories, editingCat, formEndLocal, formName, formStartLocal, media]);
 
   if (!ready) {
-    return (
-      <div className="rounded-2xl border border-border bg-card py-16 text-center text-sm text-muted-foreground">
-        Memuat rundown acara...
-      </div>
-    );
+    return <DokumLoading label="Memuat rundown acara..." />;
   }
 
   if (!event) {
@@ -116,7 +113,7 @@ export function EventRundownClient({ eventId }: EventRundownClientProps) {
       <div className="mx-auto max-w-md rounded-2xl border border-border bg-card p-8 text-center space-y-4">
         <p className="text-sm text-muted-foreground">Acara tidak ditemukan.</p>
         <Link href="/events">
-          <Button className="rounded-xl">Kembali ke Daftar Acara</Button>
+          <Button className="rounded-full">Kembali ke Daftar Acara</Button>
         </Link>
       </div>
     );
@@ -274,7 +271,7 @@ export function EventRundownClient({ eventId }: EventRundownClientProps) {
                 "border-0 text-xs font-semibold",
                 event.rundownMode === "LIVE_TOGGLE"
                   ? "bg-emerald-500 text-white"
-                  : "bg-primary text-primary-foreground"
+                  : "bg-dokum-gradient text-white"
               )}
             >
               {event.rundownMode === "LIVE_TOGGLE" ? (
@@ -297,7 +294,7 @@ export function EventRundownClient({ eventId }: EventRundownClientProps) {
             variant="outline"
             size="sm"
             onClick={handleRecalculateAll}
-            className="h-9 rounded-xl"
+            className="h-9 rounded-full"
           >
             <RefreshCw className="mr-1.5 h-3.5 w-3.5" />
             Cocokkan Ulang EXIF
@@ -306,7 +303,7 @@ export function EventRundownClient({ eventId }: EventRundownClientProps) {
             <Button
               size="sm"
               onClick={openCreateScheduled}
-              className="h-9 rounded-xl px-4 font-semibold"
+              className="h-9 rounded-full px-4 font-semibold"
             >
               <Plus className="mr-1.5 h-4 w-4" />
               Tambah Kategori
@@ -315,17 +312,7 @@ export function EventRundownClient({ eventId }: EventRundownClientProps) {
         </div>
       </div>
 
-      {feedback && (
-        <div className="flex items-center justify-between gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-sm text-emerald-700 dark:text-emerald-300">
-          <span className="flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 shrink-0" />
-            {feedback}
-          </span>
-          <Button variant="ghost" size="xs" onClick={() => setFeedback(null)}>
-            Tutup
-          </Button>
-        </div>
-      )}
+      <FeedbackBanner message={feedback} onDismiss={() => setFeedback(null)} />
 
       {event.rundownMode === "LIVE_TOGGLE" ? (
         <>
@@ -349,7 +336,7 @@ export function EventRundownClient({ eventId }: EventRundownClientProps) {
               placeholder="Tambah kategori baru (tanpa jam)..."
               className="h-9 flex-1 rounded-xl"
             />
-            <Button type="submit" size="sm" className="h-9 rounded-xl px-4 font-semibold">
+            <Button type="submit" size="sm" className="h-9 rounded-full px-4 font-semibold">
               <Plus className="mr-1.5 h-4 w-4" />
               Tambah Kategori
             </Button>
@@ -389,7 +376,7 @@ export function EventRundownClient({ eventId }: EventRundownClientProps) {
               >
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-xs text-muted-foreground">
+                    <span className="tabular-nums text-xs text-muted-foreground">
                       #{idx + 1}
                     </span>
                     <h3 className="font-heading text-base font-bold text-foreground">
@@ -399,7 +386,7 @@ export function EventRundownClient({ eventId }: EventRundownClientProps) {
                       {countByCategory.get(cat.id) ?? 0} file
                     </Badge>
                   </div>
-                  <p className="font-mono text-xs text-muted-foreground">
+                  <p className="tabular-nums text-xs text-muted-foreground">
                     {cat.startTime ? formatShortTime(cat.startTime) : "--:--"} —{" "}
                     {cat.endTime ? formatShortTime(cat.endTime) : "--:--"} WIB
                   </p>
@@ -410,7 +397,7 @@ export function EventRundownClient({ eventId }: EventRundownClientProps) {
                     size="sm"
                     variant="outline"
                     onClick={() => openEditScheduled(cat)}
-                    className="h-9 rounded-xl px-3.5"
+                    className="h-9 rounded-full px-4"
                   >
                     <Edit3 className="mr-1.5 h-3.5 w-3.5" />
                     Edit Jam (Retroactive)
@@ -508,7 +495,7 @@ export function EventRundownClient({ eventId }: EventRundownClientProps) {
             </div>
 
             <DialogFooter className="-mx-6 -mb-6 px-6 py-4">
-              <Button type="submit" className="rounded-xl px-5 font-semibold">
+              <Button type="submit" className="rounded-full px-5 font-semibold">
                 Simpan Perubahan
               </Button>
             </DialogFooter>

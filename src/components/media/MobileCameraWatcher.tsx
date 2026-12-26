@@ -151,7 +151,7 @@ export function MobileCameraWatcher({
           type="button"
           disabled={!activeCategory || isProcessing}
           onClick={() => inputRef.current?.click()}
-          className="h-10 w-full gap-2 rounded-xl bg-emerald-600 px-4 font-semibold text-white hover:bg-emerald-700 sm:w-auto"
+          className="h-10 w-full gap-2 rounded-full bg-emerald-600 px-5 font-semibold text-white hover:bg-emerald-700 sm:w-auto"
         >
           {isProcessing ? (
             <Loader2 className="h-4 w-4 animate-spin" />

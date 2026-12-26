@@ -2,8 +2,10 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, Radio, UserCheck } from "lucide-react";
+import { Radio, UserCheck } from "lucide-react";
 import { DokumLogo } from "@/components/brand/DokumLogo";
+import { DokumLoading } from "@/components/common/DokumLoading";
+import { FeedbackBanner } from "@/components/common/FeedbackBanner";
 import { ExifBulkUploader } from "@/components/media/ExifBulkUploader";
 import { MobileCameraWatcher } from "@/components/media/MobileCameraWatcher";
 import { ThemeIconButton } from "@/components/theme/ThemeSwitch";
@@ -80,11 +82,7 @@ export function JoinPortalClient({ inviteCode }: JoinPortalClientProps) {
   };
 
   if (!ready) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-background text-sm text-muted-foreground">
-        Memuat portal fotografer...
-      </div>
-    );
+    return <DokumLoading fullScreen label="Memuat portal fotografer..." />;
   }
 
   if (!event) {
@@ -95,11 +93,11 @@ export function JoinPortalClient({ inviteCode }: JoinPortalClientProps) {
             Kode Acara Tidak Ditemukan
           </h1>
           <p className="text-sm text-muted-foreground">
-            Kode undangan <code className="font-mono font-bold">{inviteCode}</code>{" "}
+            Kode undangan <code className="font-bold">{inviteCode}</code>{" "}
             tidak cocok dengan acara mana pun di perangkat ini.
           </p>
           <Link href="/dashboard">
-            <Button className="w-full rounded-xl">Buka Dashboard DOKUM</Button>
+            <Button className="w-full rounded-full">Buka Dashboard DOKUM</Button>
           </Link>
         </div>
       </div>
@@ -118,7 +116,7 @@ export function JoinPortalClient({ inviteCode }: JoinPortalClientProps) {
           </div>
           <div className="flex items-center gap-2">
             <ThemeIconButton />
-            <Badge variant="outline" className="rounded-xl px-3 py-1 font-mono text-xs">
+            <Badge variant="outline" className="rounded-xl px-3 py-1 text-xs">
               {event.inviteCode}
             </Badge>
           </div>
@@ -148,7 +146,7 @@ export function JoinPortalClient({ inviteCode }: JoinPortalClientProps) {
                 </div>
               </div>
               {activeCategory.startTime && (
-                <span className="font-mono text-xs text-muted-foreground">
+                <span className="tabular-nums text-xs text-muted-foreground">
                   Mulai {formatShortTime(activeCategory.startTime)}
                 </span>
               )}
@@ -186,7 +184,7 @@ export function JoinPortalClient({ inviteCode }: JoinPortalClientProps) {
                   required
                 />
               </div>
-              <Button type="submit" className="h-10 rounded-xl px-5 font-semibold">
+              <Button type="submit" className="h-10 rounded-full px-5 font-semibold">
                 Mulai Upload
               </Button>
             </form>
@@ -195,25 +193,20 @@ export function JoinPortalClient({ inviteCode }: JoinPortalClientProps) {
           <>
             <div className="flex items-center justify-between rounded-2xl border border-border bg-card px-4 py-3 text-sm">
               <span className="flex items-center gap-2 text-foreground">
-                <UserCheck className="h-4 w-4 text-primary dark:text-[#22D3EE]" />
+                <UserCheck className="h-4 w-4 text-[#0475B1] dark:text-[#2EBEF0]" />
                 Masuk sebagai <strong>{photographerName}</strong>
               </span>
               <Button
                 variant="ghost"
                 size="xs"
                 onClick={() => setPhotographerName("")}
-                className="rounded-lg"
+                className="rounded-full"
               >
                 Ganti Nama
               </Button>
             </div>
 
-            {feedback && (
-              <div className="flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-sm text-emerald-700 dark:text-emerald-300">
-                <CheckCircle2 className="h-4 w-4 shrink-0" />
-                {feedback}
-              </div>
-            )}
+            <FeedbackBanner message={feedback} onDismiss={() => setFeedback(null)} />
 
             {event.rundownMode === "LIVE_TOGGLE" && (
               <MobileCameraWatcher

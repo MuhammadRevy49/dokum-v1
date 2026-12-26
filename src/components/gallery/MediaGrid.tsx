@@ -155,7 +155,7 @@ export function MediaGrid({
                   <Maximize2 className="h-3.5 w-3.5" />
                 </Button>
 
-                <div className="absolute bottom-2 left-2 flex items-center gap-1 rounded-md bg-black/70 px-1.5 py-0.5 font-mono text-[10px] font-medium text-white backdrop-blur-xs">
+                <div className="absolute bottom-2 left-2 flex items-center gap-1 rounded-md bg-black/70 px-1.5 py-0.5 tabular-nums text-[10px] font-medium text-white backdrop-blur-xs">
                   {item.sourceDevice === "MOBILE_CAMERA" ? (
                     <Smartphone className="h-2.5 w-2.5 text-emerald-400" />
                   ) : (

@@ -22,9 +22,9 @@ export function MobileBottomNav() {
               key={item.href}
               href={item.href}
               className={cn(
-                "flex flex-col items-center justify-center gap-1 rounded-xl py-1.5 text-[11px] font-medium transition-colors",
+                "flex flex-col items-center justify-center gap-1 rounded-full py-1.5 text-[11px] font-medium transition-colors",
                 isActive
-                  ? "bg-primary/10 text-primary font-semibold dark:bg-primary/20 dark:text-[#22D3EE]"
+                  ? "bg-gradient-to-r from-[#0475B1]/12 to-[#2EBEF0]/18 text-[#0475B1] font-semibold dark:text-[#2EBEF0]"
                   : "text-muted-foreground hover:text-foreground"
               )}
             >

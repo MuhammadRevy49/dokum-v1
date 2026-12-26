@@ -7,9 +7,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-dm-sans), "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-dm-sans), "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: var(--font-dm-sans), "DM Sans", sans-serif;
+  --font-heading: var(--font-dm-sans), "DM Sans", sans-serif;
+  --font-mono: var(--font-dm-sans), "DM Sans", sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -47,27 +47,27 @@
   --card-foreground: #1e293b;
   --popover: #ffffff;
   --popover-foreground: #1e293b;
-  --primary: #0891b2;
+  --primary: #0475b1;
   --primary-foreground: #ffffff;
   --secondary: #f1f5f9;
   --secondary-foreground: #1e293b;
   --muted: #f4f4f5;
   --muted-foreground: #64748b;
-  --accent: #ecfeff;
-  --accent-foreground: #0e7490;
+  --accent: #e6f6fd;
+  --accent-foreground: #0475b1;
   --destructive: #ef4444;
   --border: #e4e4e7;
   --input: #e4e4e7;
-  --ring: #0891b2;
+  --ring: #0475b1;
   --radius: 0.75rem;
   --sidebar: #ffffff;
   --sidebar-foreground: #1e293b;
-  --sidebar-primary: #0891b2;
+  --sidebar-primary: #0475b1;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #ecfeff;
-  --sidebar-accent-foreground: #0e7490;
+  --sidebar-accent: #e6f6fd;
+  --sidebar-accent-foreground: #0475b1;
   --sidebar-border: #e4e4e7;
-  --sidebar-ring: #0891b2;
+  --sidebar-ring: #0475b1;
 }
 
 .dark {
@@ -77,26 +77,26 @@
   --card-foreground: #f4f4f5;
   --popover: #242426;
   --popover-foreground: #f4f4f5;
-  --primary: #0891b2;
+  --primary: #0475b1;
   --primary-foreground: #ffffff;
   --secondary: #353538;
   --secondary-foreground: #f4f4f5;
   --muted: #353538;
   --muted-foreground: #a1a1aa;
-  --accent: #164e63;
-  --accent-foreground: #22d3ee;
+  --accent: #0c354d;
+  --accent-foreground: #2ebef0;
   --destructive: #f87171;
   --border: #3b3b3f;
   --input: #3b3b3f;
-  --ring: #0ea5c6;
+  --ring: #2ebef0;
   --sidebar: #222224;
   --sidebar-foreground: #f4f4f5;
-  --sidebar-primary: #0891b2;
+  --sidebar-primary: #0475b1;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #353538;
-  --sidebar-accent-foreground: #22d3ee;
+  --sidebar-accent-foreground: #2ebef0;
   --sidebar-border: #3b3b3f;
-  --sidebar-ring: #0ea5c6;
+  --sidebar-ring: #2ebef0;
 }
 
 @layer base {
@@ -105,9 +105,24 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-family: var(--font-sans);
+    font-family: var(--font-dm-sans), "DM Sans", sans-serif;
   }
-  h1, h2, h3, h4 {
-    font-family: var(--font-heading);
+  h1, h2, h3, h4, code, kbd, pre, samp {
+    font-family: var(--font-dm-sans), "DM Sans", sans-serif;
+  }
+}
+
+@layer utilities {
+  .bg-dokum-gradient {
+    background-image: linear-gradient(135deg, #0475b1 0%, #2ebef0 100%);
+  }
+  .text-dokum-gradient {
+    background-image: linear-gradient(135deg, #0475b1 0%, #2ebef0 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .dark .text-dokum-gradient {
+    background-image: linear-gradient(135deg, #1b9ee0 0%, #2ebef0 100%);
   }
 }

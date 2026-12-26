@@ -10,7 +10,7 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "DOKUM — Manajemen Dokumentasi Event Berbasis EXIF & Rundown",
+  title: "Dokum | Manajemen Dokumentasi Event",
   description:
     "Platform dokumentasi event lintas perangkat: pengelompokan otomatis berbasis timestamp EXIF DSLR/Mirrorless dan tombol Live On/Off kamera HP.",
 };

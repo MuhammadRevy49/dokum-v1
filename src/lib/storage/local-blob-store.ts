@@ -200,8 +200,8 @@ function createFallbackFileSvg(fileName: string, mimeType: string): string {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360">
     <rect width="480" height="360" fill="#18181b"/>
     <rect x="24" y="24" width="432" height="312" rx="16" fill="#27272a" stroke="#3f3f46" stroke-width="2"/>
-    <text x="240" y="166" fill="#a1a1aa" font-family="sans-serif" font-size="22" font-weight="700" text-anchor="middle">${label}</text>
-    <text x="240" y="204" fill="#e4e4e7" font-family="monospace" font-size="14" text-anchor="middle">${safeName}</text>
+    <text x="240" y="166" fill="#a1a1aa" font-family="DM Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle">${label}</text>
+    <text x="240" y="204" fill="#e4e4e7" font-family="DM Sans, sans-serif" font-size="14" text-anchor="middle">${safeName}</text>
   </svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }

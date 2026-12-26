@@ -2,10 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Plus } from "lucide-react";
 import { DokumLogo } from "@/components/brand/DokumLogo";
+import { AddEventButton } from "@/components/events/AddEventButton";
 import { ThemeIconButton } from "@/components/theme/ThemeSwitch";
-import { Button } from "@/components/ui/button";
 
 interface NavbarProps {
   onOpenCreateEvent?: () => void;
@@ -40,21 +39,17 @@ export function Navbar({ onOpenCreateEvent }: NavbarProps) {
 
       <div className="flex items-center gap-2.5">
         {showQuickAdd && (
-          <Button
-            size="sm"
+          <AddEventButton
             onClick={onOpenCreateEvent}
-            className="hidden sm:inline-flex gap-1.5 rounded-xl"
-          >
-            <Plus className="h-4 w-4" />
-            Tambah Acara
-          </Button>
+            className="hidden sm:inline-flex"
+          />
         )}
 
         <ThemeIconButton className={pathname === "/dashboard" ? "md:hidden" : ""} />
 
         <Link
           href="/profile"
-          className="inline-flex h-9 items-center justify-center rounded-xl border border-border bg-card px-4 text-xs font-bold tracking-wider text-primary shadow-2xs transition-colors hover:border-primary/40 hover:bg-accent/50 dark:text-[#22D3EE]"
+          className="inline-flex h-10 items-center justify-center rounded-full border border-border bg-card px-5 text-xs font-bold tracking-wider text-[#0475B1] shadow-2xs transition-colors hover:border-[#0475B1]/40 hover:bg-accent/50 dark:text-[#2EBEF0]"
           title="Status Akun: Basic"
         >
           BASIC

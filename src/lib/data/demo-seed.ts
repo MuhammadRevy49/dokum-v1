@@ -23,8 +23,8 @@ export function makeEventCoverSvg(params: {
     <rect width="800" height="450" fill="url(#bg)"/>
     <circle cx="670" cy="95" r="140" fill="#ffffff" fill-opacity="0.10"/>
     <circle cx="110" cy="390" r="170" fill="#ffffff" fill-opacity="0.08"/>
-    <text x="56" y="210" fill="#ffffff" font-family="sans-serif" font-size="38" font-weight="800">${esc(params.title)}</text>
-    <text x="56" y="255" fill="#e2e8f0" font-family="sans-serif" font-size="20" font-weight="500">${esc(params.subtitle)}</text>
+    <text x="56" y="210" fill="#ffffff" font-family="DM Sans, sans-serif" font-size="38" font-weight="800">${esc(params.title)}</text>
+    <text x="56" y="255" fill="#e2e8f0" font-family="DM Sans, sans-serif" font-size="20" font-weight="500">${esc(params.subtitle)}</text>
     <rect x="56" y="290" width="110" height="6" rx="3" fill="#ffffff" fill-opacity="0.7"/>
   </svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
@@ -49,9 +49,9 @@ function makeDemoPhotoSvg(params: {
     <circle cx="520" cy="96" r="110" fill="${params.accent}" fill-opacity="0.18"/>
     <rect x="28" y="28" width="584" height="424" rx="20" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
     <rect x="48" y="48" width="150" height="30" rx="15" fill="${params.accent}" fill-opacity="0.25"/>
-    <text x="123" y="68" fill="#ffffff" font-family="monospace" font-size="13" font-weight="700" text-anchor="middle">${esc(params.timeLabel)} WIB</text>
-    <text x="320" y="226" fill="#f8fafc" font-family="sans-serif" font-size="24" font-weight="700" text-anchor="middle">${esc(params.title)}</text>
-    <text x="320" y="262" fill="#cbd5e1" font-family="monospace" font-size="13" text-anchor="middle">${esc(params.camera)}</text>
+    <text x="123" y="68" fill="#ffffff" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" text-anchor="middle">${esc(params.timeLabel)} WIB</text>
+    <text x="320" y="226" fill="#f8fafc" font-family="DM Sans, sans-serif" font-size="24" font-weight="700" text-anchor="middle">${esc(params.title)}</text>
+    <text x="320" y="262" fill="#cbd5e1" font-family="DM Sans, sans-serif" font-size="13" text-anchor="middle">${esc(params.camera)}</text>
   </svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }

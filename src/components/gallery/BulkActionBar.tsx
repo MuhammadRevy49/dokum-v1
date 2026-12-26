@@ -69,7 +69,7 @@ export function BulkActionBar({
             size="sm"
             onClick={handleApplyMove}
             disabled={!targetValue}
-            className="rounded-xl"
+            className="rounded-full"
           >
             <FolderInput className="mr-1.5 h-3.5 w-3.5" />
             Pindahkan
@@ -80,7 +80,7 @@ export function BulkActionBar({
             variant="destructive"
             onClick={onDeleteSelected}
             title="Hapus file terpilih"
-            className="rounded-xl"
+            className="rounded-full"
           >
             <Trash2 className="h-3.5 w-3.5" />
           </Button>
@@ -90,7 +90,7 @@ export function BulkActionBar({
             variant="ghost"
             onClick={onClearSelection}
             title="Batal pilih"
-            className="rounded-xl"
+            className="rounded-full"
           >
             <X className="h-4 w-4" />
           </Button>

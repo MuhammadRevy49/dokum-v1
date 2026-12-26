@@ -278,11 +278,11 @@ export function CreateEventModal({ open, onOpenChange }: CreateEventModalProps) 
               >
                 <div className="flex w-full items-center justify-between">
                   <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground">
-                    <Clock className="h-4 w-4 text-primary" />
+                    <Clock className="h-4 w-4 text-[#0475B1] dark:text-[#2EBEF0]" />
                     Opsi B: Input Waktu Awal
                   </span>
                   {rundownMode === "SCHEDULED_TIME" && (
-                    <Badge className="bg-primary text-primary-foreground">Dipilih</Badge>
+                    <Badge className="bg-dokum-gradient text-white">Dipilih</Badge>
                   )}
                 </div>
                 <p className="text-xs text-muted-foreground">
@@ -302,7 +302,7 @@ export function CreateEventModal({ open, onOpenChange }: CreateEventModalProps) 
                 variant="outline"
                 size="xs"
                 onClick={handleAddCategory}
-                className="rounded-lg"
+                className="rounded-full"
               >
                 <Plus className="mr-1 h-3.5 w-3.5" />
                 Tambah Kategori
@@ -315,7 +315,7 @@ export function CreateEventModal({ open, onOpenChange }: CreateEventModalProps) 
                   key={cat.id}
                   className="flex flex-wrap items-center gap-2 rounded-xl border border-border bg-muted/40 p-2"
                 >
-                  <span className="w-5 text-center font-mono text-xs text-muted-foreground">
+                  <span className="w-5 text-center tabular-nums text-xs text-muted-foreground">
                     {idx + 1}
                   </span>
                   <Input
@@ -345,7 +345,7 @@ export function CreateEventModal({ open, onOpenChange }: CreateEventModalProps) 
                             )
                           )
                         }
-                        className="w-[105px] bg-background font-mono text-xs"
+                        className="w-[105px] bg-background tabular-nums text-xs"
                         required
                       />
                       <span className="text-xs text-muted-foreground">s/d</span>
@@ -361,7 +361,7 @@ export function CreateEventModal({ open, onOpenChange }: CreateEventModalProps) 
                             )
                           )
                         }
-                        className="w-[105px] bg-background font-mono text-xs"
+                        className="w-[105px] bg-background tabular-nums text-xs"
                         required
                       />
                     </div>
@@ -386,11 +386,11 @@ export function CreateEventModal({ open, onOpenChange }: CreateEventModalProps) 
               type="button"
               variant="outline"
               onClick={() => onOpenChange(false)}
-              className="rounded-xl"
+              className="rounded-full"
             >
               Batal
             </Button>
-            <Button type="submit" className="rounded-xl px-5 font-semibold">
+            <Button type="submit" className="rounded-full px-5 font-semibold">
               Simpan Acara
             </Button>
           </DialogFooter>

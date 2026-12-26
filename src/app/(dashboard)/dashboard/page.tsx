@@ -2,7 +2,17 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Crown, Plus, Sparkles } from "lucide-react";
+import {
+  ArrowRight,
+  Calendar,
+  Crown,
+  Film,
+  Image as ImageIcon,
+  Sparkles,
+} from "lucide-react";
+import { DokumLoading } from "@/components/common/DokumLoading";
+import { FeedbackBanner } from "@/components/common/FeedbackBanner";
+import { AddEventButton } from "@/components/events/AddEventButton";
 import { CreateEventModal } from "@/components/events/CreateEventModal";
 import { EventCard } from "@/components/events/EventCard";
 import { ThemeSegmentedToggle } from "@/components/theme/ThemeSwitch";
@@ -116,68 +126,87 @@ export default function BerandaPage() {
 
         <div className="flex flex-wrap items-center gap-3">
           <ThemeSegmentedToggle />
-          <Button
-            onClick={() => setCreateOpen(true)}
-            className="h-10 gap-1.5 rounded-md px-5 text-sm font-semibold shadow-xs"
-          >
-            <Plus className="h-4 w-4" />
-            Tambah Acara
-          </Button>
+          <AddEventButton onClick={() => setCreateOpen(true)} />
         </div>
       </section>
 
-      {feedback && (
-        <div className="flex items-center justify-between gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-sm text-emerald-700 dark:text-emerald-300">
-          <span className="flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 shrink-0" />
-            {feedback}
-          </span>
-          <Button variant="ghost" size="xs" onClick={() => setFeedback(null)}>
-            Tutup
-          </Button>
-        </div>
-      )}
+      <FeedbackBanner message={feedback} onDismiss={() => setFeedback(null)} />
 
       {/* 4 KPI Stat Cards */}
       <section className="grid grid-cols-2 gap-3.5 sm:gap-4 lg:grid-cols-4">
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-border bg-card px-4 py-5 text-center shadow-2xs transition-colors">
-          <p className="text-xs font-medium text-muted-foreground">Total Acara</p>
-          <p className="mt-2 font-heading text-3xl font-bold tracking-tight text-primary dark:text-[#14B8D4] sm:text-4xl">
-            {ready ? snapshot.totalEventsCount : "-"}
-          </p>
-          <p className="mt-1 text-xs text-muted-foreground/80">Acara</p>
-        </div>
+        {[
+          {
+            label: "Total Acara",
+            value: ready ? snapshot.totalEventsCount : "-",
+            sublabel: "Acara",
+            icon: Calendar,
+            isAccountCard: false,
+          },
+          {
+            label: "Total Foto",
+            value: ready ? snapshot.totalPhotoCount : "-",
+            sublabel: "Foto",
+            icon: ImageIcon,
+            isAccountCard: false,
+          },
+          {
+            label: "Total Video",
+            value: ready ? snapshot.totalVideoCount : "-",
+            sublabel: "Video",
+            icon: Film,
+            isAccountCard: false,
+          },
+          {
+            label: "Status Akun",
+            value: "Basic",
+            sublabel: null,
+            icon: Crown,
+            isAccountCard: true,
+          },
+        ].map((card) => {
+          const Icon = card.icon;
+          return (
+            <div
+              key={card.label}
+              className="flex flex-col items-center justify-center rounded-2xl border border-border bg-card px-4 py-5 text-center shadow-2xs transition-colors md:flex-row md:items-center md:justify-center md:gap-4 md:px-4 xl:px-5 md:text-left"
+            >
+              {/* Desktop icon sized to match the 3-line text height */}
+              <span className="hidden md:flex md:h-16 md:w-16 lg:h-14 lg:w-14 xl:h-20 xl:w-20 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0475B1]/12 to-[#2EBEF0]/20 text-[#0475B1] dark:from-[#0475B1]/25 dark:to-[#2EBEF0]/20 dark:text-[#2EBEF0]">
+                <Icon className="md:h-8 md:w-8 lg:h-6 lg:w-6 xl:h-10 xl:w-10" />
+              </span>
 
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-border bg-card px-4 py-5 text-center shadow-2xs transition-colors">
-          <p className="text-xs font-medium text-muted-foreground">Total Foto</p>
-          <p className="mt-2 font-heading text-3xl font-bold tracking-tight text-primary dark:text-[#14B8D4] sm:text-4xl">
-            {ready ? snapshot.totalPhotoCount : "-"}
-          </p>
-          <p className="mt-1 text-xs text-muted-foreground/80">Foto</p>
-        </div>
-
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-border bg-card px-4 py-5 text-center shadow-2xs transition-colors">
-          <p className="text-xs font-medium text-muted-foreground">Total Video</p>
-          <p className="mt-2 font-heading text-3xl font-bold tracking-tight text-primary dark:text-[#14B8D4] sm:text-4xl">
-            {ready ? snapshot.totalVideoCount : "-"}
-          </p>
-          <p className="mt-1 text-xs text-muted-foreground/80">Video</p>
-        </div>
-
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-border bg-card px-4 py-5 text-center shadow-2xs transition-colors">
-          <p className="text-xs font-medium text-muted-foreground">Status Akun</p>
-          <p className="mt-2 font-heading text-2xl font-bold tracking-tight text-primary dark:text-[#14B8D4] sm:text-[28px]">
-            Basic
-          </p>
-          <Button
-            type="button"
-            size="xs"
-            onClick={() => setUpgradeOpen(true)}
-            className="mt-2 h-7 rounded-lg px-4 text-xs font-semibold"
-          >
-            Upgrade
-          </Button>
-        </div>
+              <div className="flex flex-col items-center md:items-start">
+                <p className="inline-flex items-center justify-center gap-1.5 text-xs font-medium leading-4 text-muted-foreground md:justify-start">
+                  <Icon className="h-3.5 w-3.5 shrink-0 text-[#0475B1] dark:text-[#2EBEF0] md:hidden" />
+                  <span>{card.label}</span>
+                </p>
+                <p
+                  className={
+                    card.isAccountCard
+                      ? "mt-1.5 font-heading text-2xl font-bold leading-none tracking-tight text-dokum-gradient sm:text-[28px]"
+                      : "mt-1.5 font-heading text-3xl font-bold leading-none tracking-tight text-dokum-gradient sm:text-4xl"
+                  }
+                >
+                  {card.value}
+                </p>
+                {card.isAccountCard ? (
+                  <Button
+                    type="button"
+                    size="xs"
+                    onClick={() => setUpgradeOpen(true)}
+                    className="mt-2 h-7 rounded-full px-4 text-xs font-semibold"
+                  >
+                    Upgrade
+                  </Button>
+                ) : (
+                  <p className="mt-1.5 text-xs leading-4 text-muted-foreground/80">
+                    {card.sublabel}
+                  </p>
+                )}
+              </div>
+            </div>
+          );
+        })}
       </section>
 
       {/* Acara Section */}
@@ -188,7 +217,7 @@ export default function BerandaPage() {
           </h2>
           <Link
             href="/events"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-primary transition-colors hover:text-primary/80 dark:text-[#22D3EE]"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[#0475B1] transition-colors hover:opacity-80 dark:text-[#2EBEF0]"
           >
             Semua Acara
             <ArrowRight className="h-3.5 w-3.5" />
@@ -196,18 +225,13 @@ export default function BerandaPage() {
         </div>
 
         {!ready ? (
-          <div className="rounded-2xl border border-border bg-card py-14 text-center text-sm text-muted-foreground">
-            Memuat daftar acara...
-          </div>
+          <DokumLoading label="Memuat daftar acara..." />
         ) : snapshot.recentEvents.length === 0 ? (
           <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border bg-card py-14 text-center px-4">
             <p className="text-sm text-muted-foreground">
               Belum ada acara. Klik tombol Tambah Acara untuk memulai dokumentasi.
             </p>
-            <Button onClick={() => setCreateOpen(true)} className="rounded-md">
-              <Plus className="mr-1.5 h-4 w-4" />
-              Tambah Acara
-            </Button>
+            <AddEventButton onClick={() => setCreateOpen(true)} />
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
@@ -233,7 +257,7 @@ export default function BerandaPage() {
       <Dialog open={upgradeOpen} onOpenChange={setUpgradeOpen}>
         <DialogContent className="max-w-md rounded-2xl">
           <DialogHeader>
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/12 text-primary dark:bg-primary/20 dark:text-[#22D3EE]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#0475B1]/15 to-[#2EBEF0]/20 text-[#0475B1] dark:text-[#2EBEF0]">
               <Crown className="h-5 w-5" />
             </div>
             <DialogTitle className="font-heading text-lg font-bold pt-1">
@@ -247,7 +271,7 @@ export default function BerandaPage() {
 
           <div className="space-y-2.5 rounded-xl border border-border bg-muted/40 p-3.5 text-xs">
             <p className="flex items-center gap-2 font-semibold text-foreground">
-              <Sparkles className="h-3.5 w-3.5 text-primary" />
+              <Sparkles className="h-3.5 w-3.5 text-[#0475B1] dark:text-[#2EBEF0]" />
               Keuntungan Upgrade ke Pro Cloud:
             </p>
             <ul className="space-y-1.5 text-muted-foreground pl-5 list-disc">
@@ -261,12 +285,12 @@ export default function BerandaPage() {
             <Button
               variant="outline"
               onClick={() => setUpgradeOpen(false)}
-              className="rounded-xl"
+              className="rounded-full"
             >
               Tutup
             </Button>
             <Link href="/profile" onClick={() => setUpgradeOpen(false)}>
-              <Button className="w-full rounded-xl sm:w-auto">
+              <Button className="w-full rounded-full sm:w-auto">
                 Cek Status Cloud di Profil
               </Button>
             </Link>

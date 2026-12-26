@@ -13,7 +13,7 @@ export function ThemeSegmentedToggle({ className }: { className?: string }) {
       role="group"
       aria-label="Pilih mode tampilan"
       className={cn(
-        "inline-flex items-center rounded-xl border border-border bg-muted/60 p-1 dark:bg-card",
+        "inline-flex h-10 items-center rounded-full border border-border bg-muted/60 p-1 dark:bg-card",
         className
       )}
     >
@@ -21,9 +21,9 @@ export function ThemeSegmentedToggle({ className }: { className?: string }) {
         type="button"
         onClick={() => setTheme("light")}
         className={cn(
-          "rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer",
+          "inline-flex h-8 cursor-pointer items-center justify-center rounded-full px-3.5 text-xs font-semibold transition-all",
           theme === "light"
-            ? "bg-card text-primary shadow-xs ring-1 ring-border/70"
+            ? "bg-card text-[#0475B1] shadow-xs ring-1 ring-border/70"
             : "text-muted-foreground hover:text-foreground"
         )}
       >
@@ -33,9 +33,9 @@ export function ThemeSegmentedToggle({ className }: { className?: string }) {
         type="button"
         onClick={() => setTheme("dark")}
         className={cn(
-          "rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer",
+          "inline-flex h-8 cursor-pointer items-center justify-center rounded-full px-3.5 text-xs font-semibold transition-all",
           theme === "dark"
-            ? "bg-muted text-[#22D3EE] shadow-xs ring-1 ring-white/10"
+            ? "bg-muted text-[#2EBEF0] shadow-xs ring-1 ring-white/10"
             : "text-muted-foreground hover:text-foreground"
         )}
       >
@@ -52,10 +52,13 @@ export function ThemeIconButton({ className }: { className?: string }) {
     <Button
       type="button"
       variant="outline"
-      size="icon-sm"
+      size="icon-lg"
       onClick={toggleTheme}
       title={theme === "dark" ? "Beralih ke Mode Terang" : "Beralih ke Mode Gelap"}
-      className={cn("rounded-xl border-border bg-card text-muted-foreground hover:text-foreground", className)}
+      className={cn(
+        "rounded-full border-border bg-card text-muted-foreground hover:text-foreground",
+        className
+      )}
     >
       {theme === "dark" ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4" />}
     </Button>
