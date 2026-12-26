@@ -465,12 +465,6 @@ export default function ProfilePage() {
                     : "bg-muted text-muted-foreground"
                 )}
               >
-                <span
-                  className={cn(
-                    "h-1.5 w-1.5 rounded-full",
-                    stats.user ? "bg-emerald-500" : "bg-muted-foreground"
-                  )}
-                />
                 {stats.user ? "Terhubung" : "Belum Masuk"}
               </span>
             </div>
