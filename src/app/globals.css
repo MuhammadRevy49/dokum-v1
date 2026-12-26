@@ -122,6 +122,70 @@
   }
 }
 
+@keyframes dokum-splash-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes dokum-fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dokum-aura-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes dokum-ring-pulse {
+  0% {
+    opacity: 0.45;
+    transform: scale(0.88);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.28);
+  }
+}
+
+@keyframes dokum-progress-fill {
+  0% {
+    transform: scaleX(0);
+  }
+  15% {
+    transform: scaleX(0.24);
+  }
+  55% {
+    transform: scaleX(0.68);
+  }
+  85% {
+    transform: scaleX(0.92);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
 @layer utilities {
   .bg-dokum-gradient {
     background-image: linear-gradient(135deg, #0475b1 0%, #2ebef0 100%);
@@ -137,5 +201,21 @@
   }
   .animate-dokum-shimmer {
     animation: dokum-shimmer 2.8s ease-in-out infinite;
+  }
+  .animate-dokum-splash-in {
+    animation: dokum-splash-in 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .animate-dokum-fade-up {
+    animation: dokum-fade-up 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .animate-dokum-aura {
+    animation: dokum-aura-breathe 3.2s ease-in-out infinite;
+  }
+  .animate-dokum-ring {
+    animation: dokum-ring-pulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  .animate-dokum-progress {
+    transform-origin: left center;
+    animation: dokum-progress-fill 5.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 }

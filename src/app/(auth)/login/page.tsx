@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -12,6 +11,7 @@ import {
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
+import { useLoginTransition } from "@/components/auth/LoginTransitionProvider";
 import { DokumLogo } from "@/components/brand/DokumLogo";
 import { GoogleDriveIcon, GoogleIcon } from "@/components/brand/GoogleIcons";
 import { ThemeIconButton } from "@/components/theme/ThemeSwitch";
@@ -41,14 +41,17 @@ const HIGHLIGHTS = [
 ];
 
 export default function LoginPage() {
-  const router = useRouter();
+  const { isTransitioning, startLoginTransition } = useLoginTransition();
   const [showCustom, setShowCustom] = useState(false);
   const [fullName, setFullName] = useState("Andi Pratama");
   const [email, setEmail] = useState("andi.pratama@gmail.com");
 
   const handleGoogleDemoLogin = () => {
+    if (isTransitioning) return;
     localRepository.loginGoogleDemo(fullName, email);
-    router.push("/dashboard");
+    startLoginTransition({
+      redirectTo: "/dashboard",
+    });
   };
 
   return (
@@ -154,6 +157,7 @@ export default function LoginPage() {
               <Button
                 type="button"
                 size="lg"
+                disabled={isTransitioning}
                 onClick={handleGoogleDemoLogin}
                 className="h-12 w-full gap-3 rounded-full text-sm font-semibold shadow-sm shadow-[#0475B1]/20"
               >
