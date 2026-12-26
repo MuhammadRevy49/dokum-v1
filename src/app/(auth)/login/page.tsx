@@ -131,7 +131,13 @@ export default function LoginPage() {
             {/* Brand & Status */}
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-2">
-                <DokumLogo />
+                <Link
+                  href="/"
+                  aria-label="Kembali ke halaman utama Dokum"
+                  className="transition-opacity hover:opacity-85"
+                >
+                  <DokumLogo />
+                </Link>
                 <Badge
                   variant="secondary"
                   className="gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium"
