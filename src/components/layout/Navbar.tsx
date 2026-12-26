@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { DokumLogo } from "@/components/brand/DokumLogo";
+import { UpgradeProButton } from "@/components/common/UpgradeProButton";
 import { AddEventButton } from "@/components/events/AddEventButton";
 import { ThemeIconButton } from "@/components/theme/ThemeSwitch";
 
 interface NavbarProps {
   onOpenCreateEvent?: () => void;
+  onOpenUpgradePro?: () => void;
 }
 
 function getPageTitle(pathname: string): string {
@@ -20,11 +22,13 @@ function getPageTitle(pathname: string): string {
   return "DOKUM";
 }
 
-export function Navbar({ onOpenCreateEvent }: NavbarProps) {
+export function Navbar({ onOpenCreateEvent, onOpenUpgradePro }: NavbarProps) {
   const pathname = usePathname();
   const pageTitle = getPageTitle(pathname);
   const showQuickAdd =
     pathname !== "/dashboard" && pathname !== "/events" && Boolean(onOpenCreateEvent);
+  const showUpgradePro =
+    !pathname.startsWith("/profile") && Boolean(onOpenUpgradePro);
 
   return (
     <header className="sticky top-0 z-20 flex h-16 md:rounded-br-3xl shrink-0 items-center justify-between border-b border-border bg-card/95 px-4 backdrop-blur sm:px-6 lg:px-8 md:static md:-ml-4 md:pl-10">
@@ -42,6 +46,13 @@ export function Navbar({ onOpenCreateEvent }: NavbarProps) {
           <AddEventButton
             onClick={onOpenCreateEvent}
             className="hidden sm:inline-flex"
+          />
+        )}
+
+        {showUpgradePro && (
+          <UpgradeProButton
+            onClick={onOpenUpgradePro}
+            className="h-9 px-3.5 text-xs sm:h-10 sm:px-5 sm:text-sm"
           />
         )}
 

@@ -4,17 +4,22 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
+  Calendar,
   Check,
   Clock,
   Copy,
   Download,
   ExternalLink,
+  Film,
+  Folder,
+  Image as ImageIcon,
   Radio,
   Search,
   SlidersHorizontal,
 } from "lucide-react";
 import { DokumLoading } from "@/components/common/DokumLoading";
 import { FeedbackBanner } from "@/components/common/FeedbackBanner";
+import { EventCoverImage } from "@/components/events/EventCoverImage";
 import { BulkActionBar } from "@/components/gallery/BulkActionBar";
 import { MediaGrid } from "@/components/gallery/MediaGrid";
 import { TimeRangeSlider } from "@/components/gallery/TimeRangeSlider";
@@ -26,6 +31,7 @@ import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { localRepository } from "@/lib/data/local-repository";
 import { useDokumQuery, useDokumReady } from "@/lib/data/use-dokum-sync";
+import { formatIndoDate } from "@/lib/exif-parser";
 import type { DokumEvent, EventCategory, MediaFile, UserProfile } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -77,6 +83,15 @@ export function EventDetailClient({ eventId }: EventDetailClientProps) {
     }
     return map;
   }, [media]);
+
+  const photoCount = useMemo(
+    () => media.filter((m) => m.fileType === "IMAGE").length,
+    [media]
+  );
+  const videoCount = useMemo(
+    () => media.filter((m) => m.fileType === "VIDEO").length,
+    [media]
+  );
 
   const filteredMedia = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -174,98 +189,150 @@ export function EventDetailClient({ eventId }: EventDetailClientProps) {
 
   return (
     <div className="space-y-6 pb-20">
-      {/* Event Header Card */}
-      <section className="overflow-hidden rounded-2xl border border-border bg-card p-5 sm:p-6">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="space-y-2 min-w-0">
-            <Link
-              href="/events"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              Semua Acara
-            </Link>
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="font-heading text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-                {event.title}
-              </h1>
+      {/* Modern Event Hero Card with Cover Thumbnail */}
+      <section className="overflow-hidden rounded-2xl border border-border bg-card shadow-2xs">
+        <div className="flex flex-col lg:flex-row lg:items-stretch">
+          {/* Left Cover Thumbnail (falls back to blue circle gradient) */}
+          <div className="relative aspect-[16/9] w-full shrink-0 overflow-hidden bg-muted lg:aspect-auto lg:w-[340px] xl:w-[390px]">
+            <EventCoverImage
+              thumbnailUrl={event.thumbnailUrl}
+              title={event.title}
+            />
+
+            {/* Top-left Status & Mode Badges */}
+            <div className="pointer-events-none absolute left-3 top-3 flex flex-wrap items-center gap-1.5">
               <Badge
                 className={cn(
-                  "border-0 text-xs font-semibold",
+                  "border-0 text-[10px] font-semibold shadow-xs backdrop-blur-sm",
                   event.rundownMode === "LIVE_TOGGLE"
-                    ? "bg-emerald-500 text-white"
-                    : "bg-dokum-gradient text-white"
+                    ? "bg-emerald-500/90 text-white"
+                    : "bg-black/55 text-white"
                 )}
               >
                 {event.rundownMode === "LIVE_TOGGLE" ? (
                   <>
-                    <Radio className="mr-1 h-3 w-3" />
+                    <Radio className="mr-1 h-2.5 w-2.5" />
                     Live Toggle
                   </>
                 ) : (
                   <>
-                    <Clock className="mr-1 h-3 w-3" />
+                    <Clock className="mr-1 h-2.5 w-2.5" />
                     Terjadwal (EXIF)
                   </>
                 )}
               </Badge>
-              {activeCategory && (
-                <Badge className="border border-emerald-500/30 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300">
-                  ON: {activeCategory.name}
+              {event.status === "COMPLETED" && (
+                <Badge className="border-0 bg-zinc-900/80 text-[10px] text-zinc-200">
+                  Selesai
                 </Badge>
               )}
             </div>
-            {event.description && (
-              <p className="text-sm text-muted-foreground">{event.description}</p>
+
+            {/* Bottom Active Live Banner */}
+            {activeCategory && (
+              <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex items-center gap-1.5 rounded-lg bg-black/70 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-xs">
+                <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="truncate">LIVE: {activeCategory.name}</span>
+              </div>
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <Link href={`/events/${event.id}/rundown`}>
-              <Button size="sm" className="h-9 gap-1.5 rounded-full px-4 font-semibold">
-                <SlidersHorizontal className="h-3.5 w-3.5" />
-                {event.rundownMode === "LIVE_TOGGLE"
-                  ? "Kontrol Live On/Off"
-                  : "Jadwal & Retroactive Edit"}
-              </Button>
-            </Link>
-            <Button
-              size="sm"
-              variant="outline"
-              onClick={handleCopyInvite}
-              className="h-9 rounded-full px-4"
-            >
-              {copiedInvite ? (
-                <>
-                  <Check className="mr-1.5 h-3.5 w-3.5 text-emerald-500" />
-                  Link Disalin
-                </>
-              ) : (
-                <>
-                  <Copy className="mr-1.5 h-3.5 w-3.5" />
-                  Invite ({event.inviteCode})
-                </>
-              )}
-            </Button>
-            <Link href={`/join/${event.inviteCode}`} target="_blank">
+          {/* Right Event Info & Primary Controls */}
+          <div className="flex min-w-0 flex-1 flex-col justify-between gap-5 p-5 sm:p-6">
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <Link
+                  href="/events"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:text-[#0475B1] dark:hover:text-[#2EBEF0]"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                  Semua Acara
+                </Link>
+
+                <span className="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-0.5 text-[11px] font-semibold text-muted-foreground">
+                  Kode Undangan: {event.inviteCode}
+                </span>
+              </div>
+
+              <div className="space-y-1.5">
+                <h1 className="font-heading text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+                  {event.title}
+                </h1>
+                {event.description && (
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    {event.description}
+                  </p>
+                )}
+              </div>
+
+              {/* Metadata Strip */}
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-0.5 text-xs text-muted-foreground">
+                <span className="inline-flex items-center gap-1.5">
+                  <Calendar className="h-3.5 w-3.5 text-[#0475B1] dark:text-[#2EBEF0]" />
+                  <span>{formatIndoDate(event.eventDate)}</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Folder className="h-3.5 w-3.5 text-[#0475B1] dark:text-[#2EBEF0]" />
+                  <span>{categories.length} Kategori</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <ImageIcon className="h-3.5 w-3.5 text-[#0475B1] dark:text-[#2EBEF0]" />
+                  <span>{photoCount} Foto</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Film className="h-3.5 w-3.5 text-[#0475B1] dark:text-[#2EBEF0]" />
+                  <span>{videoCount} Video</span>
+                </span>
+              </div>
+            </div>
+
+            {/* Action Toolbar */}
+            <div className="flex flex-wrap items-center gap-2 border-t border-border/70 pt-4">
+              <Link href={`/events/${event.id}/rundown`}>
+                <Button className="h-10 gap-1.5 rounded-full px-5 text-sm font-semibold shadow-xs">
+                  <SlidersHorizontal className="h-4 w-4" />
+                  {event.rundownMode === "LIVE_TOGGLE"
+                    ? "Kontrol Live On/Off"
+                    : "Jadwal & Retroactive Edit"}
+                </Button>
+              </Link>
               <Button
-                size="icon-sm"
                 variant="outline"
-                title="Buka Portal Fotografer"
-                className="h-9 w-9 rounded-full"
+                onClick={handleCopyInvite}
+                className="h-10 rounded-full px-4 text-sm font-medium"
               >
-                <ExternalLink className="h-4 w-4" />
+                {copiedInvite ? (
+                  <>
+                    <Check className="mr-1.5 h-4 w-4 text-emerald-500" />
+                    Link Disalin
+                  </>
+                ) : (
+                  <>
+                    <Copy className="mr-1.5 h-4 w-4" />
+                    Salin Invite
+                  </>
+                )}
               </Button>
-            </Link>
-            <Button
-              size="icon-sm"
-              variant="outline"
-              onClick={handleExportManifest}
-              title="Export Manifest JSON"
-              className="h-9 w-9 rounded-full"
-            >
-              <Download className="h-4 w-4" />
-            </Button>
+              <Link href={`/join/${event.inviteCode}`} target="_blank">
+                <Button
+                  size="icon-lg"
+                  variant="outline"
+                  title="Buka Portal Fotografer"
+                  className="rounded-full"
+                >
+                  <ExternalLink className="h-4 w-4" />
+                </Button>
+              </Link>
+              <Button
+                size="icon-lg"
+                variant="outline"
+                onClick={handleExportManifest}
+                title="Export Manifest JSON"
+                className="rounded-full"
+              >
+                <Download className="h-4 w-4" />
+              </Button>
+            </div>
           </div>
         </div>
       </section>
@@ -277,11 +344,17 @@ export function EventDetailClient({ eventId }: EventDetailClientProps) {
         defaultValue={event.rundownMode === "LIVE_TOGGLE" ? "mobile" : "bulk"}
         className="space-y-3"
       >
-        <TabsList className="h-10 rounded-xl bg-muted/70 p-1">
-          <TabsTrigger value="bulk" className="rounded-lg px-4 text-xs sm:text-sm">
+        <TabsList className="h-10 rounded-full border border-border bg-muted/60 p-1 dark:bg-card">
+          <TabsTrigger
+            value="bulk"
+            className="h-8 rounded-full px-4 text-xs font-semibold data-[active]:bg-card data-[active]:text-[#0475B1] dark:data-[active]:bg-secondary dark:data-[active]:text-[#2EBEF0] sm:text-sm"
+          >
             Web Bulk Upload (DSLR / EXIF)
           </TabsTrigger>
-          <TabsTrigger value="mobile" className="rounded-lg px-4 text-xs sm:text-sm">
+          <TabsTrigger
+            value="mobile"
+            className="h-8 rounded-full px-4 text-xs font-semibold data-[active]:bg-card data-[active]:text-[#0475B1] dark:data-[active]:bg-secondary dark:data-[active]:text-[#2EBEF0] sm:text-sm"
+          >
             Kamera HP (Live On/Off)
           </TabsTrigger>
         </TabsList>
@@ -312,8 +385,8 @@ export function EventDetailClient({ eventId }: EventDetailClientProps) {
         </TabsContent>
       </Tabs>
 
-      {/* Filter Kategori + Pencarian + Time-Range Slider */}
-      <section className="space-y-3">
+      {/* Filter Kategori + Pencarian Card */}
+      <section className="space-y-3.5 rounded-2xl border border-border bg-card p-4 sm:p-5">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap gap-1.5">
             <Button
@@ -326,7 +399,7 @@ export function EventDetailClient({ eventId }: EventDetailClientProps) {
               className="h-8 rounded-full"
             >
               Semua
-              <Badge variant="secondary" className="ml-1.5">
+              <Badge variant="secondary" className="ml-1.5 rounded-full">
                 {media.length}
               </Badge>
             </Button>
@@ -346,7 +419,7 @@ export function EventDetailClient({ eventId }: EventDetailClientProps) {
                   <span className="mr-1.5 h-2 w-2 rounded-full bg-emerald-400" />
                 )}
                 {cat.name}
-                <Badge variant="secondary" className="ml-1.5">
+                <Badge variant="secondary" className="ml-1.5 rounded-full">
                   {counts.get(cat.id) ?? 0}
                 </Badge>
               </Button>
@@ -367,7 +440,7 @@ export function EventDetailClient({ eventId }: EventDetailClientProps) {
               )}
             >
               Uncategorized
-              <Badge variant="secondary" className="ml-1.5">
+              <Badge variant="secondary" className="ml-1.5 rounded-full">
                 {uncategorizedCount}
               </Badge>
             </Button>
@@ -380,13 +453,13 @@ export function EventDetailClient({ eventId }: EventDetailClientProps) {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Cari nama file / fotografer..."
-                className="h-9 rounded-xl bg-card pl-9"
+                className="h-9 rounded-xl bg-background pl-9"
               />
             </div>
             {filteredMedia.length > 0 && (
               <Button
                 size="sm"
-                variant="ghost"
+                variant="outline"
                 onClick={() =>
                   setSelectedIds(
                     selectedIds.length === filteredMedia.length
@@ -404,19 +477,19 @@ export function EventDetailClient({ eventId }: EventDetailClientProps) {
           </div>
         </div>
 
-        <TimeRangeSlider
-          media={filteredMedia}
-          onSelectRange={(ids) => setSelectedIds(ids)}
-        />
-
         <p className="text-xs text-muted-foreground">
           Tips: Klik foto lalu tahan{" "}
-          <kbd className="rounded border border-border bg-card px-1.5 py-0.5 text-[10px]">
+          <kbd className="rounded border border-border bg-muted/50 px-1.5 py-0.5 text-[10px]">
             Shift + Klik
           </kbd>{" "}
           pada foto lain untuk memilih rentang berurutan dan memindahkannya secara massal.
         </p>
       </section>
+
+      <TimeRangeSlider
+        media={filteredMedia}
+        onSelectRange={(ids) => setSelectedIds(ids)}
+      />
 
       <MediaGrid
         media={filteredMedia}

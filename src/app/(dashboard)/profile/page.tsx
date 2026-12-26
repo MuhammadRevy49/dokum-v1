@@ -24,6 +24,7 @@ import { GoogleIcon } from "@/components/brand/GoogleIcons";
 import { DokumLoading } from "@/components/common/DokumLoading";
 import { FeedbackBanner } from "@/components/common/FeedbackBanner";
 import { UpgradePlanDialog } from "@/components/common/UpgradePlanDialog";
+import { UpgradeProButton } from "@/components/common/UpgradeProButton";
 import { ThemeSegmentedToggle } from "@/components/theme/ThemeSwitch";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -203,20 +204,7 @@ export default function ProfilePage() {
                     <LogOut className="mr-1.5 h-4 w-4" />
                     Keluar
                   </Button>
-                  <Button
-                    type="button"
-                    onClick={() => setUpgradeOpen(true)}
-                    className="relative h-10 overflow-hidden rounded-full px-5 text-sm font-semibold shadow-sm shadow-[#0475B1]/25"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/40 to-transparent animate-dokum-shimmer"
-                    />
-                    <span className="relative z-10 inline-flex items-center">
-                      <Crown className="mr-1.5 h-4 w-4" />
-                      Upgrade Pro
-                    </span>
-                  </Button>
+                  <UpgradeProButton onClick={() => setUpgradeOpen(true)} />
                 </>
               ) : (
                 <Button

@@ -117,6 +117,29 @@ export async function extractTakenAt(file: File): Promise<ExifExtractionResult> 
   };
 }
 
+const INDO_MONTHS = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "Mei",
+  "Jun",
+  "Jul",
+  "Agu",
+  "Sep",
+  "Okt",
+  "Nov",
+  "Des",
+];
+
+export function formatIndoDate(dateStr: string): string {
+  const parts = dateStr.split("-").map(Number);
+  if (parts.length !== 3 || parts.some(Number.isNaN)) return dateStr;
+  const [year, month, day] = parts;
+  const monthLabel = INDO_MONTHS[month - 1] ?? String(month);
+  return `${day} ${monthLabel} ${year}`;
+}
+
 export function formatShortTime(iso: string): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return "--:--";

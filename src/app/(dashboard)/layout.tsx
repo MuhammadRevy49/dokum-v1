@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useState } from "react";
+import { UpgradePlanDialog } from "@/components/common/UpgradePlanDialog";
 import { CreateEventModal } from "@/components/events/CreateEventModal";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { Navbar } from "@/components/layout/Navbar";
@@ -13,6 +14,7 @@ export default function DashboardShellLayout({
 }) {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [createOpen, setCreateOpen] = useState(false);
+  const [upgradeOpen, setUpgradeOpen] = useState(false);
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground md:h-screen md:flex-row md:overflow-hidden">
@@ -33,7 +35,10 @@ export default function DashboardShellLayout({
             <div className="h-16 shrink-0 border-b border-border bg-card" />
           }
         >
-          <Navbar onOpenCreateEvent={() => setCreateOpen(true)} />
+          <Navbar
+            onOpenCreateEvent={() => setCreateOpen(true)}
+            onOpenUpgradePro={() => setUpgradeOpen(true)}
+          />
         </Suspense>
 
         <div className="flex-1 md:overflow-y-auto">
@@ -47,6 +52,7 @@ export default function DashboardShellLayout({
         <MobileBottomNav />
       </Suspense>
       <CreateEventModal open={createOpen} onOpenChange={setCreateOpen} />
+      <UpgradePlanDialog open={upgradeOpen} onOpenChange={setUpgradeOpen} />
     </div>
   );
 }

@@ -15,6 +15,7 @@ import {
   Share2,
   Trash2,
 } from "lucide-react";
+import { EventCoverImage } from "@/components/events/EventCoverImage";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -24,6 +25,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { formatIndoDate } from "@/lib/exif-parser";
 import type { DokumEvent, EventCategory, MediaFile } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -35,29 +37,6 @@ interface EventCardProps {
   onShare?: (event: DokumEvent) => void;
   onToggleStatus?: (event: DokumEvent) => void;
   onDelete?: (event: DokumEvent) => void;
-}
-
-const INDO_MONTHS = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "Mei",
-  "Jun",
-  "Jul",
-  "Agu",
-  "Sep",
-  "Okt",
-  "Nov",
-  "Des",
-];
-
-function formatIndoDate(dateStr: string): string {
-  const parts = dateStr.split("-").map(Number);
-  if (parts.length !== 3 || parts.some(Number.isNaN)) return dateStr;
-  const [year, month, day] = parts;
-  const monthLabel = INDO_MONTHS[month - 1] ?? String(month);
-  return `${day} ${monthLabel} ${year}`;
 }
 
 export function EventCard({
@@ -203,14 +182,11 @@ export function EventCard({
             href={`/events/${event.id}`}
             className="relative block aspect-video w-full shrink-0 overflow-hidden rounded-xl bg-muted sm:aspect-auto sm:w-44 sm:self-stretch md:w-52"
           >
-            {event.thumbnailUrl && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={event.thumbnailUrl}
-                alt={event.title}
-                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-              />
-            )}
+            <EventCoverImage
+              thumbnailUrl={event.thumbnailUrl}
+              title={event.title}
+              imageClassName="transition-transform duration-300 group-hover:scale-[1.03]"
+            />
 
             <div className="absolute left-2 top-2 flex flex-wrap items-center gap-1">
               {renderStatusTags(true)}
@@ -265,14 +241,11 @@ export function EventCard({
       {/* Top 16:9 Cover Image */}
       <div className="relative aspect-[16/9] w-full overflow-hidden bg-muted">
         <Link href={`/events/${event.id}`} className="block h-full w-full">
-          {event.thumbnailUrl && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={event.thumbnailUrl}
-              alt={event.title}
-              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-            />
-          )}
+          <EventCoverImage
+            thumbnailUrl={event.thumbnailUrl}
+            title={event.title}
+            imageClassName="transition-transform duration-300 group-hover:scale-[1.03]"
+          />
         </Link>
 
         {/* Subtle Mode / Status Tag on Top Left */}
