@@ -1,44 +1,102 @@
 "use client";
 
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
+  Calendar,
+  CheckCircle2,
   Cloud,
   Crown,
   Database,
+  Film,
   HardDrive,
+  Image as ImageIcon,
+  LogIn,
   LogOut,
+  Mail,
   Palette,
   RotateCcw,
   ShieldCheck,
+  Sparkles,
   User,
 } from "lucide-react";
 import { DokumLoading } from "@/components/common/DokumLoading";
+import { FeedbackBanner } from "@/components/common/FeedbackBanner";
+import { UpgradePlanDialog } from "@/components/common/UpgradePlanDialog";
 import { ThemeSegmentedToggle } from "@/components/theme/ThemeSwitch";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { localRepository } from "@/lib/data/local-repository";
 import { useDokumQuery, useDokumReady } from "@/lib/data/use-dokum-sync";
 import { isFirebaseConfigured } from "@/lib/firebase/config";
+import { cn } from "@/lib/utils";
+
+function GoogleIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      <path
+        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+        fill="#4285F4"
+      />
+      <path
+        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+        fill="#34A853"
+      />
+      <path
+        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+        fill="#FBBC05"
+      />
+      <path
+        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+        fill="#EA4335"
+      />
+    </svg>
+  );
+}
+
+const LOCAL_QUOTA_MB = 50;
 
 export default function ProfilePage() {
   const router = useRouter();
   const ready = useDokumReady();
   const firebaseReady = isFirebaseConfigured();
+  const [upgradeOpen, setUpgradeOpen] = useState(false);
+  const [feedback, setFeedback] = useState<string | null>(null);
 
   const stats = useDokumQuery(
     () => {
       const user = localRepository.getCurrentUser();
       const events = localRepository.getEvents();
-      let mediaCount = 0;
+      let photoCount = 0;
+      let videoCount = 0;
       let totalBytes = 0;
+
       for (const evt of events) {
         const files = localRepository.getMediaFiles(evt.id);
-        mediaCount += files.length;
-        totalBytes += files.reduce((acc, f) => acc + (f.fileSize || 0), 0);
+        for (const f of files) {
+          if (f.fileType === "VIDEO") videoCount += 1;
+          else photoCount += 1;
+          totalBytes += f.fileSize || 0;
+        }
       }
-      return { user, eventsCount: events.length, mediaCount, totalBytes };
+
+      return {
+        user,
+        eventsCount: events.length,
+        photoCount,
+        videoCount,
+        mediaCount: photoCount + videoCount,
+        totalBytes,
+      };
     },
-    { user: null, eventsCount: 0, mediaCount: 0, totalBytes: 0 }
+    {
+      user: null,
+      eventsCount: 0,
+      photoCount: 0,
+      videoCount: 0,
+      mediaCount: 0,
+      totalBytes: 0,
+    }
   );
 
   const handleLogout = () => {
@@ -49,9 +107,15 @@ export default function ProfilePage() {
   const handleResetDemo = () => {
     if (!window.confirm("Reset seluruh data lokal ke contoh demo awal?")) return;
     localRepository.resetDemoData();
+    setFeedback("Data demo lokal berhasil dikembalikan ke kondisi awal.");
   };
 
-  const totalMb = (stats.totalBytes / (1024 * 1024)).toFixed(1);
+  const totalMbNum = stats.totalBytes / (1024 * 1024);
+  const totalMb = totalMbNum.toFixed(1);
+  const storagePct = Math.min(
+    100,
+    Math.max(stats.mediaCount > 0 ? 4 : 0, Math.round((totalMbNum / LOCAL_QUOTA_MB) * 100))
+  );
   const initial = stats.user?.fullName?.trim().charAt(0).toUpperCase() ?? null;
 
   if (!ready) {
@@ -60,149 +124,411 @@ export default function ProfilePage() {
 
   return (
     <div className="space-y-6">
+      <FeedbackBanner message={feedback} onDismiss={() => setFeedback(null)} />
 
-      {/* Info Akun */}
-      <div className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-4 min-w-0">
-          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0475B1]/15 to-[#2EBEF0]/20 text-xl font-bold text-[#0475B1] dark:text-[#2EBEF0]">
-            {initial ?? <User className="h-6 w-6" />}
-          </div>
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <h2 className="truncate font-heading text-lg font-bold text-foreground">
-                {stats.user?.fullName ?? "Belum Masuk"}
-              </h2>
-              <Badge className="rounded-lg bg-gradient-to-r from-[#0475B1]/15 to-[#2EBEF0]/20 text-[11px] font-bold text-[#0475B1] hover:opacity-90 dark:text-[#2EBEF0]">
-                <Crown className="mr-1 h-3 w-3" />
-                BASIC
-              </Badge>
-            </div>
-            <p className="truncate text-sm text-muted-foreground">
-              {stats.user?.email ?? "Silakan masuk melalui halaman Login"}
-            </p>
+      {/* Premium Account Hero Card */}
+      <section className="overflow-hidden rounded-2xl border border-border bg-card shadow-2xs">
+        {/* Top Brand Gradient Banner */}
+        <div className="relative h-24 w-full bg-dokum-gradient sm:h-28">
+          <div className="pointer-events-none absolute -right-10 -top-12 h-44 w-44 rounded-full bg-white/15 blur-xl" />
+          <div className="pointer-events-none absolute left-1/3 -bottom-12 h-32 w-32 rounded-full bg-white/10 blur-lg" />
+          <div className="flex h-full items-start justify-end p-4 sm:p-5">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
+              <Sparkles className="h-3 w-3" />
+              Workspace Panitia
+            </span>
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-2">
-          {stats.user ? (
+        {/* Account Identity & Actions */}
+        <div className="relative z-10 px-5 pb-6 sm:px-7">
+          <div className="flex flex-col gap-4 pt-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5 min-w-0">
+              <div className="-mt-14 sm:-mt-16 flex h-20 w-20 sm:h-24 sm:w-24 shrink-0 items-center justify-center rounded-full border-4 border-card bg-dokum-gradient text-2xl sm:text-3xl font-bold text-white shadow-md">
+                {initial ?? <User className="h-9 w-9" />}
+              </div>
+
+              <div className="min-w-0 space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="truncate font-heading text-xl font-bold text-foreground sm:text-2xl">
+                    {stats.user?.fullName ?? "Belum Masuk"}
+                  </h2>
+                  <Badge
+                    variant="secondary"
+                    className="rounded-full bg-gradient-to-r from-[#0475B1]/15 to-[#2EBEF0]/20 px-3 py-0.5 text-[11px] font-bold text-[#0475B1] dark:text-[#2EBEF0]"
+                  >
+                    <Crown className="mr-1 h-3 w-3" />
+                    BASIC
+                  </Badge>
+                  {stats.user && (
+                    <Badge
+                      variant="outline"
+                      className="gap-1.5 rounded-full border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-300"
+                    >
+                      <GoogleIcon className="h-3 w-3" />
+                      Google SSO Aktif
+                    </Badge>
+                  )}
+                </div>
+
+                <p className="flex items-center gap-1.5 truncate text-sm text-muted-foreground">
+                  <Mail className="h-3.5 w-3.5 shrink-0 opacity-75" />
+                  <span className="truncate">
+                    {stats.user?.email ?? "Silakan masuk dengan akun Google Anda"}
+                  </span>
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              {stats.user ? (
+                <>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={handleLogout}
+                    className="h-10 rounded-full px-5 text-sm font-semibold"
+                  >
+                    <LogOut className="mr-1.5 h-4 w-4" />
+                    Keluar
+                  </Button>
+                  <Button
+                    type="button"
+                    onClick={() => setUpgradeOpen(true)}
+                    className="h-10 rounded-full px-5 text-sm font-semibold shadow-xs"
+                  >
+                    <Crown className="mr-1.5 h-4 w-4" />
+                    Upgrade Pro
+                  </Button>
+                </>
+              ) : (
+                <Button
+                  type="button"
+                  onClick={() => router.push("/login")}
+                  className="h-10 rounded-full px-5 text-sm font-semibold shadow-xs"
+                >
+                  <LogIn className="mr-1.5 h-4 w-4" />
+                  Masuk dengan Google
+                </Button>
+              )}
+            </div>
+          </div>
+
+          {/* Workspace Summary Strip */}
+          <div className="mt-6 grid grid-cols-1 gap-3 border-t border-border/80 pt-5 sm:grid-cols-3 sm:gap-4">
+            <div className="flex items-center gap-3 rounded-xl border border-border/70 bg-muted/30 px-4 py-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0475B1]/12 to-[#2EBEF0]/20 text-[#0475B1] dark:text-[#2EBEF0]">
+                <Calendar className="h-4 w-4" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-[11px] font-medium text-muted-foreground">
+                  Total Acara Dikelola
+                </p>
+                <p className="font-heading text-base font-bold text-foreground">
+                  {stats.eventsCount} Acara
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3 rounded-xl border border-border/70 bg-muted/30 px-4 py-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0475B1]/12 to-[#2EBEF0]/20 text-[#0475B1] dark:text-[#2EBEF0]">
+                <ImageIcon className="h-4 w-4" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-[11px] font-medium text-muted-foreground">
+                  Arsip Media Workspace
+                </p>
+                <p className="flex items-center gap-2 font-heading text-base font-bold text-foreground">
+                  <span>{stats.photoCount} Foto</span>
+                  <span className="text-xs font-normal text-muted-foreground">•</span>
+                  <span className="inline-flex items-center gap-1">
+                    <Film className="h-3.5 w-3.5 text-muted-foreground" />
+                    {stats.videoCount} Video
+                  </span>
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-col justify-center gap-1.5 rounded-xl border border-border/70 bg-muted/30 px-4 py-3">
+              <div className="flex items-center justify-between text-[11px]">
+                <span className="font-medium text-muted-foreground">
+                  Kapasitas Lokal
+                </span>
+                <span className="font-semibold tabular-nums text-foreground">
+                  {totalMb} / {LOCAL_QUOTA_MB} MB
+                </span>
+              </div>
+              <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
+                <div
+                  className="h-full rounded-full bg-dokum-gradient transition-all duration-300"
+                  style={{ width: `${storagePct}%` }}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Main 2-Column SaaS Settings Grid */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        {/* Left Column: Plan & Cloud Infrastructure */}
+        <div className="space-y-6 lg:col-span-7">
+          {/* Subscription / Plan Card */}
+          <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 space-y-5">
+            <div className="flex items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0475B1]/15 to-[#2EBEF0]/20 text-[#0475B1] dark:text-[#2EBEF0]">
+                <Crown className="h-5 w-5" />
+              </span>
+              <div>
+                <h3 className="font-heading text-base font-bold text-foreground">
+                  Paket & Kapasitas Workspace
+                </h3>
+                <p className="text-xs text-muted-foreground">
+                  Kelola paket aktif dan kesiapan upgrade ke penyimpanan cloud.
+                </p>
+              </div>
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="rounded-xl border border-border bg-muted/30 p-4 space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-foreground">Basic (Saat Ini)</span>
+                  <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+                    Gratis
+                  </span>
+                </div>
+                <ul className="space-y-1.5 text-xs text-muted-foreground">
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                    <span>Penyimpanan lokal browser cepat</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                    <span>Auto-sorting EXIF & Live Toggle</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                    <span>Portal undangan fotografer</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="relative overflow-hidden rounded-xl border border-[#0475B1]/30 bg-gradient-to-br from-[#0475B1]/5 to-[#2EBEF0]/10 p-4 space-y-2.5 dark:border-[#2EBEF0]/30 dark:from-[#0475B1]/15 dark:to-[#2EBEF0]/10">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-dokum-gradient">
+                    Pro Cloud
+                  </span>
+                  <Badge variant="outline" className="rounded-full text-[10px] border-[#0475B1]/30 text-[#0475B1] dark:border-[#2EBEF0]/30 dark:text-[#2EBEF0]">
+                    Rekomendasi Tim
+                  </Badge>
+                </div>
+                <ul className="space-y-1.5 text-xs text-muted-foreground">
+                  <li className="flex items-center gap-2">
+                    <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#0475B1] dark:text-[#2EBEF0]" />
+                    <span>Cloudflare R2 + Presigned Upload</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#0475B1] dark:text-[#2EBEF0]" />
+                    <span>Sinkronisasi realtime lintas perangkat</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#0475B1] dark:text-[#2EBEF0]" />
+                    <span>Arsip foto RAW & video 4K</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          {/* Cloud Infrastructure & Storage Card */}
+          <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 space-y-4">
+            <div className="flex items-start gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0475B1]/15 to-[#2EBEF0]/20 text-[#0475B1] dark:text-[#2EBEF0]">
+                <Cloud className="h-5 w-5" />
+              </span>
+              <div>
+                <h3 className="font-heading text-base font-bold text-foreground">
+                  Infrastruktur & Integrasi Cloud
+                </h3>
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  Saat ini aplikasi berjalan di penyimpanan lokal browser. Isi kredensial
+                  Firebase & Cloudflare R2 di{" "}
+                  <code className="rounded bg-muted px-1.5 py-0.5 text-[11px] text-foreground">
+                    .env.local
+                  </code>{" "}
+                  untuk beralih ke mode produksi cloud.
+                </p>
+              </div>
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-3">
+              <div className="rounded-xl border border-border bg-muted/35 p-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-medium text-muted-foreground">
+                    Mode Aktif
+                  </span>
+                  <HardDrive className="h-4 w-4 text-emerald-500" />
+                </div>
+                <p className="mt-2 font-heading text-sm font-bold text-foreground">
+                  Lokal (Browser)
+                </p>
+                <p className="mt-1 text-[11px] text-muted-foreground">
+                  {stats.eventsCount} acara • {stats.mediaCount} file
+                </p>
+              </div>
+
+              <div className="rounded-xl border border-border bg-muted/35 p-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-medium text-muted-foreground">
+                    Database & Auth
+                  </span>
+                  <Database className="h-4 w-4 text-[#0475B1] dark:text-[#2EBEF0]" />
+                </div>
+                <p className="mt-2 font-heading text-sm font-bold text-foreground">
+                  Firebase
+                </p>
+                <Badge
+                  variant="outline"
+                  className={cn(
+                    "mt-1.5 rounded-full text-[10px]",
+                    firebaseReady && "border-emerald-500/40 text-emerald-600 dark:text-emerald-400"
+                  )}
+                >
+                  {firebaseReady ? "Env Terkonfigurasi" : "Menunggu Setup .env"}
+                </Badge>
+              </div>
+
+              <div className="rounded-xl border border-border bg-muted/35 p-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-medium text-muted-foreground">
+                    Object Storage
+                  </span>
+                  <ShieldCheck className="h-4 w-4 text-[#0475B1] dark:text-[#2EBEF0]" />
+                </div>
+                <p className="mt-2 font-heading text-sm font-bold text-foreground">
+                  Cloudflare R2
+                </p>
+                <Badge variant="outline" className="mt-1.5 rounded-full text-[10px]">
+                  Presigned URL Ready
+                </Badge>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        {/* Right Column: Google Auth, Theme, Data Maintenance */}
+        <div className="space-y-6 lg:col-span-5">
+          {/* Google Single Sign-On Status Card */}
+          <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 space-y-4">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border bg-background shadow-2xs">
+                  <GoogleIcon className="h-5 w-5" />
+                </span>
+                <div>
+                  <h3 className="font-heading text-base font-bold text-foreground">
+                    Autentikasi Google
+                  </h3>
+                  <p className="text-xs text-muted-foreground">
+                    Metode masuk tunggal untuk workspace Dokum
+                  </p>
+                </div>
+              </div>
+              <span
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold",
+                  stats.user
+                    ? "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300"
+                    : "bg-muted text-muted-foreground"
+                )}
+              >
+                <span
+                  className={cn(
+                    "h-1.5 w-1.5 rounded-full",
+                    stats.user ? "bg-emerald-500" : "bg-muted-foreground"
+                  )}
+                />
+                {stats.user ? "Terhubung" : "Belum Masuk"}
+              </span>
+            </div>
+
+            <div className="rounded-xl border border-border/80 bg-muted/35 p-3.5 space-y-1.5 text-xs">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-muted-foreground">Provider Login</span>
+                <span className="font-semibold text-foreground">Google Account (SSO)</span>
+              </div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-muted-foreground">Email Terdaftar</span>
+                <span className="truncate font-medium text-foreground">
+                  {stats.user?.email ?? "-"}
+                </span>
+              </div>
+            </div>
+
+            <p className="text-[11px] leading-relaxed text-muted-foreground">
+              Saat ini akses Dokum menggunakan login Google saja.
+            </p>
+          </section>
+
+          {/* Appearance Card */}
+          <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 space-y-4">
+            <div className="flex items-start gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0475B1]/15 to-[#2EBEF0]/20 text-[#0475B1] dark:text-[#2EBEF0]">
+                <Palette className="h-5 w-5" />
+              </span>
+              <div>
+                <h3 className="font-heading text-base font-bold text-foreground">
+                  Tema Tampilan
+                </h3>
+                <p className="text-xs text-muted-foreground">
+                  Sesuaikan Mode Terang atau Mode Gelap dengan pencahayaan di lokasi acara.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-border/80 bg-muted/35 px-3.5 py-2.5">
+              <span className="text-xs font-medium text-muted-foreground">
+                Mode Visual
+              </span>
+              <ThemeSegmentedToggle />
+            </div>
+          </section>
+
+          {/* Local Demo Maintenance Card */}
+          <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 space-y-3.5">
+            <div className="flex items-start gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-muted text-muted-foreground">
+                <RotateCcw className="h-4 w-4" />
+              </span>
+              <div>
+                <h3 className="font-heading text-base font-bold text-foreground">
+                  Manajemen Data Uji Lokal
+                </h3>
+                <p className="text-xs text-muted-foreground">
+                  Bersihkan cache testing atau kembalikan seluruh acara dan galeri ke data
+                  demo awal.
+                </p>
+              </div>
+            </div>
+
             <Button
+              type="button"
               variant="outline"
-              size="sm"
-              onClick={handleLogout}
-              className="h-9 rounded-full px-4"
+              onClick={handleResetDemo}
+              className="h-10 w-full rounded-full px-5 text-sm font-semibold"
             >
-              <LogOut className="mr-1.5 h-4 w-4" />
-              Keluar
+              <RotateCcw className="mr-1.5 h-4 w-4" />
+              Reset Data Demo Lokal
             </Button>
-          ) : (
-            <Button
-              size="sm"
-              onClick={() => router.push("/login")}
-              className="h-9 rounded-full px-5"
-            >
-              Masuk
-            </Button>
-          )}
+          </section>
         </div>
       </div>
 
-      {/* Preferensi Tampilan */}
-      <div className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-start gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0475B1]/15 to-[#2EBEF0]/20 text-[#0475B1] dark:text-[#2EBEF0]">
-            <Palette className="h-5 w-5" />
-          </span>
-          <div>
-            <h3 className="font-heading text-base font-bold text-foreground">
-              Tema Tampilan
-            </h3>
-            <p className="text-xs text-muted-foreground">
-              Pilih Mode Terang atau Mode Gelap sesuai kondisi pencahayaan di lokasi acara.
-            </p>
-          </div>
-        </div>
-        <ThemeSegmentedToggle />
-      </div>
-
-      {/* Manajemen Penyimpanan Lokal & Kesiapan Cloud */}
-      <div className="space-y-4 rounded-2xl border border-border bg-card p-5">
-        <div className="space-y-1">
-          <h3 className="flex items-center gap-2 font-heading text-base font-bold text-foreground">
-            <Cloud className="h-5 w-5 text-[#0475B1] dark:text-[#2EBEF0]" />
-            Penyimpanan Data & Integrasi Cloud
-          </h3>
-          <p className="text-xs text-muted-foreground leading-relaxed">
-            Saat ini aplikasi berjalan penuh di penyimpanan lokal browser. Begitu
-            kredensial Firebase & Cloudflare R2 diisi di{" "}
-            <code className="rounded bg-muted px-1 py-0.5 text-[11px] text-foreground">
-              .env.local
-            </code>
-            , adapter siap dialihkan ke cloud.
-          </p>
-        </div>
-
-        <div className="grid gap-3 sm:grid-cols-3">
-          <div className="rounded-xl border border-border bg-muted/40 p-4">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-muted-foreground">
-                Mode Aktif
-              </span>
-              <HardDrive className="h-4 w-4 text-emerald-500" />
-            </div>
-            <p className="mt-1.5 font-heading text-sm font-bold text-foreground">
-              Lokal (Browser)
-            </p>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">
-              {stats.eventsCount} acara • {stats.mediaCount} file (~{totalMb} MB)
-            </p>
-          </div>
-
-          <div className="rounded-xl border border-border bg-muted/40 p-4">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-muted-foreground">
-                Database & Auth
-              </span>
-              <Database className="h-4 w-4 text-[#0475B1] dark:text-[#2EBEF0]" />
-            </div>
-            <p className="mt-1.5 font-heading text-sm font-bold text-foreground">
-              Firebase
-            </p>
-            <Badge variant="outline" className="mt-1.5 text-[10px]">
-              {firebaseReady ? "Env Terkonfigurasi" : "Menunggu Setup .env"}
-            </Badge>
-          </div>
-
-          <div className="rounded-xl border border-border bg-muted/40 p-4">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-muted-foreground">
-                Object Storage
-              </span>
-              <ShieldCheck className="h-4 w-4 text-[#0475B1] dark:text-[#2EBEF0]" />
-            </div>
-            <p className="mt-1.5 font-heading text-sm font-bold text-foreground">
-              Cloudflare R2
-            </p>
-            <Badge variant="outline" className="mt-1.5 text-[10px]">
-              Presigned URL Ready
-            </Badge>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-muted/30 p-3.5 text-xs text-muted-foreground">
-          <span>
-            Perlu membersihkan cache testing lokal atau kembali ke skenario demo awal?
-          </span>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={handleResetDemo}
-            className="h-8 rounded-full"
-          >
-            <RotateCcw className="mr-1.5 h-3.5 w-3.5" />
-            Reset Data Demo Lokal
-          </Button>
-        </div>
-      </div>
+      <UpgradePlanDialog
+        open={upgradeOpen}
+        onOpenChange={setUpgradeOpen}
+        showProfileLink={false}
+      />
     </div>
   );
 }

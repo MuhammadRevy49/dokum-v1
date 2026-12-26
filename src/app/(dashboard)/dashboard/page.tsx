@@ -8,23 +8,15 @@ import {
   Crown,
   Film,
   Image as ImageIcon,
-  Sparkles,
 } from "lucide-react";
 import { DokumLoading } from "@/components/common/DokumLoading";
 import { FeedbackBanner } from "@/components/common/FeedbackBanner";
+import { UpgradePlanDialog } from "@/components/common/UpgradePlanDialog";
 import { AddEventButton } from "@/components/events/AddEventButton";
 import { CreateEventModal } from "@/components/events/CreateEventModal";
 import { EventCard } from "@/components/events/EventCard";
 import { ThemeSegmentedToggle } from "@/components/theme/ThemeSwitch";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import { localRepository } from "@/lib/data/local-repository";
 import { useDokumQuery, useDokumReady } from "@/lib/data/use-dokum-sync";
 import type { DokumEvent, EventCategory, MediaFile, UserProfile } from "@/lib/types";
@@ -252,51 +244,7 @@ export default function BerandaPage() {
       </section>
 
       <CreateEventModal open={createOpen} onOpenChange={setCreateOpen} />
-
-      {/* Upgrade Plan Dialog */}
-      <Dialog open={upgradeOpen} onOpenChange={setUpgradeOpen}>
-        <DialogContent className="max-w-md rounded-2xl">
-          <DialogHeader>
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#0475B1]/15 to-[#2EBEF0]/20 text-[#0475B1] dark:text-[#2EBEF0]">
-              <Crown className="h-5 w-5" />
-            </div>
-            <DialogTitle className="font-heading text-lg font-bold pt-1">
-              Paket DOKUM Basic & Pro Cloud
-            </DialogTitle>
-            <DialogDescription>
-              Saat ini workspace Anda berjalan di paket <strong>Basic (Mode Lokal)</strong>.
-              Siap dihubungkan ke Firebase & Cloudflare R2 untuk kolaborasi tim skala besar.
-            </DialogDescription>
-          </DialogHeader>
-
-          <div className="space-y-2.5 rounded-xl border border-border bg-muted/40 p-3.5 text-xs">
-            <p className="flex items-center gap-2 font-semibold text-foreground">
-              <Sparkles className="h-3.5 w-3.5 text-[#0475B1] dark:text-[#2EBEF0]" />
-              Keuntungan Upgrade ke Pro Cloud:
-            </p>
-            <ul className="space-y-1.5 text-muted-foreground pl-5 list-disc">
-              <li>Penyimpanan Cloud Cloudflare R2 berkecepatan tinggi</li>
-              <li>Sinkronisasi multi-fotografer realtime antar perangkat</li>
-              <li>Kapasitas arsip foto RAW & video 4K tanpa batas lokal</li>
-            </ul>
-          </div>
-
-          <DialogFooter>
-            <Button
-              variant="outline"
-              onClick={() => setUpgradeOpen(false)}
-              className="rounded-full"
-            >
-              Tutup
-            </Button>
-            <Link href="/profile" onClick={() => setUpgradeOpen(false)}>
-              <Button className="w-full rounded-full sm:w-auto">
-                Cek Status Cloud di Profil
-              </Button>
-            </Link>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      <UpgradePlanDialog open={upgradeOpen} onOpenChange={setUpgradeOpen} />
     </div>
   );
 }
