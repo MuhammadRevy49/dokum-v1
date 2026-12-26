@@ -94,7 +94,7 @@ export function MediaGrid({
 
   if (media.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-border bg-card py-14 text-center text-sm text-muted-foreground">
+      <div className="py-14 text-center text-sm text-muted-foreground">
         Belum ada media di kategori ini. Upload foto lewat dropzone atau gunakan tombol
         kamera HP.
       </div>

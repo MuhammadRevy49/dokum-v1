@@ -219,7 +219,7 @@ export default function BerandaPage() {
         {!ready ? (
           <DokumLoading label="Memuat daftar acara..." />
         ) : snapshot.recentEvents.length === 0 ? (
-          <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border bg-card py-14 text-center px-4">
+          <div className="flex flex-col items-center justify-center gap-3 py-14 text-center px-4">
             <p className="text-sm text-muted-foreground">
               Belum ada acara. Klik tombol Tambah Acara untuk memulai dokumentasi.
             </p>

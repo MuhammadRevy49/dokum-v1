@@ -46,14 +46,6 @@ export function Navbar({ onOpenCreateEvent }: NavbarProps) {
         )}
 
         <ThemeIconButton className={pathname === "/dashboard" ? "md:hidden" : ""} />
-
-        <Link
-          href="/profile"
-          className="inline-flex h-10 items-center justify-center rounded-full border border-border bg-card px-5 text-xs font-bold tracking-wider text-[#0475B1] shadow-2xs transition-colors hover:border-[#0475B1]/40 hover:bg-accent/50 dark:text-[#2EBEF0]"
-          title="Status Akun: Basic"
-        >
-          BASIC
-        </Link>
       </div>
     </header>
   );

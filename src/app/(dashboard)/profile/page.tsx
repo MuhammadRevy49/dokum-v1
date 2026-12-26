@@ -216,8 +216,8 @@ export default function ProfilePage() {
 
           {/* Workspace Summary Strip */}
           <div className="mt-6 grid grid-cols-1 gap-3 border-t border-border/80 pt-5 sm:grid-cols-3 sm:gap-4">
-            <div className="flex items-center gap-3 rounded-xl border border-border/70 bg-muted/30 px-4 py-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0475B1]/12 to-[#2EBEF0]/20 text-[#0475B1] dark:text-[#2EBEF0]">
+            <div className="flex h-full items-center gap-3 rounded-xl border border-border/70 bg-muted/30 px-4 py-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#0475B1]/12 to-[#2EBEF0]/20 text-[#0475B1] dark:text-[#2EBEF0]">
                 <Calendar className="h-4 w-4" />
               </span>
               <div className="min-w-0">
@@ -230,8 +230,8 @@ export default function ProfilePage() {
               </div>
             </div>
 
-            <div className="flex items-center gap-3 rounded-xl border border-border/70 bg-muted/30 px-4 py-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0475B1]/12 to-[#2EBEF0]/20 text-[#0475B1] dark:text-[#2EBEF0]">
+            <div className="flex h-full items-center gap-3 rounded-xl border border-border/70 bg-muted/30 px-4 py-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#0475B1]/12 to-[#2EBEF0]/20 text-[#0475B1] dark:text-[#2EBEF0]">
                 <ImageIcon className="h-4 w-4" />
               </span>
               <div className="min-w-0">
@@ -249,7 +249,7 @@ export default function ProfilePage() {
               </div>
             </div>
 
-            <div className="flex flex-col justify-center gap-1.5 rounded-xl border border-border/70 bg-muted/30 px-4 py-3">
+            <div className="flex h-full flex-col justify-center gap-1.5 rounded-xl border border-border/70 bg-muted/30 px-4 py-3">
               <div className="flex items-center justify-between text-[11px]">
                 <span className="font-medium text-muted-foreground">
                   Kapasitas Lokal
@@ -272,11 +272,11 @@ export default function ProfilePage() {
       {/* Main 2-Column SaaS Settings Grid */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Left Column: Plan & Cloud Infrastructure */}
-        <div className="space-y-6 lg:col-span-7">
+        <div className="flex flex-col gap-6 lg:col-span-7">
           {/* Subscription / Plan Card */}
           <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 space-y-5">
             <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0475B1]/15 to-[#2EBEF0]/20 text-[#0475B1] dark:text-[#2EBEF0]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#0475B1]/15 to-[#2EBEF0]/20 text-[#0475B1] dark:text-[#2EBEF0]">
                 <Crown className="h-5 w-5" />
               </span>
               <div>
@@ -290,7 +290,7 @@ export default function ProfilePage() {
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2">
-              <div className="rounded-xl border border-border bg-muted/30 p-4 space-y-2.5">
+              <div className="flex h-full flex-col justify-between rounded-xl border border-border bg-muted/30 p-4 space-y-2.5">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-foreground">Basic (Saat Ini)</span>
                   <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
@@ -313,7 +313,7 @@ export default function ProfilePage() {
                 </ul>
               </div>
 
-              <div className="relative overflow-hidden rounded-xl border border-[#0475B1]/30 bg-gradient-to-br from-[#0475B1]/5 to-[#2EBEF0]/10 p-4 space-y-2.5 dark:border-[#2EBEF0]/30 dark:from-[#0475B1]/15 dark:to-[#2EBEF0]/10">
+              <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-xl border border-[#0475B1]/30 bg-gradient-to-br from-[#0475B1]/5 to-[#2EBEF0]/10 p-4 space-y-2.5 dark:border-[#2EBEF0]/30 dark:from-[#0475B1]/15 dark:to-[#2EBEF0]/10">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-dokum-gradient">
                     Pro Cloud
@@ -341,9 +341,9 @@ export default function ProfilePage() {
           </section>
 
           {/* Cloud Infrastructure & Storage Card */}
-          <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 space-y-4">
+          <section className="flex flex-1 flex-col justify-between gap-4 rounded-2xl border border-border bg-card p-5 sm:p-6">
             <div className="flex items-start gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0475B1]/15 to-[#2EBEF0]/20 text-[#0475B1] dark:text-[#2EBEF0]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#0475B1]/15 to-[#2EBEF0]/20 text-[#0475B1] dark:text-[#2EBEF0]">
                 <Cloud className="h-5 w-5" />
               </span>
               <div>
@@ -362,67 +362,73 @@ export default function ProfilePage() {
             </div>
 
             <div className="grid gap-3 sm:grid-cols-3">
-              <div className="rounded-xl border border-border bg-muted/35 p-4">
+              <div className="flex h-full flex-col justify-between rounded-xl border border-border bg-muted/35 p-4">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-medium text-muted-foreground">
                     Mode Aktif
                   </span>
                   <HardDrive className="h-4 w-4 text-emerald-500" />
                 </div>
-                <p className="mt-2 font-heading text-sm font-bold text-foreground">
-                  Lokal (Browser)
-                </p>
-                <p className="mt-1 text-[11px] text-muted-foreground">
-                  {stats.eventsCount} acara • {stats.mediaCount} file
-                </p>
+                <div>
+                  <p className="mt-2 font-heading text-sm font-bold text-foreground">
+                    Lokal (Browser)
+                  </p>
+                  <p className="mt-1 text-[11px] text-muted-foreground">
+                    {stats.eventsCount} acara • {stats.mediaCount} file
+                  </p>
+                </div>
               </div>
 
-              <div className="rounded-xl border border-border bg-muted/35 p-4">
+              <div className="flex h-full flex-col justify-between rounded-xl border border-border bg-muted/35 p-4">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-medium text-muted-foreground">
                     Database & Auth
                   </span>
                   <Database className="h-4 w-4 text-[#0475B1] dark:text-[#2EBEF0]" />
                 </div>
-                <p className="mt-2 font-heading text-sm font-bold text-foreground">
-                  Firebase
-                </p>
-                <Badge
-                  variant="outline"
-                  className={cn(
-                    "mt-1.5 rounded-full text-[10px]",
-                    firebaseReady && "border-emerald-500/40 text-emerald-600 dark:text-emerald-400"
-                  )}
-                >
-                  {firebaseReady ? "Env Terkonfigurasi" : "Menunggu Setup .env"}
-                </Badge>
+                <div>
+                  <p className="mt-2 font-heading text-sm font-bold text-foreground">
+                    Firebase
+                  </p>
+                  <Badge
+                    variant="outline"
+                    className={cn(
+                      "mt-1.5 rounded-full text-[10px] whitespace-nowrap",
+                      firebaseReady && "border-emerald-500/40 text-emerald-600 dark:text-emerald-400"
+                    )}
+                  >
+                    {firebaseReady ? "Env Terkonfigurasi" : "Menunggu Setup .env"}
+                  </Badge>
+                </div>
               </div>
 
-              <div className="rounded-xl border border-border bg-muted/35 p-4">
+              <div className="flex h-full flex-col justify-between rounded-xl border border-border bg-muted/35 p-4">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-medium text-muted-foreground">
                     Object Storage
                   </span>
                   <ShieldCheck className="h-4 w-4 text-[#0475B1] dark:text-[#2EBEF0]" />
                 </div>
-                <p className="mt-2 font-heading text-sm font-bold text-foreground">
-                  Cloudflare R2
-                </p>
-                <Badge variant="outline" className="mt-1.5 rounded-full text-[10px]">
-                  Presigned URL Ready
-                </Badge>
+                <div>
+                  <p className="mt-2 font-heading text-sm font-bold text-foreground">
+                    Cloudflare R2
+                  </p>
+                  <Badge variant="outline" className="mt-1.5 rounded-full text-[10px] whitespace-nowrap">
+                    Presigned URL Ready
+                  </Badge>
+                </div>
               </div>
             </div>
           </section>
         </div>
 
         {/* Right Column: Google Auth, Theme, Data Maintenance */}
-        <div className="space-y-6 lg:col-span-5">
+        <div className="flex flex-col gap-6 lg:col-span-5">
           {/* Google Single Sign-On Status Card */}
           <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 space-y-4">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border bg-background shadow-2xs">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border bg-background shadow-2xs">
                   <GoogleIcon className="h-5 w-5" />
                 </span>
                 <div>
@@ -473,7 +479,7 @@ export default function ProfilePage() {
           {/* Appearance Card */}
           <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 space-y-4">
             <div className="flex items-start gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0475B1]/15 to-[#2EBEF0]/20 text-[#0475B1] dark:text-[#2EBEF0]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#0475B1]/15 to-[#2EBEF0]/20 text-[#0475B1] dark:text-[#2EBEF0]">
                 <Palette className="h-5 w-5" />
               </span>
               <div>
@@ -495,9 +501,9 @@ export default function ProfilePage() {
           </section>
 
           {/* Local Demo Maintenance Card */}
-          <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 space-y-3.5">
+          <section className="flex flex-1 flex-col justify-between gap-3.5 rounded-2xl border border-border bg-card p-5 sm:p-6">
             <div className="flex items-start gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-muted text-muted-foreground">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground">
                 <RotateCcw className="h-4 w-4" />
               </span>
               <div>

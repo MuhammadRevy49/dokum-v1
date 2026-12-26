@@ -161,7 +161,7 @@ export default function HistoryPage() {
       {!ready ? (
         <DokumLoading label="Memuat riwayat aktifitas..." />
       ) : filtered.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-border bg-card py-14 text-center text-sm text-muted-foreground">
+        <div className="py-14 text-center text-sm text-muted-foreground">
           Belum ada catatan aktifitas pada filter ini.
         </div>
       ) : (
@@ -178,7 +178,7 @@ export default function HistoryPage() {
                 <div className="flex items-start gap-3.5 min-w-0">
                   <span
                     className={cn(
-                      "mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl",
+                      "mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full",
                       meta.iconBgClass
                     )}
                   >

@@ -364,7 +364,7 @@ export default function EventsPage() {
       {!ready ? (
         <DokumLoading label="Memuat daftar acara..." />
       ) : filtered.length === 0 ? (
-        <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border bg-card py-16 text-center px-4">
+        <div className="flex flex-col items-center justify-center gap-3 py-16 text-center px-4">
           <p className="text-sm text-muted-foreground">
             Tidak ada acara yang cocok dengan pencarian atau filter saat ini.
           </p>

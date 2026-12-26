@@ -18,9 +18,7 @@ export function DokumLoading({
       aria-live="polite"
       className={cn(
         "flex items-center justify-center",
-        fullScreen
-          ? "min-h-screen bg-background"
-          : "rounded-2xl border border-border bg-card py-14",
+        fullScreen ? "min-h-screen bg-background" : "py-16",
         className
       )}
     >
