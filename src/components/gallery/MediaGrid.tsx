@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Check, Clock, Laptop, Maximize2, Smartphone, User } from "lucide-react";
+import { EmptyState } from "@/components/common/EmptyState";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -94,10 +95,10 @@ export function MediaGrid({
 
   if (media.length === 0) {
     return (
-      <div className="py-14 text-center text-sm text-muted-foreground">
-        Belum ada media di kategori ini. Upload foto lewat dropzone atau gunakan tombol
-        kamera HP.
-      </div>
+      <EmptyState
+        title="Belum ada media"
+        description="Belum ada media di kategori ini. Upload foto lewat dropzone atau gunakan tombol kamera HP."
+      />
     );
   }
 

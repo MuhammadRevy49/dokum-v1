@@ -9,6 +9,7 @@ import {
   X,
 } from "lucide-react";
 import { DokumLoading } from "@/components/common/DokumLoading";
+import { EmptyState } from "@/components/common/EmptyState";
 import { FeedbackBanner } from "@/components/common/FeedbackBanner";
 import { AddEventButton } from "@/components/events/AddEventButton";
 import { CreateEventModal } from "@/components/events/CreateEventModal";
@@ -364,21 +365,28 @@ export function EventsClient() {
       {!ready ? (
         <DokumLoading label="Memuat daftar acara..." />
       ) : filtered.length === 0 ? (
-        <div className="flex flex-col items-center justify-center gap-3 py-16 text-center px-4">
-          <p className="text-sm text-muted-foreground">
-            Tidak ada acara yang cocok dengan pencarian atau filter saat ini.
-          </p>
-          <div className="flex flex-wrap gap-2">
-            <Button
-              variant="outline"
-              onClick={handleReset}
-              className="h-10 rounded-full px-5 text-sm font-semibold"
-            >
-              Reset Filter
-            </Button>
-            <AddEventButton onClick={() => setCreateOpen(true)} />
-          </div>
-        </div>
+        <EmptyState
+          title={summaries.length === 0 ? "Belum ada acara" : "Acara tidak ditemukan"}
+          description={
+            summaries.length === 0
+              ? "Belum ada acara yang dibuat. Klik tombol Tambah Acara untuk memulai dokumentasi."
+              : "Tidak ada acara yang cocok dengan pencarian atau filter saat ini."
+          }
+          action={
+            <div className="flex flex-wrap justify-center gap-2">
+              {(hasActiveFilter || effectiveQuery) && (
+                <Button
+                  variant="outline"
+                  onClick={handleReset}
+                  className="h-10 rounded-full px-5 text-sm font-semibold"
+                >
+                  Reset Filter
+                </Button>
+              )}
+              <AddEventButton onClick={() => setCreateOpen(true)} />
+            </div>
+          }
+        />
       ) : viewMode === "grid" ? (
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           {filtered.map(({ event, categories, media }) => (

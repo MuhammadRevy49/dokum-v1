@@ -18,6 +18,7 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 import { DokumLoading } from "@/components/common/DokumLoading";
+import { EmptyState } from "@/components/common/EmptyState";
 import { FeedbackBanner } from "@/components/common/FeedbackBanner";
 import { EventCoverImage } from "@/components/events/EventCoverImage";
 import { BulkActionBar } from "@/components/gallery/BulkActionBar";
@@ -129,13 +130,19 @@ export function EventDetailClient({ eventId }: EventDetailClientProps) {
 
   if (!event) {
     return (
-      <div className="mx-auto max-w-md rounded-2xl border border-border bg-card p-8 text-center space-y-4">
-        <p className="text-sm text-muted-foreground">
-          Acara tidak ditemukan di penyimpanan lokal.
-        </p>
-        <Link href="/events">
-          <Button className="rounded-full">Kembali ke Daftar Acara</Button>
-        </Link>
+      <div className="mx-auto max-w-md rounded-2xl border border-border bg-card">
+        <EmptyState
+          variant="not-found"
+          imageSize="sm"
+          title="Acara Tidak Ditemukan"
+          description="Acara tidak ditemukan di penyimpanan lokal."
+          action={
+            <Link href="/events">
+              <Button className="rounded-full">Kembali ke Daftar Acara</Button>
+            </Link>
+          }
+          className="py-8"
+        />
       </div>
     );
   }

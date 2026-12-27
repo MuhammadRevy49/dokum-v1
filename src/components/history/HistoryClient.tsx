@@ -12,6 +12,7 @@ import {
   UploadCloud,
 } from "lucide-react";
 import { DokumLoading } from "@/components/common/DokumLoading";
+import { EmptyState } from "@/components/common/EmptyState";
 import { Badge } from "@/components/ui/badge";
 import { localRepository } from "@/lib/data/local-repository";
 import { useDokumQuery, useDokumReady } from "@/lib/data/use-dokum-sync";
@@ -161,9 +162,14 @@ export function HistoryClient() {
       {!ready ? (
         <DokumLoading label="Memuat riwayat aktifitas..." />
       ) : filtered.length === 0 ? (
-        <div className="py-14 text-center text-sm text-muted-foreground">
-          Belum ada catatan aktifitas pada filter ini.
-        </div>
+        <EmptyState
+          title="Belum ada aktifitas"
+          description={
+            logs.length === 0
+              ? "Belum ada catatan aktifitas pada workspace ini."
+              : "Belum ada catatan aktifitas pada filter ini."
+          }
+        />
       ) : (
         <div className="space-y-3">
           {filtered.map((log) => {

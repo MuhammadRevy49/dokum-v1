@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Radio, UserCheck } from "lucide-react";
 import { DokumLogo } from "@/components/brand/DokumLogo";
 import { DokumLoading } from "@/components/common/DokumLoading";
+import { EmptyState } from "@/components/common/EmptyState";
 import { FeedbackBanner } from "@/components/common/FeedbackBanner";
 import { ExifBulkUploader } from "@/components/media/ExifBulkUploader";
 import { MobileCameraWatcher } from "@/components/media/MobileCameraWatcher";
@@ -95,17 +96,19 @@ export function JoinPortalClient({ inviteCode }: JoinPortalClientProps) {
   if (!event) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-background px-4 text-center">
-        <div className="w-full max-w-md space-y-4 rounded-2xl border border-border bg-card p-6">
-          <h1 className="font-heading text-lg font-bold text-foreground">
-            Kode Acara Tidak Ditemukan
-          </h1>
-          <p className="text-sm text-muted-foreground">
-            Kode undangan <code className="font-bold">{inviteCode}</code>{" "}
-            tidak cocok dengan acara mana pun di perangkat ini.
-          </p>
-          <Link href="/dashboard">
-            <Button className="w-full rounded-full">Buka Dashboard DOKUM</Button>
-          </Link>
+        <div className="w-full max-w-md rounded-2xl border border-border bg-card">
+          <EmptyState
+            variant="not-found"
+            imageSize="sm"
+            title="Kode Acara Tidak Ditemukan"
+            description={`Kode undangan "${inviteCode}" tidak cocok dengan acara mana pun di perangkat ini.`}
+            action={
+              <Link href="/dashboard" className="block w-full">
+                <Button className="w-full rounded-full">Buka Dashboard DOKUM</Button>
+              </Link>
+            }
+            className="p-6"
+          />
         </div>
       </div>
     );

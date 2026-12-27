@@ -13,6 +13,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { DokumLoading } from "@/components/common/DokumLoading";
+import { EmptyState } from "@/components/common/EmptyState";
 import { FeedbackBanner } from "@/components/common/FeedbackBanner";
 import { CategoryToggleCard } from "@/components/events/CategoryToggleCard";
 import { MobileCameraWatcher } from "@/components/media/MobileCameraWatcher";
@@ -117,11 +118,19 @@ export function EventRundownClient({ eventId }: EventRundownClientProps) {
 
   if (!event) {
     return (
-      <div className="mx-auto max-w-md rounded-2xl border border-border bg-card p-8 text-center space-y-4">
-        <p className="text-sm text-muted-foreground">Acara tidak ditemukan.</p>
-        <Link href="/events">
-          <Button className="rounded-full">Kembali ke Daftar Acara</Button>
-        </Link>
+      <div className="mx-auto max-w-md rounded-2xl border border-border bg-card">
+        <EmptyState
+          variant="not-found"
+          imageSize="sm"
+          title="Acara Tidak Ditemukan"
+          description="Acara yang Anda cari tidak tersedia di penyimpanan lokal."
+          action={
+            <Link href="/events">
+              <Button className="rounded-full">Kembali ke Daftar Acara</Button>
+            </Link>
+          }
+          className="py-8"
+        />
       </div>
     );
   }
@@ -349,18 +358,25 @@ export function EventRundownClient({ eventId }: EventRundownClientProps) {
             </Button>
           </form>
 
-          <div className="space-y-3">
-            {categories.map((cat, idx) => (
-              <CategoryToggleCard
-                key={cat.id}
-                category={cat}
-                index={idx}
-                mediaCount={countByCategory.get(cat.id) ?? 0}
-                onToggle={handleToggleLive}
-                onDelete={handleDeleteCategory}
-              />
-            ))}
-          </div>
+          {categories.length === 0 ? (
+            <EmptyState
+              title="Belum ada kategori rundown"
+              description="Tambahkan kategori di atas untuk mulai menggunakan kontrol Live On/Off."
+            />
+          ) : (
+            <div className="space-y-3">
+              {categories.map((cat, idx) => (
+                <CategoryToggleCard
+                  key={cat.id}
+                  category={cat}
+                  index={idx}
+                  mediaCount={countByCategory.get(cat.id) ?? 0}
+                  onToggle={handleToggleLive}
+                  onDelete={handleDeleteCategory}
+                />
+              ))}
+            </div>
+          )}
         </>
       ) : (
         <>
@@ -375,52 +391,69 @@ export function EventRundownClient({ eventId }: EventRundownClientProps) {
             </p>
           </div>
 
-          <div className="space-y-3">
-            {categories.map((cat, idx) => (
-              <div
-                key={cat.id}
-                className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5"
-              >
-                <div className="space-y-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="tabular-nums text-xs text-muted-foreground">
-                      #{idx + 1}
-                    </span>
-                    <h3 className="font-heading text-base font-bold text-foreground">
-                      {cat.name}
-                    </h3>
-                    <Badge variant="secondary">
-                      {countByCategory.get(cat.id) ?? 0} file
-                    </Badge>
+          {categories.length === 0 ? (
+            <EmptyState
+              title="Belum ada kategori terjadwal"
+              description="Tambahkan kategori beserta jam mulai & selesai agar foto EXIF otomatis tersortir."
+              action={
+                <Button
+                  size="sm"
+                  onClick={openCreateScheduled}
+                  className="h-9 rounded-full px-4 font-semibold"
+                >
+                  <Plus className="mr-1.5 h-4 w-4" />
+                  Tambah Kategori
+                </Button>
+              }
+            />
+          ) : (
+            <div className="space-y-3">
+              {categories.map((cat, idx) => (
+                <div
+                  key={cat.id}
+                  className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5"
+                >
+                  <div className="space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="tabular-nums text-xs text-muted-foreground">
+                        #{idx + 1}
+                      </span>
+                      <h3 className="font-heading text-base font-bold text-foreground">
+                        {cat.name}
+                      </h3>
+                      <Badge variant="secondary">
+                        {countByCategory.get(cat.id) ?? 0} file
+                      </Badge>
+                    </div>
+                    <p className="tabular-nums text-xs text-muted-foreground">
+                      {cat.startTime ? formatShortTime(cat.startTime) : "--:--"} —{" "}
+                      {cat.endTime ? formatShortTime(cat.endTime) : "--:--"} WIB
+                    </p>
                   </div>
-                  <p className="tabular-nums text-xs text-muted-foreground">
-                    {cat.startTime ? formatShortTime(cat.startTime) : "--:--"} —{" "}
-                    {cat.endTime ? formatShortTime(cat.endTime) : "--:--"} WIB
-                  </p>
-                </div>
 
-                <div className="flex items-center gap-2">
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => openEditScheduled(cat)}
-                    className="h-9 rounded-full px-4"
-                  >
-                    <Edit3 className="mr-1.5 h-3.5 w-3.5" />
-                    Edit Jam (Retroactive)
-                  </Button>
-                  <Button
-                    size="icon-sm"
-                    variant="ghost"
-                    onClick={() => handleDeleteCategory(cat)}
-                    className="text-muted-foreground hover:text-destructive"
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </Button>
+                  <div className="flex items-center gap-2">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => openEditScheduled(cat)}
+                      className="h-9 rounded-full px-4"
+                    >
+                      <Edit3 className="mr-1.5 h-3.5 w-3.5" />
+                      Edit Jam (Retroactive)
+                    </Button>
+                    <Button
+                      size="icon-sm"
+                      variant="ghost"
+                      onClick={() => handleDeleteCategory(cat)}
+                      className="text-muted-foreground hover:text-destructive"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </>
       )}
 

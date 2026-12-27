@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -10,6 +11,7 @@ import {
 } from "lucide-react";
 import { GoogleDriveIcon, GoogleIcon } from "@/components/brand/GoogleIcons";
 import { DokumLoading } from "@/components/common/DokumLoading";
+import { EmptyState } from "@/components/common/EmptyState";
 import { FeedbackBanner } from "@/components/common/FeedbackBanner";
 import { AddEventButton } from "@/components/events/AddEventButton";
 import { CreateEventModal } from "@/components/events/CreateEventModal";
@@ -111,8 +113,15 @@ export function DashboardClient() {
       {/* Welcome Hero Row */}
       <section className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
-          <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-[28px]">
-            Selamat Datang, {greetingName} <span aria-hidden="true">👋</span>
+          <h1 className="flex flex-wrap items-center gap-2 font-heading text-2xl font-bold tracking-tight text-foreground sm:text-[28px]">
+            <span>Selamat Datang, {greetingName}</span>
+            <Image
+              src="/images/momo/momo-halo.svg"
+              alt="Momo menyapa"
+              width={36}
+              height={36}
+              className="h-8 w-8 shrink-0 object-contain sm:h-9 sm:w-9"
+            />
           </h1>
           <p className="text-sm text-muted-foreground">
             Kelola Dokumentasi Anda Dengan Mudah
@@ -226,12 +235,11 @@ export function DashboardClient() {
         {!ready ? (
           <DokumLoading label="Memuat daftar acara..." />
         ) : snapshot.recentEvents.length === 0 ? (
-          <div className="flex flex-col items-center justify-center gap-3 py-14 text-center px-4">
-            <p className="text-sm text-muted-foreground">
-              Belum ada acara. Klik tombol Tambah Acara untuk memulai dokumentasi.
-            </p>
-            <AddEventButton onClick={() => setCreateOpen(true)} />
-          </div>
+          <EmptyState
+            title="Belum ada acara"
+            description="Klik tombol Tambah Acara untuk memulai dokumentasi acara pertama Anda."
+            action={<AddEventButton onClick={() => setCreateOpen(true)} />}
+          />
         ) : (
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
             {snapshot.recentEvents.map(({ event, categories, media }) => (
