@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   AlertCircle,
@@ -79,6 +79,13 @@ export function EventRundownClient({ eventId }: EventRundownClientProps) {
   const [formStartLocal, setFormStartLocal] = useState("");
   const [formEndLocal, setFormEndLocal] = useState("");
   const [recalcOnSave, setRecalcOnSave] = useState(true);
+
+  useEffect(() => {
+    if (!ready) return;
+    document.title = event
+      ? `Dokum - Kontrol Rundown (${event.title})`
+      : "Dokum - Acara Tidak Ditemukan";
+  }, [event, ready]);
 
   const countByCategory = useMemo(() => {
     const map = new Map<string, number>();

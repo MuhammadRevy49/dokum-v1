@@ -1,5 +1,10 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { EventRundownClient } from "@/components/events/EventRundownClient";
+
+export const metadata: Metadata = {
+  title: "Kontrol Rundown",
+};
 
 async function EventRundownLoader({
   params,

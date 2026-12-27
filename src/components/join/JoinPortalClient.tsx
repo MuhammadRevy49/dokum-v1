@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Radio, UserCheck } from "lucide-react";
 import { DokumLogo } from "@/components/brand/DokumLogo";
@@ -59,6 +59,13 @@ export function JoinPortalClient({ inviteCode }: JoinPortalClientProps) {
   );
   const [nameInput, setNameInput] = useState("");
   const [feedback, setFeedback] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!ready) return;
+    document.title = event
+      ? `Dokum - Portal Fotografer (${event.title})`
+      : "Dokum - Kode Acara Tidak Ditemukan";
+  }, [event, ready]);
 
   const activeCategory = useMemo(
     () => categories.find((c) => c.isActive) ?? null,

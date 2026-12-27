@@ -1,5 +1,10 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { JoinPortalClient } from "@/components/join/JoinPortalClient";
+
+export const metadata: Metadata = {
+  title: "Portal Fotografer",
+};
 
 async function JoinPortalLoader({
   params,

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -69,6 +69,13 @@ export function EventDetailClient({ eventId }: EventDetailClientProps) {
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [copiedInvite, setCopiedInvite] = useState(false);
+
+  useEffect(() => {
+    if (!ready) return;
+    document.title = event
+      ? `Dokum - ${event.title}`
+      : "Dokum - Acara Tidak Ditemukan";
+  }, [event, ready]);
 
   const activeCategory = useMemo(
     () => categories.find((c) => c.isActive) ?? null,

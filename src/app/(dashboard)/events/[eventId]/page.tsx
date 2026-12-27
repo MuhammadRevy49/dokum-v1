@@ -1,5 +1,10 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { EventDetailClient } from "@/components/events/EventDetailClient";
+
+export const metadata: Metadata = {
+  title: "Galeri & Upload",
+};
 
 async function EventDetailLoader({
   params,
