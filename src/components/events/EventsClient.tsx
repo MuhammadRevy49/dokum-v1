@@ -250,15 +250,6 @@ export function EventsClient() {
           >
             Cari
           </Button>
-
-          <Button
-            type="button"
-            variant="outline"
-            onClick={handleReset}
-            className="h-10 rounded-full border-border bg-card px-5 text-sm font-semibold text-[#0475B1] hover:bg-accent/50 dark:text-[#2EBEF0]"
-          >
-            Reset
-          </Button>
         </div>
 
         <div className="flex items-center justify-between gap-3 sm:justify-end">
