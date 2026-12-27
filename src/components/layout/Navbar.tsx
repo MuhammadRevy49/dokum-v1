@@ -34,9 +34,9 @@ export function Navbar({ onOpenCreateEvent, onOpenUpgradePro }: NavbarProps) {
     <header className="sticky top-0 z-20 flex h-16 md:rounded-br-3xl shrink-0 items-center justify-between border-b border-border bg-card/95 px-4 backdrop-blur sm:px-6 lg:px-8 md:static md:-ml-4 md:pl-10">
       <div className="flex items-center gap-3 min-w-0 md:pl-2">
         <Link href="/dashboard" className="md:hidden">
-          <DokumLogo collapsed />
+          <DokumLogo />
         </Link>
-        <h2 className="truncate font-heading text-base font-semibold text-foreground sm:text-[17px]">
+        <h2 className="hidden truncate font-heading text-base font-semibold text-foreground md:block md:text-[17px]">
           {pageTitle}
         </h2>
       </div>
