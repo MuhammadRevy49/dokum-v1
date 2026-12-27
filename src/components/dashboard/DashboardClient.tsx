@@ -193,13 +193,13 @@ export function DashboardClient() {
                 ? `Google Drive • ${snapshot.user.email}`
                 : "Google Drive • Masuk dengan Google"
             }
-            className="group flex flex-col items-center justify-center rounded-2xl border border-border bg-card px-4 py-5 text-center shadow-2xs transition-all hover:border-[#0475B1]/40 hover:shadow-sm dark:hover:border-[#2EBEF0]/40 md:flex-row md:items-center md:justify-center md:gap-4 md:px-4 xl:px-5 md:text-left"
+            className="group flex min-w-0 flex-col items-center justify-center overflow-hidden rounded-2xl border border-border bg-card px-4 py-5 text-center shadow-2xs transition-all hover:border-[#0475B1]/40 hover:shadow-sm dark:hover:border-[#2EBEF0]/40 md:flex-row md:items-center md:justify-center md:gap-4 md:px-4 xl:px-5 md:text-left"
           >
             <span className="hidden md:flex md:h-16 md:w-16 lg:h-14 lg:w-14 xl:h-20 xl:w-20 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0475B1]/12 to-[#2EBEF0]/20">
               <GoogleDriveIcon className="md:h-8 md:w-8 lg:h-7 lg:w-7 xl:h-10 xl:w-10" />
             </span>
 
-            <div className="flex min-w-0 flex-col items-center md:items-start">
+            <div className="flex w-full min-w-0 flex-col items-center md:w-auto md:flex-1 md:items-start">
               <p className="inline-flex items-center justify-center gap-1.5 text-xs font-medium leading-4 text-muted-foreground md:justify-start">
                 <GoogleDriveIcon className="h-3.5 w-3.5 shrink-0 md:hidden" />
                 <span>Google Drive</span>
@@ -207,9 +207,9 @@ export function DashboardClient() {
               <p className="mt-1.5 font-heading text-2xl font-bold leading-none tracking-tight text-dokum-gradient tabular-nums sm:text-[28px] xl:text-[32px]">
                 {ready ? `${totalStorageMb} MB` : "-"}
               </p>
-              <span className="mt-1.5 inline-flex max-w-full items-center gap-1.5 rounded-full border border-border/80 bg-muted/40 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground transition-colors group-hover:border-[#0475B1]/30 dark:group-hover:border-[#2EBEF0]/30">
+              <span className="mt-1.5 inline-flex max-w-full min-w-0 items-center gap-1.5 rounded-full border border-border/80 bg-muted/40 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground transition-colors group-hover:border-[#0475B1]/30 dark:group-hover:border-[#2EBEF0]/30">
                 <GoogleIcon className="h-3 w-3 shrink-0" />
-                <span className="truncate">
+                <span className="min-w-0 truncate">
                   {snapshot.user?.email ?? "Hubungkan Google"}
                 </span>
               </span>
