@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { DM_Sans } from "next/font/google";
 import { LoginTransitionProvider } from "@/components/auth/LoginTransitionProvider";
+import { OfflineMonitor } from "@/components/common/OfflineMonitor";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import "./globals.css";
 
@@ -28,6 +30,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col bg-background font-sans text-foreground transition-colors duration-200">
         <ThemeProvider>
+          <Suspense fallback={null}>
+            <OfflineMonitor />
+          </Suspense>
           <LoginTransitionProvider>{children}</LoginTransitionProvider>
         </ThemeProvider>
       </body>

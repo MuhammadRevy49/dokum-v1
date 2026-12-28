@@ -14,6 +14,10 @@ const ILLUSTRATIONS = {
     src: "/images/state/state-error.svg",
     alt: "Ilustrasi terjadi kesalahan",
   },
+  offline: {
+    src: "/images/state/state-tidak-ada-internet.svg",
+    alt: "Ilustrasi tidak ada koneksi internet",
+  },
 } as const;
 
 interface EmptyStateProps {
