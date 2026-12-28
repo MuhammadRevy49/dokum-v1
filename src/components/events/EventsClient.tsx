@@ -357,6 +357,7 @@ export function EventsClient() {
         <DokumLoading label="Memuat daftar acara..." />
       ) : filtered.length === 0 ? (
         <EmptyState
+          variant={summaries.length === 0 ? "empty" : "not-found"}
           title={summaries.length === 0 ? "Belum ada acara" : "Acara tidak ditemukan"}
           description={
             summaries.length === 0

@@ -3,12 +3,16 @@ import { cn } from "@/lib/utils";
 
 const ILLUSTRATIONS = {
   empty: {
-    src: "/images/momo/momo-kosong.svg",
-    alt: "Momo dengan bingkai kosong",
+    src: "/images/state/state-data-kosong.svg",
+    alt: "Ilustrasi data kosong",
   },
   "not-found": {
-    src: "/images/momo/momo-404.svg",
-    alt: "Momo bingung — halaman tidak ditemukan",
+    src: "/images/state/state-tidak-ditemukan.svg",
+    alt: "Ilustrasi data tidak ditemukan",
+  },
+  error: {
+    src: "/images/state/state-error.svg",
+    alt: "Ilustrasi terjadi kesalahan",
   },
 } as const;
 
@@ -28,7 +32,7 @@ const IMAGE_SIZE_CLASS = {
 } as const;
 
 /**
- * Displays a centered Momo SVG illustration alongside explanatory copy and optional actions.
+ * Displays a centered state SVG illustration alongside explanatory copy and optional actions.
  */
 export function EmptyState({
   title,
@@ -50,8 +54,8 @@ export function EmptyState({
       <Image
         src={asset.src}
         alt={asset.alt}
-        width={220}
-        height={220}
+        width={240}
+        height={200}
         className={cn("shrink-0 object-contain select-none", IMAGE_SIZE_CLASS[imageSize])}
       />
       <div className="max-w-md space-y-1">

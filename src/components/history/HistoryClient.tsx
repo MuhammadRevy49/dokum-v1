@@ -163,6 +163,7 @@ export function HistoryClient() {
         <DokumLoading label="Memuat riwayat aktifitas..." />
       ) : filtered.length === 0 ? (
         <EmptyState
+          variant={logs.length === 0 ? "empty" : "not-found"}
           title="Belum ada aktifitas"
           description={
             logs.length === 0

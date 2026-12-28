@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { DokumLoading } from "@/components/common/DokumLoading";
 import { EventDetailClient } from "@/components/events/EventDetailClient";
 
 export const metadata: Metadata = {
@@ -20,11 +21,7 @@ export default function EventDetailPage({
 }: PageProps<"/events/[eventId]">) {
   return (
     <Suspense
-      fallback={
-        <div className="py-16 text-center text-sm text-slate-500">
-          Memuat galeri event...
-        </div>
-      }
+      fallback={<DokumLoading label="Memuat galeri event..." />}
     >
       <EventDetailLoader params={params} />
     </Suspense>

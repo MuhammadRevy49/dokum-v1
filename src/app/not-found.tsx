@@ -5,7 +5,7 @@ import { ArrowLeft, Home } from "lucide-react";
 import { DokumLogo } from "@/components/brand/DokumLogo";
 
 export const metadata: Metadata = {
-  title: "404 - Halaman Tidak Ditemukan",
+  title: "Halaman Tidak Ditemukan",
   description: "Halaman yang Anda cari tidak tersedia di Dokum.",
 };
 
@@ -16,7 +16,7 @@ export default function NotFound() {
       <div className="pointer-events-none fixed -left-32 -top-32 h-96 w-96 rounded-full bg-[#0475B1]/10 blur-3xl dark:bg-[#0475B1]/20" />
       <div className="pointer-events-none fixed -bottom-32 -right-32 h-96 w-96 rounded-full bg-[#2EBEF0]/10 blur-3xl dark:bg-[#2EBEF0]/15" />
 
-      <div className="relative z-10 flex w-full max-w-lg flex-col items-center rounded-3xl border border-border bg-card p-8 text-center shadow-xl sm:p-10">
+      <div className="relative z-10 flex w-full max-w-lg flex-col items-center text-center">
         <Link
           href="/"
           aria-label="Dokum Beranda"
@@ -27,12 +27,12 @@ export default function NotFound() {
 
         <div className="animate-dokum-float-slow">
           <Image
-            src="/images/momo/momo-404.svg"
-            alt="Momo bingung — Halaman 404 tidak ditemukan"
-            width={220}
-            height={220}
+            src="/images/state/state-tidak-ditemukan.svg"
+            alt="Ilustrasi halaman tidak ditemukan"
+            width={240}
+            height={200}
             priority
-            className="h-44 w-44 object-contain select-none sm:h-52 sm:w-52"
+            className="h-44 w-52 object-contain select-none sm:h-52 sm:w-60"
           />
         </div>
 

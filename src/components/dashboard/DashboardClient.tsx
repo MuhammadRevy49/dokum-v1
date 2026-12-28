@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -113,15 +112,8 @@ export function DashboardClient() {
       {/* Welcome Hero Row */}
       <section className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
-          <h1 className="flex flex-wrap items-center gap-2 font-heading text-2xl font-bold tracking-tight text-foreground sm:text-[28px]">
-            <span>Selamat Datang, {greetingName}</span>
-            <Image
-              src="/images/momo/momo-halo.svg"
-              alt="Momo menyapa"
-              width={36}
-              height={36}
-              className="h-8 w-8 shrink-0 object-contain sm:h-9 sm:w-9"
-            />
+          <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-[28px]">
+            Selamat Datang, {greetingName} <span aria-hidden="true">👋</span>
           </h1>
           <p className="text-sm text-muted-foreground">
             Kelola Dokumentasi Anda Dengan Mudah
