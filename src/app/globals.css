@@ -71,31 +71,31 @@
 }
 
 .dark {
-  --background: #2d2d2f;
+  --background: #121316;
   --foreground: #f4f4f5;
-  --card: #222224;
+  --card: #1a1b1f;
   --card-foreground: #f4f4f5;
-  --popover: #242426;
+  --popover: #1f2127;
   --popover-foreground: #f4f4f5;
   --primary: #0475b1;
   --primary-foreground: #ffffff;
-  --secondary: #353538;
+  --secondary: #25272d;
   --secondary-foreground: #f4f4f5;
-  --muted: #353538;
+  --muted: #25272d;
   --muted-foreground: #a1a1aa;
   --accent: #0c354d;
   --accent-foreground: #2ebef0;
   --destructive: #f87171;
-  --border: #3b3b3f;
-  --input: #3b3b3f;
+  --border: #2c2f36;
+  --input: #2c2f36;
   --ring: #2ebef0;
-  --sidebar: #222224;
+  --sidebar: #1a1b1f;
   --sidebar-foreground: #f4f4f5;
   --sidebar-primary: #0475b1;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #353538;
+  --sidebar-accent: #25272d;
   --sidebar-accent-foreground: #2ebef0;
-  --sidebar-border: #3b3b3f;
+  --sidebar-border: #2c2f36;
   --sidebar-ring: #2ebef0;
 }
 
